@@ -103,7 +103,7 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Svar inom 72 timmar enligt Kyrkans SOS."
+      "note": "Besvaras inom 7 dagar enligt Kyrkans SOS."
     },
     {
       "id": "regnbagslinjen-phone",
@@ -115,6 +115,7 @@
         {
           "days": [
             "tue",
+            "wed",
             "thu"
           ],
           "open": "18:00",
@@ -132,6 +133,7 @@
         {
           "days": [
             "tue",
+            "wed",
             "thu"
           ],
           "open": "18:00",
@@ -161,7 +163,7 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Svar senast inom 72 timmar enligt Kyrkans SOS."
+      "note": "Besvaras inom 7 dagar enligt Kyrkans SOS."
     },
     {
       "id": "natvandrarchatten-chat",
@@ -172,6 +174,7 @@
         {
           "days": [
             "mon",
+            "tue",
             "wed",
             "thu",
             "sun"
@@ -246,7 +249,7 @@
   "source": {
     "primaryUrl": "https://kyrkanssos.se/",
     "secondaryUrl": "https://kyrkanssos.se/hitta-hjalp/sos-telefonen/",
-    "checkedAt": "2026-06-05",
+    "checkedAt": "2026-11-14",
     "confidence": "high"
   },
   "display": {
@@ -256,7 +259,7 @@
     "availabilityLabel": "Flera stödlinjer med olika öppettider"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
+    "lastVerified": "2026-11-14",
     "nextReview": "2026-12-05",
     "resourceKind": "multi_service_support_organization",
     "supportLine": true
