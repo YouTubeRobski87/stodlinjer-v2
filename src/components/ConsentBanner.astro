@@ -161,6 +161,17 @@
           gtag?: (...args: unknown[]) => void;
         };
         analyticsWindow.gtag?.("consent", "update", { analytics_storage: "granted" });
+
+        // The page_view for THIS page already went out under the denied
+        // default, as a cookieless ping that GA4 does not report. Granting
+        // consent does not re-send it, so without this the page a visitor
+        // accepted on is never counted — and on a site where most visits are
+        // one or two pages, that is most of the consenting traffic.
+        //
+        // No double count: a returning visitor with a stored "granted" never
+        // sees the banner, because GoogleAnalytics.astro applies the grant
+        // before `config` and that page_view is already a measured one.
+        analyticsWindow.gtag?.("event", "page_view");
       }
 
       banner.hidden = true;
