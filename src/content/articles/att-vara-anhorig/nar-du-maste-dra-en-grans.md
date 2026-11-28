@@ -2,7 +2,7 @@
 title: När du måste dra en gräns mot någon du älskar
 description: Ibland är det enda kärleksfulla att säga nej eller ta avstånd ett tag. Om de svåraste gränserna, skulden de väcker, och hur du står kvar i dem.
 date: 2026-06-14
-updated: 2026-06-14
+updated: 2026-11-28
 author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["anhörig", "närstående", "gränser", "skuld", "relationer", "söka-hjälp"]
@@ -35,7 +35,7 @@ Ibland kan en gräns till och med vara det som hjälper den andra. Att hela tide
 
 Vissa gränser är små och vardagliga. Andra skär djupt. Det kan handla om att sluta låna ut pengar, att inte rycka ut mitt i natten varje gång, att inte samtala när någon är påverkad, eller att säga att vissa saker måste tas med vården och inte med dig. Den allra tyngsta gränsen är ibland att ta avstånd för en tid, att kliva ur en relation som tär sönder dig, även om du fortfarande älskar personen.
 
-Här är en sak viktig att säga med omsorg: om du befinner dig i en situation med våld, hot eller pågående fara, är att dra dig undan inte egoism, utan ett nödvändigt skydd. Att skydda din egen säkerhet går alltid först. Vid akut fara, ring 112. Vid våld i en nära relation finns Kvinnofridslinjen (020-50 50 50), öppen dygnet runt. Att gå därifrån, tillfälligt eller för gott, kan vara det enda rätta, och det gör dig inte till en dålig människa.
+Här är en sak viktig att säga med omsorg: om du befinner dig i en situation med våld, hot eller pågående fara, är att dra dig undan inte egoism, utan ett nödvändigt skydd. Att skydda din egen säkerhet går alltid först. Vid akut fara, ring 112. Vid våld i en nära relation finns Kvinnofridslinjen (116 016), öppen dygnet runt. Att gå därifrån, tillfälligt eller för gott, kan vara det enda rätta, och det gör dig inte till en dålig människa.
 
 ## Skulden som nästan alltid kommer
 
@@ -74,6 +74,6 @@ Bestäm gränsen i förväg, säg den tydligt men varmt, och undvik att förhand
 
 ### När är det rätt att ta helt avstånd?
 
-När relationen skadar din hälsa allvarligt, eller när det finns våld, hot eller fara. Då är att dra sig undan ett nödvändigt skydd, inte ett svek. Vid våld i nära relation finns Kvinnofridslinjen (020-50 50 50), och vid akut fara 112.
+När relationen skadar din hälsa allvarligt, eller när det finns våld, hot eller fara. Då är att dra sig undan ett nödvändigt skydd, inte ett svek. Vid våld i nära relation finns Kvinnofridslinjen (116 016), och vid akut fara 112.
 
 Att dra en gräns mot någon du älskar är ett av de svåraste uttrycken för kärlek som finns, just för att det känns som motsatsen. Men du får säga nej utan att sluta älska, du får skydda din egen hälsa, och du får ta avstånd när du måste, utan att vara en dålig människa för det. Skulden du känner är inte ett bevis på att du har fel, utan ett tecken på att du bryter ett mönster som tärt på dig för länge. Du får stå kvar i din gräns, och du behöver inte göra det ensam.

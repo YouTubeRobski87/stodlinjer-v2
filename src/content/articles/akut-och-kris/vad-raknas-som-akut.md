@@ -2,7 +2,7 @@
 title: Vad räknas som akut? – så vet du när du inte ska vänta
 description: Är det här en kris eller går det att vänta till imorgon? Här får du hjälp att avgöra hur akut det är, vem du ringer och vad som gäller just nu.
 date: 2026-06-14
-updated: 2026-06-14
+updated: 2026-11-28
 author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["akut", "söka-hjälp", "självmordstankar", "112", "vård", "närstående"]
@@ -68,7 +68,7 @@ Långt ifrån allt som gör ont behöver akutvård, och de flesta saker gör det
 
 - **Vårdcentralen** är första valet för det mesta som inte är akut, även när det handlar om psykisk ohälsa som oro, nedstämdhet eller stress. Är vårdcentralen stängd kan det finnas en jouröppen mottagning på kvällar och helger.
 - **1177** når du dygnet runt för rådgivning, både om du undrar hur bråttom det är och om du vill veta var du ska söka vård.
-- **Stödlinjer** finns för dig som främst behöver någon att prata med. **Hjälplinjen** (90 390) är en nationell stödlinje för psykisk hälsa, för dig som är över 18 år, och den är gratis, anonym och öppen dygnet runt. **Mind Självmordslinjen** (90101) finns för dig som har tankar på att ta ditt liv eller är orolig för en närstående, dygnet runt, via telefon eller chatt. **Bris** (116 111) är till för dig som är under 18 år. Vid hot eller våld i en nära relation finns **Kvinnofridslinjen** (020-50 50 50), dygnet runt.
+- **Stödlinjer** finns för dig som främst behöver någon att prata med. **Hjälplinjen** (90 390) är en nationell stödlinje för psykisk hälsa, för dig som är över 18 år, och den är gratis, anonym och öppen dygnet runt. **Mind Självmordslinjen** (90101) finns för dig som har tankar på att ta ditt liv eller är orolig för en närstående, dygnet runt, via telefon eller chatt. **Bris** (116 111) är till för dig som är under 18 år. Vid hot eller våld i en nära relation finns **Kvinnofridslinjen** (116 016), dygnet runt.
 
 Att en kris inte är akut betyder inte att den är liten. Det betyder bara att du har lite mer tid att hitta rätt, och att du inte behöver göra det ensam.
 
