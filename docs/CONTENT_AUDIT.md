@@ -1,0 +1,227 @@
+# Innehållsinventering och faktagranskning — Stödlinjer.se
+
+**Granskningsdatum:** 2026-11-28
+**Repo:** `E:\stodlinjer` (branch `main`, HEAD `8cbadd5`)
+**Webbplats:** https://www.stodlinjer.se
+**Omfattning:** 53 katalogposter, 163 artiklar, 17 sidor/routes, 418 unika externa länkar i artiklar
+**Typ:** Endast inventering, faktagranskning och rapportering. Inga produktionsfiler ändrade, inga commits, inga deployer.
+
+---
+
+## 1. Sammanfattning
+
+| Mått | Antal |
+|---|---:|
+| Inventerade organisationer (katalogposter) | 53 (52 aktiva, 1 retired) |
+| Unika telefonnummer i katalogen | 50 |
+| Aktiva poster med telefon / med chatt | 41 / 22 |
+| Organisationer kontrollerade mot primärkälla denna omgång | 8 |
+| 🟢 Verifierade utan avvikelse | 5 |
+| 🔴 Felaktiga eller saknade uppgifter (P0/P1) | 4 |
+| 🟡 Måttliga avvikelser (P2) | 15 |
+| 🟡 Ej kontrollerade denna omgång | 36 |
+| Externa länkar kontrollerade (katalog + artiklar) | 508 |
+| Trasiga länkar funna | 53 |
+| Artiklar berörda av trasiga källänkar | 80 av 163 |
+
+**Allvarligaste fyndet:** Ett föråldrat telefonnummer till Kvinnofridslinjen står kvar i två publicerade artiklar. Numret är utbytt mot 116 016.
+
+---
+
+## 2. 🔴 P0 — Kritiskt: felaktig akut kontaktväg
+
+### P0-1. Kvinnofridslinjen anges med utgånget nummer i artikeltext
+
+**Vad:** Två artiklar anger Kvinnofridslinjen som **020-50 50 50**. Numret är utbytt mot **116 016**.
+
+**Primärkälla:** https://kvinnofridslinjen.se/ (hämtad 2026-11-28)
+
+> "Nytt nummer — Kvinnofridslinjen nås på telefonnummer 116 016. Anledningen till bytet är att det ska vara samma nummer för stöd inom EU."
+
+**Berörda filer (3 förekomster):**
+
+- `src/content/articles/akut-och-kris/vad-raknas-som-akut.md:71`
+- `src/content/articles/att-vara-anhorig/nar-du-maste-dra-en-grans.md:38`
+- `src/content/articles/att-vara-anhorig/nar-du-maste-dra-en-grans.md:77`
+
+**Varför P0:** Det gäller en dygnetrunt-linje för våld i nära relation, och texten står i artiklar om akuta situationer och om att lämna en farlig relation. Katalogposten `kvinnofridslinjen.json` är korrekt (116 016) — felet finns enbart i artikelprosan.
+
+**Rekommenderad åtgärd:** Byt till 116 016 i samtliga tre förekomster. Katalogen behöver ingen ändring.
+
+**Underliggande orsak:** Numren är hårdkodade i artikeltext i stället för att hämtas från `verifiedCatalog.ts`. Det bryter mot `AGENTS.md`: *"Telefonnummer ... måste komma från src/content/support-lines/\*.json"*.
+
+---
+
+## 3. 🟠 P1 — Allvarligt
+
+### P1-1. Anonyma Narkomaner påstås öppen dygnet runt utan källstöd
+
+**Vad:** `anonyma-narkomaner.json` anger `00:00-24:00` alla dagar, vilket renderas som dygnet runt.
+
+**Primärkälla:** https://www.nasverige.org/kontakt/ (hämtad 2026-11-28)
+
+> "Hjälptelefonen är bemannad alla dagar" — **inga klockslag anges.**
+
+Postens egen anteckning erkänner problemet: *"Officiell sida anger bemannad alla dagar men inte exakta klockslag."* Den texten syns inte för läsaren; tidsangivelsen gör det.
+
+**Varför P1:** Bryter direkt mot `AGENTS.md`: *"Påstå inte att något är anonymt, kostnadsfritt eller öppet dygnet runt om det inte uttryckligen står i posten."* En läsare kan ringa kl. 04 och inte få svar.
+
+**Rekommenderad åtgärd:** Ta bort dygnetrunt-tiderna. Ange endast att telefonen är bemannad alla dagar, eller kontakta NA för exakta tider och uppdatera `lastVerified`.
+
+### P1-2. Stödlinjen för män saknas i katalogen
+
+**Vad:** 020-80 80 80, nationell linje som drivs av Nationellt centrum för kvinnofrid (NCK), Uppsala universitet. Nämns i artikeltext men har ingen katalogpost.
+
+**Primärkälla:** https://stodlinjenforman.se/ (hämtad 2026-11-28) — telefon dygnet runt, gratis, anonymt, ingen åldersgräns; chatt mån 15–21, tis 8–13, tors 15–21, fre 9–16, sön 11–17.
+
+**Berörd fil:** `src/content/articles/mans-halsa/man-som-utsatts-for-vald-i-nara-relationer.md:68`
+
+Uppgifterna i artikeln är **korrekta** — men eftersom linjen saknas i katalogen kan Stödkompassen aldrig rekommendera den, den har ingen `/stodlinjer/`-sida, och numret kringgår admissionskontrollen.
+
+**Rekommenderad åtgärd:** Lägg till katalogpost.
+
+### P1-3. Rätt att välja saknas i katalogen
+
+**Vad:** 020-57 70 70, nationell stödlinje mot hedersrelaterat våld och förtryck, även den NCK.
+
+**Primärkälla:** https://rattattvalja.se/ (hämtad 2026-11-28) — telefon **dygnet runt**, gratis, anonymt, ingen åldersgräns; chatt samma tider som övriga NCK-linjer.
+
+**Berörd fil:** `src/content/articles/hbtqi-och-identitet/heder-och-hbtqi.md:53`
+
+Artikeln säger "öppen alla dagar", vilket är korrekt men underdriver — linjen är öppen dygnet runt. Observera att NCK:s eget pressmeddelande från juni 2024 anger "kl. 7–21"; det är inaktuellt och ska inte användas som källa.
+
+**Rekommenderad åtgärd:** Lägg till katalogpost och skärp formuleringen i artikeln.
+
+### P1-4. 51 trasiga källänkar i artiklarnas referenslistor
+
+**Vad:** Av 418 unika externa länkar i artiklarna svarar 51 inte med 200. De flesta är 404. **80 av 163 artiklar** är berörda, med 95 förekomster totalt.
+
+Kontrollerat två gånger — en gång med neutral user-agent och en gång med webbläsar-UA — och stickprov bekräftat med full rendering. Socialstyrelsen serverar en äkta *"Sidan kunde inte hittas (404)"*-sida. Det är alltså inte bot-blockering.
+
+**Per domän:**
+
+| Domän | Trasiga |
+|---|---:|
+| 1177.se | 14 |
+| socialstyrelsen.se | 6 |
+| folkhalsomyndigheten.se | 5 |
+| ivo.se | 3 |
+| rfsl.se, vardochinsats.se, forsakringskassan.se | 2 vardera |
+| 17 övriga domäner | 1 vardera |
+
+**Varför P1:** Referenslistan är det som gör påståendena kontrollerbara för läsaren. En död länk till Socialstyrelsen under en text om orosanmälan undergräver just det förtroendet. Det påverkar också SEO.
+
+**Rekommenderad åtgärd:** Ersätt länkarna domän för domän, med störst volym först.
+
+---
+
+## 4. 🟡 P2 — Måttligt
+
+| # | Post | Problem | Åtgärd |
+|---|---|---|---|
+| P2-1 | `diskrimineringsombudsmannen` | `source.primaryUrl` ger 404 | Byt till `do.se/diskriminerad` eller `do.se/anmal-diskriminering` (båda svarar 200) |
+| P2-2 | `1177-vardguiden` | `source.primaryUrl` hamnar i oändlig redirect-loop (50 hopp) | Uppdatera till `/om-1177-vardguiden/nar-du-ringer-1177/...` |
+| P2-3 | `frisk-fri` (retired) | Innehåller identiska telefonnummer, chattlänk och samtliga öppettider som `atstorningslinjen` | Töm kontaktuppgifterna; behåll posten som organisationsuppgift |
+| P2-4 | `attention-npf-stod` | 08-642 12 34 listat två gånger | Ta bort dubbletten |
+| P2-5 | `rfsl-stodmottagning` | 020-34 13 16 listat två gånger | Ta bort dubbletten |
+| P2-6 | `giftinformationscentralen` | 010-456 67 00 listat två gånger | Ta bort dubbletten |
+| P2-7 | `preventell` | 020-66 77 88 listat två gånger | Ta bort dubbletten |
+| P2-8 | `barnombudsmannen` | Öppettiderna duplicerade | Ta bort dubbletten |
+| P2-9 | `preventell` | `availabilityLabel` säger "gäller i nuläget året ut" — blir fel efter 2026-12-31 | Sätt uttryckligt datum eller ta bort meningen |
+| P2-10 | `brottsofferjouren` | Tider märkta "Ordinarie öppettider 2026" plus hårdkodade juni/juli-tider | Generalisera; årsmärkningen blir fel 2027 |
+| P2-11 | `jourhavande-kompis` | Sommartider hårdkodade till "15 juni–23 augusti" | Kräver årlig översyn |
+| P2-12 | `wonsa` | `confidence: medium` och "ingen öppen stödlinje verifierad", men posten är **inte** märkt `supportLine: false` | Klassificera om eller verifiera |
+| P2-13 | `sjalvmordslinjen` | Numret skrivs "90 101" i katalogen men "90101" i 34 artikelfiler | Enhetlig formatering |
+| P2-14 | `bris` | Bris vuxentelefon 077-150 50 50 (vardagar 9–13) saknas som kontaktmetod | Överväg komplettering |
+
+### P2-15. Verifieringsdatumen löper ut samtidigt
+
+51 av 53 poster har `lastVerified` 2026-06-04 eller 2026-06-05 — knappt sex månader gamla. Endast `preventell` (2026-10-01) och `kyrkans-sos` (2026-11-14) är nyare.
+
+Ingen post har passerat sitt `nextReview` ännu, men **samtliga förfaller mellan 2026-12-04 och 2026-12-15**. Hela katalogen blir alltså granskningsmogen inom två veckor, på en gång.
+
+**Rekommenderad åtgärd:** Sprid ut `nextReview` över året så att översynen blir löpande i stället för en engångspuckel.
+
+---
+
+## 5. 🟢 Verifierat mot primärkälla
+
+Följande kontrollerades mot organisationens egen webbplats 2026-11-28 och stämmer med katalogen.
+
+| Organisation | Kontrollerat | Primärkälla |
+|---|---|---|
+| Kvinnofridslinjen | 116 016 dygnet runt; chattider; ingen åldersgräns; gratis och anonymt | kvinnofridslinjen.se |
+| Stödlinjen för transpersoner | 020-55 00 00 dygnet runt; chattider | stodlinjenfortranspersoner.se |
+| Hjälplinjen | 90390 och 0202-90390; dygnet runt året om; 18+; anonymt | hjalplinjen.se/telefon |
+| Självmordslinjen | 90101; telefon och chatt dygnet runt; anonymt | mind.se |
+| BRIS | 116 111; telefon/sms/chatt/mejl dygnet runt; upp till 18 år; gratis | bris.se |
+
+**En iakttagelse värd att notera:** Kvinnofridslinjen, Stödlinjen för män, Stödlinjen för transpersoner och Rätt att välja har **exakt identiska chattider**. Det såg först ut som kopierad data mellan poster. Kontrollen visar att det är korrekt — alla fyra drivs av NCK vid Uppsala universitet och delar bemanning. Ingen åtgärd behövs.
+
+---
+
+## 6. Begränsningar i granskningen
+
+Det här är en delgranskning, och det ska inte övertolkas.
+
+- **36 av 53 poster är inte kontrollerade mot primärkälla denna omgång.** De är granskade internt — struktur, dubbletter, länkstatus, interna motsägelser — men ingen av dem får märkas som verifierad. De står som 🟡 i CSV:n.
+- **Öppettider är den svagaste punkten.** De kräver manuell läsning av varje organisations sida och ändras ofta utan att dateras. Endast de 8 kontrollerade organisationernas tider är bekräftade.
+- **Röda dagar och helgavvikelser har inte kunnat verifieras systematiskt.** Flera poster bär noteringar som "helgfria vardagar" och "röda dagar stängt", men ingen organisation publicerar en maskinläsbar helgkalender.
+- **Länkkontrollen mäter HTTP-status, inte innehåll.** En länk som svarar 200 kan ändå peka på en omskriven sida där det citerade påståendet inte längre står.
+- **Telefonnumren är inte uppringda.** Verifieringen bygger på vad organisationen publicerar, inte på att linjen faktiskt svarar.
+- `docs/` är **gitignorerad** i det här repot. De två rapportfilerna är därför otrackade och följer inte med en commit utan att `.gitignore` ändras.
+- `docs/` innehåller sedan tidigare dokumentation från Eleventy-versionen (`03-eleventy.md`, `08-netlify-backend.md` m.fl.) som inte längre beskriver projektet.
+
+---
+
+## 7. Rekommenderad åtgärdsordning
+
+1. **P0-1 — Kvinnofridslinjens nummer i tre artikelrader.** Enradsändringar, direkt nytta för läsaren. Gör denna först.
+2. **P1-1 — Ta bort Anonyma Narkomaners dygnetrunt-påstående.** Litet ingrepp, tar bort ett påstående som saknar källa.
+3. **P1-2 och P1-3 — Lägg till Stödlinjen för män och Rätt att välja i katalogen.** Två nationella dygnetrunt-linjer som i dag är osynliga för Stödkompassen. Underlag finns färdigt i CSV:n.
+4. **P2-1, P2-2 — Laga de två trasiga primärkällorna.** Krävs för att admissionskontrollen ska vila på något som faktiskt finns.
+5. **P1-4 — Trasiga källänkar, domän för domän.** Börja med 1177 (14 st) och Socialstyrelsen (6 st).
+6. **P2-3 till P2-8 — Rensa dubbletter.** Mekaniskt, låg risk.
+7. **P2-9 till P2-11 — Avtidsätt texterna** innan årsskiftet, då `preventell` och `brottsofferjouren` annars blir felaktiga.
+8. **P2-15 — Sprid ut `nextReview`** innan hela katalogen förfaller samtidigt i december.
+9. **P2-12 till P2-14** — övrigt, när tid finns.
+
+---
+
+## 8. Förslag på automatiserad återkommande kvalitetskontroll
+
+Flera av fynden ovan hade fångats av ett schemalagt jobb. Förslag i stigande ambition:
+
+**A. Länkkontroll i CI (enkel, störst effekt).**
+Ett skript som extraherar alla `source.primaryUrl`, `contactMethods[].url` och artiklarnas `references[]`, slår upp dem och felar på 404 eller redirect-loop. Hade fångat P1-4, P2-1 och P2-2. Kör veckovis, inte per commit, för att undvika flakighet.
+
+**B. Nummerkonsistens mellan artiklar och katalog.**
+Ett test som letar telefonnummermönster i `src/content/articles/**` och `src/pages/**` och felar om ett nummer inte finns i katalogen. Hade fångat P0-1 samt gjort P1-2 och P1-3 synliga direkt. Det är också den kontroll som gör `AGENTS.md`-regeln om verifierad data kontrollerbar i stället för enbart uppmanande.
+
+**C. Schemalagd påminnelse om `nextReview`.**
+Ett jobb som varje vecka listar poster vars `nextReview` passerats eller infaller inom 14 dagar. Billigt, och förhindrar att hela katalogen förfaller samtidigt.
+
+**D. Schemavalidering av misstänkta mönster.**
+Utöka de befintliga testerna med regler som: inget `00:00-24:00` utan uttryckligt källstöd i posten; inga identiska `contactMethods` inom samma post; ingen `availabilityLabel` som innehåller relativa tidsuttryck ("året ut", "i nuläget", "för närvarande"). Hade fångat P1-1 och P2-4 till P2-9.
+
+**E. Halvårsvis mänsklig granskning av öppettider.**
+Går inte att automatisera meningsfullt. Men A–D krymper den manuella insatsen till just det som kräver en människa.
+
+---
+
+## 9. Metod
+
+1. Extraherade samtliga 53 katalogposter till strukturerad form och granskade fält för fält.
+2. Sökte igenom `src/**` efter telefonnummermönster utanför katalogen och jämförde med den. Två falska träffar uteslöts manuellt (`0.90625rem` i CSS och ett DOI-suffix `90654`).
+3. Kontrollerade 90 unika katalog-URL:er och 418 unika artikel-URL:er med HTTP-uppslag, följde omdirigeringar och mätte antal hopp.
+4. Verifierade 8 organisationer mot deras egna webbplatser med renderad hämtning 2026-11-28.
+5. Återtestade stickprov av 404-svar med webbläsar-user-agent och full rendering för att skilja äkta döda länkar från bot-blockering.
+
+Inga AI-genererade uppgifter har använts som faktakälla. Där en uppgift inte kunnat styrkas mot en publicerad primärkälla är den märkt 🟡 och inte verifierad.
+
+---
+
+## 10. Leveranser
+
+- `docs/CONTENT_AUDIT.md` — denna rapport
+- `docs/SUPPORT_LINES_INVENTORY.csv` — 56 rader: 53 katalogposter plus 3 identifierade luckor, med organisation, telefon, chatt, öppettider, målgrupp, webbplats, primärkälla, verifieringsdatum, status, berörda filer och rekommenderad åtgärd

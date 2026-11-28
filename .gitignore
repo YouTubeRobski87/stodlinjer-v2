@@ -7,7 +7,9 @@ dist/
 .DS_Store
 *.log
 .superpowers/
-docs/
+docs/*
+!docs/CONTENT_AUDIT.md
+!docs/SUPPORT_LINES_INVENTORY.csv
 .claude/
 package-lock.json.env
 .env
