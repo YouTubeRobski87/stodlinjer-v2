@@ -26,20 +26,8 @@
       "channel": "chat",
       "label": "Chatt",
       "url": "https://killar.se/vara-stod/om-chatten",
-      "openingHours": [
-        {
-          "days": [
-            "sun",
-            "mon",
-            "tue",
-            "wed",
-            "thu"
-          ],
-          "open": "19:00",
-          "close": "22:00",
-          "timezone": "Europe/Stockholm"
-        }
-      ]
+      "openingHours": [],
+      "note": "Killar.se anger att chatten är öppen flera kvällar i veckan och visar aktuella tider på sin egen sida. Inga fasta tider publiceras."
     }
   ],
   "accessibility": {
@@ -56,18 +44,18 @@
     "emergencyText": "Vid akut fara för liv, ring 112."
   },
   "source": {
-    "primaryUrl": "https://killar.se/",
-    "checkedAt": "2026-06-04",
+    "primaryUrl": "https://killar.se/vara-stod/om-chatten",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
     "featured": true,
     "priority": 55,
     "primaryLabel": "Chatta med Killar.se",
-    "availabilityLabel": "Chatt: sön-tors 19-22"
+    "availabilityLabel": "Chatten är öppen flera kvällar i veckan. Aktuella tider visas på killar.se"
   },
   "metadata": {
-    "lastVerified": "2026-06-04",
-    "nextReview": "2026-12-04"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

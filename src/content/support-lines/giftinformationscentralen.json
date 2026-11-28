@@ -112,7 +112,7 @@
   },
   "source": {
     "primaryUrl": "https://giftinformation.se/kontakta-oss/",
-    "checkedAt": "2026-06-05",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
@@ -122,8 +122,8 @@
     "availabilityLabel": "Akut: 112 och begär giftinformation. Mindre brådskande: 010-456 67 00 dygnet runt"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05",
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28",
     "resourceKind": "governmental_public_service",
     "supportLine": false
   }

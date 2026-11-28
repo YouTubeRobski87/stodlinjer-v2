@@ -74,9 +74,10 @@
     "emergencyText": "Vid livshotande tillstånd, ring 112."
   },
   "source": {
-    "primaryUrl": "https://www.1177.se/om-1177/nar-du-ringer-1177/nar-du-ringer-1177/",
-    "checkedAt": "2026-06-05",
-    "confidence": "high"
+    "primaryUrl": "https://www.1177.se/om-1177/nar-du-ringer-1177/ring-1177--fa-sjukvardsradgivning-dygnet-runt/",
+    "checkedAt": "2026-11-28",
+    "confidence": "high",
+    "secondaryUrl": "https://www.1177.se/kontakt/"
   },
   "display": {
     "featured": false,
@@ -85,8 +86,8 @@
     "availabilityLabel": "Sjukvårdsrådgivning dygnet runt. Inte en specialiserad stödlinje"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05",
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28",
     "resourceKind": "governmental_public_service",
     "supportLine": false
   }

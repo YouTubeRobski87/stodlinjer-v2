@@ -33,8 +33,7 @@
           ],
           "open": "19:00",
           "close": "20:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Röda dagar stängt"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -42,8 +41,7 @@
           ],
           "open": "13:00",
           "close": "14:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Röda dagar stängt"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -51,8 +49,7 @@
           ],
           "open": "19:00",
           "close": "20:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Röda dagar stängt"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -60,8 +57,7 @@
           ],
           "open": "13:00",
           "close": "14:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Röda dagar stängt"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -69,8 +65,7 @@
           ],
           "open": "19:00",
           "close": "20:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Röda dagar stängt"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -78,8 +73,7 @@
           ],
           "open": "19:00",
           "close": "20:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Röda dagar stängt"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -87,26 +81,7 @@
           ],
           "open": "19:00",
           "close": "20:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Röda dagar stängt"
-        },
-        {
-          "days": [
-            "fri"
-          ],
-          "open": "12:15",
-          "close": "13:15",
-          "timezone": "Europe/Stockholm",
-          "note": "English support"
-        },
-        {
-          "days": [
-            "sun"
-          ],
-          "open": "20:00",
-          "close": "21:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Arabic support, ojämna veckor"
+          "timezone": "Europe/Stockholm"
         }
       ]
     },
@@ -122,6 +97,14 @@
           ],
           "open": "19:00",
           "close": "20:00",
+          "timezone": "Europe/Stockholm"
+        },
+        {
+          "days": [
+            "tue"
+          ],
+          "open": "09:00",
+          "close": "10:00",
           "timezone": "Europe/Stockholm"
         },
         {
@@ -186,8 +169,15 @@
           ],
           "open": "20:00",
           "close": "21:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Helgdagar stängt"
+          "timezone": "Europe/Stockholm"
+        },
+        {
+          "days": [
+            "tue"
+          ],
+          "open": "12:00",
+          "close": "13:00",
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -195,26 +185,15 @@
           ],
           "open": "20:00",
           "close": "21:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Helgdagar stängt"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
             "wed"
           ],
           "open": "19:00",
-          "close": "20:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Ojämna veckor, helgdagar stängt"
-        },
-        {
-          "days": [
-            "wed"
-          ],
-          "open": "20:00",
           "close": "21:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Alla veckor, helgdagar stängt"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -222,10 +201,10 @@
           ],
           "open": "19:00",
           "close": "21:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Helgdagar stängt"
+          "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "note": "Chatten är stängd alla helgdagar. Volontärerna bemannar chatten en timme per pass."
     },
     {
       "id": "support-email",
@@ -268,8 +247,9 @@
   },
   "source": {
     "primaryUrl": "https://www.friskfri.se/fa-stod/telefonlinjer/",
-    "checkedAt": "2026-06-04",
-    "confidence": "high"
+    "checkedAt": "2026-11-28",
+    "confidence": "high",
+    "secondaryUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/"
   },
   "display": {
     "featured": true,
@@ -278,8 +258,8 @@
     "availabilityLabel": "Telefon, chatt och stödmejl med olika tider för drabbade och närstående"
   },
   "metadata": {
-    "lastVerified": "2026-06-04",
-    "nextReview": "2026-12-04",
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28",
     "resourceKind": "support_organization",
     "supportLine": false
   }

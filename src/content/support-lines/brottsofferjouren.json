@@ -34,8 +34,7 @@
           ],
           "open": "09:00",
           "close": "19:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Ordinarie öppettider 2026"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -45,8 +44,7 @@
           ],
           "open": "09:00",
           "close": "17:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Ordinarie öppettider 2026"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -55,8 +53,7 @@
           ],
           "open": "09:00",
           "close": "12:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Ordinarie öppettider 2026"
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -65,21 +62,7 @@
           ],
           "open": "13:00",
           "close": "16:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Ordinarie öppettider 2026"
-        },
-        {
-          "days": [
-            "mon",
-            "tue",
-            "wed",
-            "thu",
-            "fri"
-          ],
-          "open": "09:00",
-          "close": "19:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Juni och juli: stödlinjen öppen vardagar 9-19, helger stängt"
+          "timezone": "Europe/Stockholm"
         }
       ]
     },
@@ -160,17 +143,17 @@
   },
   "source": {
     "primaryUrl": "https://www.brottsofferjouren.se/om-oss/kontakt/",
-    "checkedAt": "2026-06-04",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
     "featured": true,
     "priority": 85,
     "primaryLabel": "Ring 116 006",
-    "availabilityLabel": "Stödlinje: juni-juli vardagar 9-19. Ordinarie 2026: mån-tis 9-19, ons-fre 9-17, helg 9-12 och 13-16"
+    "availabilityLabel": "Telefon: mån-tis 9-19, ons-fre 9-17, helg 9-12 och 13-16. Chatt: mån-fre 9-16, helg 9-12 och 13-16"
   },
   "metadata": {
-    "lastVerified": "2026-06-04",
-    "nextReview": "2026-12-04"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

@@ -86,7 +86,7 @@
   },
   "source": {
     "primaryUrl": "https://www.rfsl.se/verksamhet/stod/stodmottagning/",
-    "checkedAt": "2026-06-04",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
@@ -96,7 +96,7 @@
     "availabilityLabel": "Telefon: återuppringning via meddelande. Direkt anonym kontakt torsdagar 9-12"
   },
   "metadata": {
-    "lastVerified": "2026-06-04",
-    "nextReview": "2026-12-04"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

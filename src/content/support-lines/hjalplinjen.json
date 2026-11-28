@@ -104,7 +104,7 @@
   },
   "source": {
     "primaryUrl": "https://hjalplinjen.se/telefon",
-    "checkedAt": "2026-06-04",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
@@ -114,7 +114,7 @@
     "availabilityLabel": "Telefon: dygnet runt, året om"
   },
   "metadata": {
-    "lastVerified": "2026-06-04",
-    "nextReview": "2026-12-04"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

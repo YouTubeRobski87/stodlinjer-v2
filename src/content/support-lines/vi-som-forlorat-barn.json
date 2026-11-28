@@ -73,7 +73,7 @@
   "source": {
     "primaryUrl": "https://www.vsfb.se/Kontakt",
     "secondaryUrl": "https://www.vsfb.se/Verksamhet",
-    "checkedAt": "2026-06-05",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
@@ -83,7 +83,7 @@
     "availabilityLabel": "Stödsamordnare: vardagar 08-12. Kontaktpersoner och samtalsgrupper via lokala sektioner"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

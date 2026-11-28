@@ -71,7 +71,7 @@
   },
   "source": {
     "primaryUrl": "https://www.sosalarm.se/112-och-andra-viktiga-nummer/viktiga-nummer/112/",
-    "checkedAt": "2026-06-05",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
@@ -81,8 +81,8 @@
     "availabilityLabel": "Nödnummer dygnet runt. Endast vid akut fara"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05",
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28",
     "resourceKind": "emergency_public_service",
     "supportLine": false
   }

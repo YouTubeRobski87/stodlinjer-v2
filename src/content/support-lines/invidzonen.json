@@ -42,12 +42,12 @@
             "thu",
             "sun"
           ],
-          "open": "21:00",
-          "close": "22:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Under juni, juli och augusti endast söndagar 21-22"
+          "open": "19:00",
+          "close": "21:00",
+          "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "note": "Under juni, juli och augusti är chatten öppen endast söndagar 19-21. Vid storhelger och akuta händelser öppnar Invidzonen chatten extra och meddelar det på startsidan."
     },
     {
       "id": "email",
@@ -80,17 +80,17 @@
   "source": {
     "primaryUrl": "https://invidzonen.se/",
     "secondaryUrl": "https://invidzonen.se/vart-stod/chatt/",
-    "checkedAt": "2026-06-05",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
     "featured": true,
     "priority": 55,
     "primaryLabel": "Ring 0761-66 33 17",
-    "availabilityLabel": "Stödtelefon och e-post. Chatt: tors och sön 21-22, sommartid endast sön 21-22"
+    "availabilityLabel": "Stödtelefon och e-post. Chatt: tors och sön 19-21, sommartid endast sön 19-21"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

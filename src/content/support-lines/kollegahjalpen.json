@@ -56,7 +56,7 @@
   "source": {
     "primaryUrl": "https://www.akeri.se/produkter-och-tjanster/foretagande/kollegahjalpen",
     "secondaryUrl": "https://tya-se-wp.azurewebsites.net/kollegahjalpen/",
-    "checkedAt": "2026-06-05",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
@@ -66,7 +66,7 @@
     "availabilityLabel": "Ring via SOS Alarm; en kollegahjälpare kontaktar den drabbade för vidare stöd"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

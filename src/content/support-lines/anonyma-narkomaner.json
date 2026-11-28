@@ -25,23 +25,8 @@
       "channel": "phone",
       "label": "Hjälptelefon",
       "value": "0771-13 80 00",
-      "openingHours": [
-        {
-          "days": [
-            "mon",
-            "tue",
-            "wed",
-            "thu",
-            "fri",
-            "sat",
-            "sun"
-          ],
-          "open": "00:00",
-          "close": "24:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Officiell sida anger bemannad alla dagar men inte exakta klockslag"
-        }
-      ]
+      "openingHours": [],
+      "note": "NA Sverige anger att hjälptelefonen är bemannad alla dagar men publicerar inga klockslag."
     },
     {
       "id": "email",
@@ -89,17 +74,17 @@
   },
   "source": {
     "primaryUrl": "https://www.nasverige.org/kontakt/",
-    "checkedAt": "2026-06-04",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
     "featured": true,
     "priority": 63,
     "primaryLabel": "Ring 0771-13 80 00",
-    "availabilityLabel": "Hjälptelefonen är bemannad alla dagar"
+    "availabilityLabel": "Hjälptelefonen är bemannad alla dagar. Inga klockslag anges"
   },
   "metadata": {
-    "lastVerified": "2026-06-04",
-    "nextReview": "2026-12-04"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

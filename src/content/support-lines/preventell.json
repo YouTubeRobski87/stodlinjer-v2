@@ -26,7 +26,6 @@
       "channel": "phone",
       "label": "Telefon",
       "value": "020-66 77 88",
-      "note": "De utökade öppettiderna gäller från 1 september 2026 och i nuläget året ut.",
       "openingHours": [
         {
           "days": [
@@ -85,7 +84,7 @@
     {
       "id": "callback-voicemail",
       "channel": "phone",
-      "label": "Telefonsvarare för återuppringning",
+      "label": "Telefonsvarare",
       "value": "020-66 77 88",
       "openingHours": [
         {
@@ -103,7 +102,8 @@
           "timezone": "Europe/Stockholm",
           "note": "Meddelande kan lämnas dygnet runt; återuppringning inom 1-2 arbetsdagar"
         }
-      ]
+      ],
+      "note": "Telefonsvararen är öppen dygnet runt. PrevenTell ringer upp senast nästkommande vardag, från dolt nummer."
     }
   ],
   "accessibility": {
@@ -120,19 +120,20 @@
     "emergencyText": "Vid akut fara för liv, ring 112."
   },
   "source": {
-    "primaryUrl": "https://preventell.se/",
-    "checkedAt": "2026-10-01",
+    "primaryUrl": "https://www.karolinska.se/preventell/",
+    "checkedAt": "2026-11-28",
     "sourceUpdatedAt": "2026-09-01",
-    "confidence": "high"
+    "confidence": "high",
+    "secondaryUrl": "https://preventell.se/"
   },
   "display": {
     "featured": true,
     "priority": 72,
     "primaryLabel": "Ring 020-66 77 88",
-    "availabilityLabel": "Telefon: vardagar 12-15 och 17-19, lördagar 12-14. Anonym chatt: vardagar 15-16. De utökade öppettiderna gäller i nuläget året ut."
+    "availabilityLabel": "Telefon: vardagar 12-15 och 17-19, lördagar 12-14. Anonym chatt: vardagar 15-16"
   },
   "metadata": {
-    "lastVerified": "2026-10-01",
-    "nextReview": "2026-12-15"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

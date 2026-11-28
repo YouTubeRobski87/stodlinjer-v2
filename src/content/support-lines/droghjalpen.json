@@ -29,21 +29,13 @@
       "openingHours": [
         {
           "days": [
-            "mon"
-          ],
-          "open": "09:00",
-          "close": "19:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Helgfri måndag"
-        },
-        {
-          "days": [
+            "mon",
             "thu"
           ],
           "open": "09:00",
           "close": "16:00",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri torsdag"
+          "note": "Helgfria måndagar och torsdagar"
         }
       ]
     },
@@ -93,17 +85,17 @@
   },
   "source": {
     "primaryUrl": "https://droghjalpen.se/",
-    "checkedAt": "2026-06-04",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
     "featured": true,
     "priority": 69,
     "primaryLabel": "Ring 020-91 91 91",
-    "availabilityLabel": "Telefon: helgfria måndagar 9-19 och torsdagar 9-16"
+    "availabilityLabel": "Telefon: helgfria måndagar och torsdagar 9-16"
   },
   "metadata": {
-    "lastVerified": "2026-06-04",
-    "nextReview": "2026-12-04"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

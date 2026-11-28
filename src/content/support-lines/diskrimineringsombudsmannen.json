@@ -85,9 +85,10 @@
     "emergencyText": "Vid akut fara för liv, ring 112. Vid pågående brott, ring 112; vid polisanmälan som inte är akut, ring 114 14."
   },
   "source": {
-    "primaryUrl": "https://www.do.se/diskriminerad/om-diskriminering-for-barn-och-unga/kontakta-do",
-    "checkedAt": "2026-06-05",
-    "confidence": "high"
+    "primaryUrl": "https://www.do.se/om-do/kontakta-oss/fraga-do",
+    "checkedAt": "2026-11-28",
+    "confidence": "high",
+    "secondaryUrl": "https://www.do.se/om-do/kontakta-oss"
   },
   "display": {
     "featured": false,
@@ -96,8 +97,8 @@
     "availabilityLabel": "Fråga DO: helgfria tis/tor 09:30-11:30. Inte en stödlinje"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05",
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28",
     "resourceKind": "governmental_rights_resource",
     "supportLine": false
   }

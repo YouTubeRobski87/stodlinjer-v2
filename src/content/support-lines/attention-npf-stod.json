@@ -7,7 +7,7 @@
   "status": "active",
   "category": "family_parenting",
   "shortDescription": "Råd, stöd och gemenskap för personer med NPF och anhöriga.",
-  "longDescription": "Riksförbundet Attention erbjuder kostnadsfritt och anonymt NPF-stöd för personer med egen NPF-diagnos, personer med frågor om NPF och anhöriga. Stödet omfattar NPF-linjen, anhörigtelefon, anhörigmail och digitala mötesplatser.",
+  "longDescription": "Riksförbundet Attention erbjuder kostnadsfritt och anonymt NPF-stöd för personer med egen NPF-diagnos, personer med frågor om NPF och anhöriga. Stödet omfattar NPF-linjen, ett frågeformulär för frågor om NPF och anhörigskap samt digitala mötesplatser.",
   "helpsWith": [
     "adhd",
     "autism",
@@ -33,10 +33,9 @@
           "days": [
             "mon"
           ],
-          "open": "11:00",
-          "close": "13:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Samtal begränsas till 20 minuter"
+          "open": "11:30",
+          "close": "13:30",
+          "timezone": "Europe/Stockholm"
         },
         {
           "days": [
@@ -44,53 +43,18 @@
           ],
           "open": "18:00",
           "close": "19:30",
-          "timezone": "Europe/Stockholm",
-          "note": "Samtal begränsas till 20 minuter"
+          "timezone": "Europe/Stockholm"
         }
-      ]
-    },
-    {
-      "id": "relative-phone",
-      "channel": "phone",
-      "label": "Anhörigtelefon",
-      "value": "08-642 12 34",
-      "openingHours": [
-        {
-          "days": [
-            "mon"
-          ],
-          "open": "18:00",
-          "close": "19:30",
-          "timezone": "Europe/Stockholm",
-          "note": "Samtal begränsas till 20 minuter"
-        },
-        {
-          "days": [
-            "wed"
-          ],
-          "open": "11:00",
-          "close": "13:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Samtal begränsas till 20 minuter"
-        },
-        {
-          "days": [
-            "thu"
-          ],
-          "open": "18:00",
-          "close": "19:30",
-          "timezone": "Europe/Stockholm",
-          "note": "Samtal begränsas till 20 minuter"
-        }
-      ]
+      ],
+      "note": "Varje samtal begränsas till 20 minuter."
     },
     {
       "id": "relative-email",
-      "channel": "email",
-      "label": "Anhörigmail",
-      "value": "anhorig@attention.se",
+      "channel": "web",
+      "label": "Skicka in din fråga om NPF och anhörigskap",
       "openingHours": [],
-      "note": "Besvaras som regel inom 48 timmar, med undantag för helger, röda dagar och semesterstängt"
+      "note": "Besvaras som regel inom 72 timmar. Det kan ta längre tid under helger och röda dagar.",
+      "url": "https://attention.se/leva-med-npf/npf-stod/anhorigfragor/"
     },
     {
       "id": "digital-meeting-places",
@@ -114,19 +78,19 @@
     "emergencyText": "Vid akut fara för liv, ring 112."
   },
   "source": {
-    "primaryUrl": "https://attention.se/leva-med-npf/npf-stod/",
-    "secondaryUrl": "https://attention.se/npf-linjen/",
-    "checkedAt": "2026-06-05",
+    "primaryUrl": "https://attention.se/npf-linjen/",
+    "secondaryUrl": "https://attention.se/leva-med-npf/npf-stod/",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
     "featured": true,
     "priority": 64,
     "primaryLabel": "Ring 08-642 12 34",
-    "availabilityLabel": "NPF-linjen: mån 11-13, ons 18-19.30. Anhörigtelefon: mån 18-19.30, ons 11-13, tors 18-19.30"
+    "availabilityLabel": "NPF-linjen: mån 11.30-13.30, ons 18-19.30. Max 20 minuter per samtal"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

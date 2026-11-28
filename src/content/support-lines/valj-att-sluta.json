@@ -33,13 +33,19 @@
             "mon",
             "tue",
             "wed",
-            "thu",
-            "fri"
+            "thu"
           ],
           "open": "08:30",
           "close": "16:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Vardagar"
+          "timezone": "Europe/Stockholm"
+        },
+        {
+          "days": [
+            "fri"
+          ],
+          "open": "13:00",
+          "close": "16:00",
+          "timezone": "Europe/Stockholm"
         }
       ]
     },
@@ -55,6 +61,14 @@
           ],
           "open": "18:00",
           "close": "21:30",
+          "timezone": "Europe/Stockholm"
+        },
+        {
+          "days": [
+            "fri"
+          ],
+          "open": "08:30",
+          "close": "13:00",
           "timezone": "Europe/Stockholm"
         }
       ]
@@ -83,18 +97,19 @@
     "emergencyText": "Vid akut fara för liv, ring 112."
   },
   "source": {
-    "primaryUrl": "https://valjattsluta.se/eng/",
-    "checkedAt": "2026-06-04",
-    "confidence": "high"
+    "primaryUrl": "https://valjattsluta.se/",
+    "checkedAt": "2026-11-28",
+    "confidence": "high",
+    "secondaryUrl": "https://valjattsluta.se/eng/"
   },
   "display": {
     "featured": true,
     "priority": 71,
     "primaryLabel": "Ring 020-555 666",
-    "availabilityLabel": "Telefon: vardagar 8:30-16. Chatt: måndagar 18-21:30"
+    "availabilityLabel": "Telefon: mån-tors 8:30-16, fre 13-16. Chatt: mån 18-21:30, fre 8:30-13"
   },
   "metadata": {
-    "lastVerified": "2026-06-04",
-    "nextReview": "2026-12-04"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }

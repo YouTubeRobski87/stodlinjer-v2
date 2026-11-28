@@ -26,6 +26,11 @@
 
 **Allvarligaste fyndet:** Ett föråldrat telefonnummer till Kvinnofridslinjen står kvar i två publicerade artiklar. Numret är utbytt mot 116 016.
 
+> **Komplettering 2026-11-28:** Tabellen ovan beskriver den första omgången, där 8
+> organisationer hanns med. Samtliga 53 poster har därefter kontrollerats mot
+> organisationernas egna sidor. Resultatet, inklusive en stödchatt som visade sig
+> vara permanent stängd, finns i **avsnitt 11**.
+
 ---
 
 ## 2. 🔴 P0 — Kritiskt: felaktig akut kontaktväg
@@ -225,3 +230,120 @@ Inga AI-genererade uppgifter har använts som faktakälla. Där en uppgift inte 
 
 - `docs/CONTENT_AUDIT.md` — denna rapport
 - `docs/SUPPORT_LINES_INVENTORY.csv` — 56 rader: 53 katalogposter plus 3 identifierade luckor, med organisation, telefon, chatt, öppettider, målgrupp, webbplats, primärkälla, verifieringsdatum, status, berörda filer och rekommenderad åtgärd
+
+---
+
+## 11. Fullständig nummer- och tidskontroll mot organisationernas egna sidor (2026-11-28)
+
+Komplettering av avsnitt 5. Samtliga 53 katalogposter kontrollerades mot
+organisationens egen webbplats samma dag. Till skillnad från första omgången,
+där 8 organisationer hanns med, omfattar denna kontroll alla poster.
+
+### 11.1 Telefonnummer
+
+**Samtliga telefonnummer i katalogen återfinns på respektive organisations egen
+webbplats. Inga felaktiga nummer.**
+
+50 unika nummer över 53 poster. 32 poster bekräftades direkt i sidans HTML. 9
+krävde renderad hämtning eller en undersida, eftersom numret ligger bakom
+JavaScript eller på en annan sida än primärkällan. Ingen avvikelse hittades i
+någon av dem.
+
+Nummer som krävde extra steg: Attention (eget nummer på `/npf-linjen/`),
+DO (primärkällan 404, numret bekräftat på `/om-do/kontakta-oss/fraga-do`),
+Droghjälpen, Jourhavande Medmänniska, Kollegahjälpen, Kyrkans SOS (nummer på
+undersidorna, inte på startsidan), RFSL Stödmottagning, Spelberoendes
+Riksförbund (Stockholmsnumret skrivs med mellanslag runt bindestrecket),
+Vi som förlorat barn.
+
+### 11.2 Tjänst som upphört
+
+**RFSL Ungdoms stödchatt är permanent stängd sedan hösten 2026.**
+
+> "CHATTEN ÄR PERMANENT STÄNGD — Sedan hösten 2026 är vår stödchatt stängd."
+> — https://rfslungdom.se/hbtqia/stod/chatten/ (sidan uppdaterad 2026-09-29, hämtad 2026-11-28)
+
+Katalogen angav chatten som öppen måndagar 18–20 i två poster. En ung
+hbtqia-person som följde den uppgiften mötte en stängd tjänst. Bedöms som det
+allvarligaste fyndet i denna omgång.
+
+Åtgärdat: `rfsl-ungdoms-stodchatt` satt till `status: "retired"` och
+`metadata.supportLine: false`; den stängda chatten borttagen från
+`rfsl-ungdom-transammans`, som behåller Transformering och Transammans.
+
+**Observera:** `/stodlinjer/rfsl-ungdoms-stodchatt/` finns inte längre i bygget,
+eftersom routen bara genererar poster med `status: "active"`. Om sidan har
+inkommande länkar bör en omdirigering läggas till. Det är inte gjort här.
+
+### 11.3 Felaktiga öppettider — åtgärdade
+
+| Post | Katalogen angav | Organisationens egen sida | Källa |
+|---|---|---|---|
+| Invidzonen | Chatt tors och sön **21–22** | "Varje torsdag och söndag är chatten öppen mellan klockan **19.00 och 21.00**" | invidzonen.se/vart-stod/chatt/ |
+| Droghjälpen | Måndag **9–19**, torsdag 9–16 | "öppet helgfria måndagar och torsdagar **kl. 9-16**" | droghjalpen.se |
+| SHEDO | Chatt mån, tis, **ons**, sön 20–22 | "måndag, tisdag och söndag kl. 20-22" | shedo.se/stod/ |
+| Välj att sluta | Telefon **vardagar** 8:30–16 | "Monday to Thursday from 8:30 to 16:00 and **13:00 to 16:00 on Fridays**" | valjattsluta.se/eng/ |
+| Attention NPF-linjen | Måndag **11–13** | "Måndagar : kl. **11.30-13.30**" | attention.se/npf-linjen/ |
+| Ätstörningslinjen | Extra tider **fre 12:15–13:15** och **sön 20–21** | Finns inte på sidan | friskfri.se/fa-stod/telefonlinjer/ |
+| Närståendelinjen | Saknade **tis 9–10** | "Tisdag: **9-10** och 19-20" | friskfri.se/fa-stod/narstaendelinjen/ |
+| Frisk & Fri chatt | Saknade **tis 12–13** | "Tisdagar: **12-13** och 20-21" | friskfri.se/fa-stod/chatt/ |
+| Brottsofferjouren | Sommartiderna (juni–juli, vardagar 9–19) låg kvar som året-runt-tider | Endast ordinarie tider för 2026 | brottsofferjouren.se/om-oss/kontakt/ |
+
+Välj att sluta fick också chattens fredagstid 8:30–13 tillagd, och Frisk & Fri
+noteringen att chatten är stängd alla helgdagar.
+
+### 11.4 Påståenden utan källstöd — åtgärdade
+
+- **Killar.se** angavs med chatt sön–tors 19–22. Killar.se publicerar inte
+  längre fasta tider: *"Chatten är öppen flera kvällar i veckan. Du ser aktuella
+  tider högst upp på sidan."* De fasta tiderna är borttagna och ersatta med
+  organisationens egen formulering. Kontrollerat både med renderad hämtning och i
+  webbläsare — inga klockslag publiceras på sajten.
+- **Anonyma Narkomaner** angavs som öppen dygnet runt (P1-1 i avsnitt 3).
+  Bekräftat igen: nasverige.org anger "bemannad alla dagar" utan klockslag.
+  Tiderna är borttagna.
+- **Attentions anhörigtelefon** fanns i katalogen med egna telefontider. Den
+  kanalen finns inte längre på Attentions webbplats; anhörigstödet är i dag ett
+  frågeformulär med svar inom 72 timmar. Telefonposten är borttagen och
+  e-postkanalen ersatt med formuläret.
+- **PrevenTell** angav "De utökade öppettiderna gäller i nuläget året ut", ett
+  tidsbundet påstående som inte längre står på källan och som blir falskt efter
+  2026-12-31. Borttaget. Dygnetrunt-posten på samma nummer är omdöpt till
+  "Telefonsvarare" med organisationens egen formulering om återuppringning, så
+  att den inte kan läsas som bemannad linje.
+
+### 11.5 Trasiga primärkällor — åtgärdade
+
+- **1177** — primärkällan satt i en **oändlig omdirigeringsslinga** mellan
+  `/om-1177/...` och `/om-1177-vardguiden/...`. Verifierat med 50 hopp i curl och
+  med renderad hämtning (`ERR_TOO_MANY_REDIRECTS`). Både numren och dygnet
+  runt-tillgängligheten är korrekta; bara länken var död. Ersatt med
+  `ring-1177--fa-sjukvardsradgivning-dygnet-runt/`.
+- **DO** — primärkällan gav 404. Ersatt med `/om-do/kontakta-oss/fraga-do`, som
+  bekräftar både nummer och tider. DO har även ett kostnadsfritt nummer,
+  020-36 36 66, som saknas i katalogen. Inte tillagt här, eftersom posten är
+  märkt som myndighet och inte stödlinje.
+- **Attention**, **Kyrkans SOS**, **Välj att sluta** — primärkällorna pekade på
+  sidor som inte innehåller uppgifterna (översiktssida, startsida utan nummer
+  respektive den engelska sidan). Alla tre pekar nu på rätt sida, med den gamla
+  som `secondaryUrl`.
+
+### 11.6 Kvarstår — källan motsäger sig själv
+
+**SPES stödchatt.** Organisationens egen webbplats anger två olika tider:
+
+- Brödtexten på stödsidan: *"Spes Stödchatt, som har öppet onsdagar och söndagar 18:30-20:00"*
+- Sidfotsmenyn på samma sida: *"Stödchatt (ons & sön 19–21)"*
+
+Katalogen anger 19–21. Vilken uppgift som är aktuell går inte att avgöra ur
+källan, och gissning är inte ett alternativ. Telefonlinjen är verifierad
+(alla dagar 19–22). **Rekommendation:** fråga SPES direkt och uppdatera då
+`lastVerified` i samma ändring.
+
+### 11.7 Verifieringsdatum
+
+28 poster där både nummer och angiven tillgänglighet bekräftats utan avvikelse
+fick `lastVerified: 2026-11-28`. Poster där numret bekräftats men tillgängligheten
+inte kunnat kontrolleras fullt ut behöll sitt tidigare datum med avsikt:
+Socialstyrelsen, Folkhälsomyndigheten, Tryggare Sverige, Spelberoendes
+Riksförbund, Gamblers Anonymous, SPES, Randiga Huset, Transformering och WONSA.

@@ -4,10 +4,10 @@
   "name": "RFSL Ungdomsstödchatt",
   "organization": "RFSL Ungdom",
   "type": "direct_line",
-  "status": "active",
+  "status": "retired",
   "category": "identity_inclusion",
-  "shortDescription": "Chattstöd för unga hbtqia-personer och unga som funderar kring sexuell identitet eller könsidentitet.",
-  "longDescription": "RFSL Ungdomsstödchatt bemannas av kuratorer och erbjuder anonymt stöd för unga hbtqia-personer och unga som funderar kring sin sexuella identitet eller könsidentitet. Chatten tar upp hbtqia, sex, relationer, utsatthet, mående, rättigheter och vägar till annat stöd.",
+  "shortDescription": "Chatten är permanent stängd sedan hösten 2026.",
+  "longDescription": "RFSL Ungdoms stödchatt är permanent stängd sedan hösten 2026. RFSL Ungdom hänvisar i stället till sina kuratorer via Transformering och Sexmejlen, och till sin lista över andra stödorganisationer.",
   "helpsWith": [
     "hbtqia-fragor",
     "konsidentitet",
@@ -28,16 +28,8 @@
       "channel": "chat",
       "label": "Chatt",
       "url": "https://rfslungdom.se/hbtqia/stod/chatten/",
-      "openingHours": [
-        {
-          "days": [
-            "mon"
-          ],
-          "open": "18:00",
-          "close": "20:00",
-          "timezone": "Europe/Stockholm"
-        }
-      ]
+      "openingHours": [],
+      "note": "Chatten är permanent stängd sedan hösten 2026 enligt RFSL Ungdoms egen sida."
     }
   ],
   "accessibility": {
@@ -55,17 +47,18 @@
   },
   "source": {
     "primaryUrl": "https://rfslungdom.se/hbtqia/stod/chatten/",
-    "checkedAt": "2026-06-05",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
-    "featured": true,
+    "featured": false,
     "priority": 63,
-    "primaryLabel": "Chatta med RFSL Ungdom",
-    "availabilityLabel": "Chatt: måndagar 18-20"
+    "primaryLabel": "Chatten är stängd",
+    "availabilityLabel": "Permanent stängd sedan hösten 2026"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28",
+    "supportLine": false
   }
 }

@@ -247,9 +247,9 @@
     "emergencyText": "Vid akut fara för liv, ring 112."
   },
   "source": {
-    "primaryUrl": "https://kyrkanssos.se/",
+    "primaryUrl": "https://kyrkanssos.se/hitta-hjalp/",
     "secondaryUrl": "https://kyrkanssos.se/hitta-hjalp/sos-telefonen/",
-    "checkedAt": "2026-11-14",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
@@ -259,8 +259,8 @@
     "availabilityLabel": "Flera stödlinjer med olika öppettider"
   },
   "metadata": {
-    "lastVerified": "2026-11-14",
-    "nextReview": "2026-12-05",
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28",
     "resourceKind": "multi_service_support_organization",
     "supportLine": true
   }

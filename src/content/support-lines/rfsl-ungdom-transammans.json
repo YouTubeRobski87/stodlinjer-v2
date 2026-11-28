@@ -7,7 +7,7 @@
   "status": "active",
   "category": "identity_inclusion",
   "shortDescription": "Stöd, rådgivning och samtalsmottagning för unga hbtqia-personer, transpersoner och närstående.",
-  "longDescription": "RFSL Ungdom erbjuder chattstöd och vidare stödvägar för unga hbtqia-personer. RFSL och RFSL Ungdom driver Transformering för transfrågor, och Transammans erbjuder samtalsmottagning, mötesplatser och stöd för transpersoner, personer med transerfarenhet, personer som funderar kring könsidentitet och närstående.",
+  "longDescription": "RFSL Ungdoms stödchatt är permanent stängd sedan hösten 2026. RFSL och RFSL Ungdom driver Transformering för transfrågor, och Transammans erbjuder samtalsmottagning, mötesplatser och stöd för transpersoner, personer med transerfarenhet, personer som funderar kring könsidentitet och närstående.",
   "helpsWith": [
     "konsidentitet",
     "hbtqia-fragor",
@@ -24,22 +24,6 @@
     "anhoriga"
   ],
   "contactMethods": [
-    {
-      "id": "rfsl-ungdom-chat",
-      "channel": "chat",
-      "label": "RFSL Ungdomschatt",
-      "url": "https://rfslungdom.se/hbtqia/stod/",
-      "openingHours": [
-        {
-          "days": [
-            "mon"
-          ],
-          "open": "18:00",
-          "close": "20:00",
-          "timezone": "Europe/Stockholm"
-        }
-      ]
-    },
     {
       "id": "transformering",
       "channel": "web",
@@ -79,17 +63,17 @@
   "source": {
     "primaryUrl": "https://rfslungdom.se/hbtqia/stod/",
     "secondaryUrl": "https://transammans.se/hitta-stod/",
-    "checkedAt": "2026-06-05",
+    "checkedAt": "2026-11-28",
     "confidence": "high"
   },
   "display": {
     "featured": true,
     "priority": 62,
-    "primaryLabel": "Chatta med RFSL Ungdom",
-    "availabilityLabel": "RFSL Ungdomschatt: måndagar 18-20. Transformering och Transammans nås via webbformulär"
+    "primaryLabel": "Stöd via Transformering",
+    "availabilityLabel": "RFSL Ungdoms chatt är permanent stängd. Stöd via Transformering och Transammans"
   },
   "metadata": {
-    "lastVerified": "2026-06-05",
-    "nextReview": "2026-12-05"
+    "lastVerified": "2026-11-28",
+    "nextReview": "2027-05-28"
   }
 }
