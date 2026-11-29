@@ -60,4 +60,9 @@ if (friskFri.status !== 301 || friskFri.headers.get("location") !== "/stodlinjer
   throw new Error("/stodlinjer/frisk-fri/: redirect changed");
 }
 
+const rfslChat = await fetch(`${baseUrl}/stodlinjer/rfsl-ungdoms-stodchatt/`, { redirect: "manual" });
+if (rfslChat.status !== 301 || rfslChat.headers.get("location") !== "/stodlinjer/rfsl-ungdom-transammans/") {
+  throw new Error("/stodlinjer/rfsl-ungdoms-stodchatt/: redirect changed");
+}
+
 console.log(`Verified ${Object.keys(redirects).length} GSC redirects, technical 410s, and unaffected routes.`);

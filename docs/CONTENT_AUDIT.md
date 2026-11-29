@@ -271,9 +271,14 @@ allvarligaste fyndet i denna omgång.
 `metadata.supportLine: false`; den stängda chatten borttagen från
 `rfsl-ungdom-transammans`, som behåller Transformering och Transammans.
 
-**Observera:** `/stodlinjer/rfsl-ungdoms-stodchatt/` finns inte längre i bygget,
-eftersom routen bara genererar poster med `status: "active"`. Om sidan har
-inkommande länkar bör en omdirigering läggas till. Det är inte gjort här.
+`/stodlinjer/rfsl-ungdoms-stodchatt/` finns inte längre i bygget, eftersom
+routen bara genererar poster med `status: "active"`. Gamla länkar och
+sökresultat pekar därför på en sida som inte byggs. Åtgärdat 2026-11-29 med
+`src/pages/stodlinjer/rfsl-ungdoms-stodchatt.ts`, som svarar 301 till
+`/stodlinjer/rfsl-ungdom-transammans/` — samma organisation, samma målgrupp,
+och det stöd från RFSL Ungdom som faktiskt finns kvar. Samma mönster som
+`frisk-fri.ts`. Omdirigeringen kontrolleras av
+`scripts/verify-gsc-404-redirects.mjs`, så den kan inte tas bort obemärkt.
 
 ### 11.3 Felaktiga öppettider — åtgärdade
 
