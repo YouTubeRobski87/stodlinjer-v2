@@ -44,8 +44,6 @@ const ogImageUrl = Astro.props.ogImage ? new URL(Astro.props.ogImage, Astro.url)
          woff2 requests start sooner. -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
-    <GoogleAnalytics />
-
     <script is:inline>
       // Set theme + palette before paint to avoid a flash. Theme honours the
       // saved choice, else the OS preference. Palette defaults to periwinkle
@@ -70,8 +68,21 @@ const ogImageUrl = Astro.props.ogImage ? new URL(Astro.props.ogImage, Astro.url)
     <AcuteStrip />
     <slot />
     {showLauncher && <Launcher />}
+    <button id="analytics-settings" type="button" hidden>Ändra statistikval</button>
     <ConsentBanner />
+    <GoogleAnalytics />
     <style>
+      #analytics-settings {
+        display: block;
+        margin: 0 auto 6rem;
+        padding: 0.75rem;
+        font: inherit;
+        color: var(--foreground);
+        background: transparent;
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      #analytics-settings[hidden] { display: none; }
       /* Off-screen until a keyboard user tabs to it, then it drops into view
          at the top-left as the first focus stop. */
       .skip-link {

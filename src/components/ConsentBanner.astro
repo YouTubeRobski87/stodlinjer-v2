@@ -1,15 +1,3 @@
----
-// Cookie consent for analytics.
-//
-// Hidden in the markup and only revealed by the script below when no choice is
-// stored, so a returning visitor never sees it flash. Declining is as easy as
-// accepting — this is a crisis site, and nobody should feel pushed into being
-// measured to reach help.
-//
-// Pairs with <GoogleAnalytics />, which sets analytics_storage to "denied" by
-// default; this component is the only thing that ever grants it.
----
-
 <div
   class="consent"
   id="consent-banner"
@@ -18,11 +6,13 @@
   aria-describedby="consent-text"
   hidden
 >
-  <p class="consent__title" id="consent-title">Kakor för statistik</p>
+  <p class="consent__title" id="consent-title">Frivillig statistik</p>
   <p class="consent__text" id="consent-text">
-    Vi vill gärna mäta hur sidan används, för att kunna göra den bättre. Det är helt frivilligt –
-    sidan fungerar likadant om du tackar nej.
+    Får vi räkna sidvisningar med Google Analytics? Google får då bland annat din
+    IP-adress. Du kan alltid tacka nej eller ändra dig längst ned på sidan.
+    <a href="/cookiepolicy/">Så fungerar statistiken</a>
   </p>
+  <p id="consent-status" role="status"></p>
   <div class="consent__actions">
     <button class="consent__btn consent__btn--accept" type="button" data-consent="granted">
       Tillåt statistik
@@ -35,6 +25,8 @@
 
 <style>
   .consent {
+    max-height: 65dvh;
+    overflow: auto;
     position: fixed;
     left: var(--space-6);
     bottom: var(--space-6);
@@ -61,6 +53,8 @@
     line-height: 1.5;
     color: var(--muted);
   }
+  #consent-status:not(:empty) { margin-bottom: var(--space-3); }
+  .consent__text a { text-decoration: underline; }
   .consent__actions {
     display: flex;
     gap: var(--space-2);
@@ -96,6 +90,8 @@
      support must never be blocked by a cookie notice. */
   @media (max-width: 560px) {
     .consent {
+    max-height: 65dvh;
+    overflow: auto;
       left: var(--space-4);
       right: var(--space-4);
       bottom: calc(var(--space-4) + 4.5rem);
@@ -105,6 +101,8 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .consent {
+    max-height: 65dvh;
+    overflow: auto;
       animation: consent-in 0.2s ease-out;
     }
     @keyframes consent-in {
@@ -115,66 +113,3 @@
     }
   }
 </style>
-
-<script>
-  // Storage key is shared with GoogleAnalytics.astro, which re-applies a stored
-  // "granted" on later page loads.
-  const STORAGE_KEY = "cookie-consent";
-  const banner = document.getElementById("consent-banner");
-
-  function readChoice(): string | null {
-    try {
-      return localStorage.getItem(STORAGE_KEY);
-    } catch {
-      return null;
-    }
-  }
-
-  if (banner) {
-    // Blocked storage (private mode) would make the banner reappear on every
-    // page, so it stays hidden and consent stays denied.
-    let storageWorks = true;
-    try {
-      localStorage.setItem(STORAGE_KEY + ":probe", "1");
-      localStorage.removeItem(STORAGE_KEY + ":probe");
-    } catch {
-      storageWorks = false;
-    }
-
-    if (storageWorks && readChoice() === null) {
-      banner.hidden = false;
-    }
-
-    banner.addEventListener("click", (event) => {
-      const button = (event.target as HTMLElement).closest<HTMLElement>("[data-consent]");
-      if (!button) return;
-
-      const choice = button.dataset.consent === "granted" ? "granted" : "denied";
-      try {
-        localStorage.setItem(STORAGE_KEY, choice);
-      } catch {
-        // Nothing stored: the choice still applies for this page view.
-      }
-
-      if (choice === "granted") {
-        const analyticsWindow = window as Window & {
-          gtag?: (...args: unknown[]) => void;
-        };
-        analyticsWindow.gtag?.("consent", "update", { analytics_storage: "granted" });
-
-        // The page_view for THIS page already went out under the denied
-        // default, as a cookieless ping that GA4 does not report. Granting
-        // consent does not re-send it, so without this the page a visitor
-        // accepted on is never counted — and on a site where most visits are
-        // one or two pages, that is most of the consenting traffic.
-        //
-        // No double count: a returning visitor with a stored "granted" never
-        // sees the banner, because GoogleAnalytics.astro applies the grant
-        // before `config` and that page_view is already a measured one.
-        analyticsWindow.gtag?.("event", "page_view");
-      }
-
-      banner.hidden = true;
-    });
-  }
-</script>

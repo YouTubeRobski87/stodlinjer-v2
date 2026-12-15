@@ -1,54 +1,132 @@
----
-// Google Analytics 4 (gtag.js) with Consent Mode v2.
-//
-// Keep the production measurement ID in source control. This component is
-// part of the shared layout, and a missing build-time environment variable
-// must never be able to remove analytics silently from every page.
-//
-// Consent: storage is denied by default and only granted once the visitor
-// accepts in <ConsentBanner />. The default MUST be pushed to dataLayer
-// before gtag.js executes, so the inline block below comes first.
-const measurementId = "G-333BFW1N0N";
----
+<script>
+  const key = "cookie-consent";
+  const banner = document.querySelector<HTMLElement>("#consent-banner")!;
+  const settings = document.querySelector<HTMLButtonElement>("#analytics-settings");
+  const status = document.querySelector<HTMLElement>("#consent-status")!;
+  if (settings) settings.hidden = false;
+  let frame: HTMLIFrameElement | undefined;
+  let counted = false;
+  let editing = false;
+  let failed = false;
 
-<>
-  <script is:inline define:vars={{ measurementId }}>
-    // define:vars wraps this in an IIFE, so gtag is assigned to window
-    // explicitly — a bare `function gtag()` would stay local and later
-    // event tracking calling window.gtag(...) would fail.
-    window.dataLayer = window.dataLayer || [];
-    window.gtag =
-      window.gtag ||
-      function () {
-        window.dataLayer.push(arguments);
-      };
-
-    // Nothing is stored until the visitor agrees. wait_for_update gives the
-    // stored-choice check below a moment to land before the first hit.
-    window.gtag("consent", "default", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied",
-      wait_for_update: 500,
-    });
-
-    // Re-apply a previous "accept" so returning visitors are measured from
-    // the very first hit instead of after the banner script runs.
+  function choice() {
+    if (failed) return "blocked";
     try {
-      if (localStorage.getItem("cookie-consent") === "granted") {
-        window.gtag("consent", "update", { analytics_storage: "granted" });
-      }
-    } catch (_) {
-      // Private mode / blocked storage: stay denied.
+      // A stale grant must not survive read-only storage.
+      localStorage.setItem(key + ":probe", "1");
+      localStorage.removeItem(key + ":probe");
+      const value = localStorage.getItem(key);
+      return value === "granted" || value === "denied" ? value : null;
+    } catch {
+      return "blocked";
     }
+  }
 
-    window.gtag("js", new Date());
-    window.gtag("config", measurementId);
-  </script>
-  <script
-    is:inline
-    async
-    src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`}
-  />
-</>
+  function clearAnalyticsCookies() {
+    // Older versions used GA cookies on both the host and the apex domain.
+    try {
+      for (const pair of document.cookie.split(";")) {
+        const name = pair.split("=")[0].trim();
+        if (!/^(_ga(?:_[\w-]+)?|_gid|_gat(?:_[\w-]+)?|_gac_[\w-]+)$/.test(name)) continue;
+        const domains = ["", "; Domain=" + location.hostname];
+        if (location.hostname.endsWith(".stodlinjer.se")) domains.push("; Domain=stodlinjer.se");
+        for (const domain of domains) {
+          document.cookie = name + "=; Max-Age=0; Path=/" + domain;
+        }
+      }
+    } catch {
+      // Cookie access can be blocked independently of localStorage.
+    }
+  }
+
+  function stop() {
+    // Removing the isolated browsing context also destroys its timers and listeners.
+    // Also block any queued unload beacons before detaching the document.
+    if (frame?.contentDocument?.head && frame.contentWindow) {
+      const policy = frame.contentDocument.createElement("meta");
+      policy.httpEquiv = "Content-Security-Policy";
+      policy.content = "default-src 'none'";
+      frame.contentDocument.head.append(policy);
+      Reflect.set(frame.contentWindow, "ga-disable-G-333BFW1N0N", true);
+    }
+    frame?.remove();
+    frame = undefined;
+    clearAnalyticsCookies();
+  }
+
+  function sync() {
+    const value = choice();
+    banner.hidden = value !== null && !editing;
+    if (settings) settings.textContent = value === "granted"
+      ? "Återkalla statistik" : "Ändra statistikval";
+    status.textContent = value === "blocked"
+      ? "Statistik är avstängd. Det går inte att spara ditt val i webbläsaren."
+      : "";
+    if (value !== "granted") {
+      stop();
+      return;
+    }
+    if (frame || counted) return;
+    const target = document.createElement("iframe");
+    target.hidden = true;
+    target.title = "Statistik";
+    target.referrerPolicy = "no-referrer";
+    // A neutral document keeps automatic form/link listeners away from the site.
+    // Its CSP permits only the tag and GA4 collection, never conversion pixels.
+    target.src = "/analytics-frame.html";
+    target.addEventListener("load", () => {
+      if (frame !== target || counted) return;
+      if (choice() !== "granted") return stop();
+      counted = true;
+      target.contentWindow?.postMessage("count-view", location.origin);
+    }, { once: true });
+    frame = target;
+    document.body.append(target);
+  }
+
+  function save(value: "granted" | "denied") {
+    editing = false;
+    if (value === "denied") stop();
+    try {
+      localStorage.setItem(key, value);
+      if (localStorage.getItem(key) !== value) throw new Error();
+      failed = false;
+    } catch {
+      failed = true;
+      stop();
+      try { localStorage.removeItem(key); } catch { /* unavailable */ }
+      status.textContent = "Statistik är avstängd. Ditt val kunde inte sparas.";
+      banner.hidden = false;
+      return;
+    }
+    sync();
+    if (settings && banner.contains(document.activeElement)) {
+      settings.focus({ preventScroll: true });
+    }
+  }
+
+  settings?.addEventListener("click", () => {
+    if (frame || choice() === "granted") {
+      save("denied");
+      return;
+    }
+    editing = true;
+    sync();
+    banner.querySelector("button")?.focus({ preventScroll: true });
+  });
+  banner.addEventListener("click", (event) => {
+    const button = (event.target as Element).closest<HTMLElement>("[data-consent]");
+    if (event.isTrusted && button && !banner.hidden) save(button.dataset.consent === "granted" ? "granted" : "denied");
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) {
+      editing = false;
+      sync();
+    }
+  });
+  window.addEventListener("pageshow", sync);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) sync();
+  });
+  sync();
+</script>

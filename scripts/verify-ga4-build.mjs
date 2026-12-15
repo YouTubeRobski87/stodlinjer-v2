@@ -23,7 +23,7 @@ function count(text, search) {
 }
 
 const htmlFiles = await findHtmlFiles(CLIENT_DIRECTORY);
-if (htmlFiles.length === 0) {
+if (htmlFiles.length < 2 || !htmlFiles.includes(path.join(CLIENT_DIRECTORY, "analytics-frame.html"))) {
   throw new Error("No generated HTML found under dist/client. Run the Astro build first.");
 }
 
@@ -32,27 +32,38 @@ const failures = [];
 for (const filePath of htmlFiles) {
   const html = await readFile(filePath, "utf8");
   const relativePath = path.relative(process.cwd(), filePath);
-  const loaderUrl = `${TAG_LOADER_PREFIX}${EXPECTED_MEASUREMENT_ID}`;
-  const consentIndex = html.search(/gtag\(["']consent["'],\s*["']default["']/);
-  const configIndex = html.search(/gtag\(["']config["']/);
   const unexpectedIds = [...html.matchAll(/\bG-[A-Z0-9]+\b/g)]
     .map(([id]) => id)
     .filter((id) => id !== EXPECTED_MEASUREMENT_ID);
 
-  if (count(html, loaderUrl) !== 1) {
-    failures.push(`${relativePath}: expected exactly one GA4 loader for ${EXPECTED_MEASUREMENT_ID}`);
+  // The neutral frame has no static tag, even on a direct visit.
+  if (/<(?:script|link|iframe|img)\b[^>]*(?:src|href)\s*=\s*["']?[^>\s]*?(?:googletagmanager|google-analytics|doubleclick|analytics-frame\.html)/i.test(html)) {
+    failures.push(relativePath + ": unconditional analytics resource");
   }
-  if (count(html, TAG_LOADER_PREFIX) !== 1) {
-    failures.push(`${relativePath}: expected exactly one gtag.js loader`);
-  }
-  if (configIndex === -1 || count(html, 'gtag("config"') !== 1) {
-    failures.push(`${relativePath}: expected exactly one GA4 config call`);
-  }
-  if (consentIndex === -1 || consentIndex > configIndex) {
-    failures.push(`${relativePath}: Consent Mode default must run before GA4 config`);
-  }
-  if (!html.includes('analytics_storage:"denied"') && !html.includes('analytics_storage: "denied"')) {
-    failures.push(`${relativePath}: analytics storage is not denied by default`);
+
+  if (filePath === path.join(CLIENT_DIRECTORY, "analytics-frame.html")) {
+    const guard = html.indexOf('localStorage.getItem("cookie-consent") !== "granted"');
+    const deny = html.indexOf('gtag("consent", "default"');
+    const grant = html.indexOf('gtag("consent", "update"');
+    const config = html.indexOf('gtag("config"');
+    const view = html.indexOf('gtag("event", "page_view")');
+    const loader = html.indexOf(TAG_LOADER_PREFIX);
+    if (!(guard >= 0 && guard < deny && deny < grant && grant < config && config < view && view < loader)
+      || !html.includes('event.source !== parent') || !html.includes('event.origin !==')
+      || !html.includes('analytics_storage: "denied"') || !html.includes('analytics_storage: "granted"')
+      || !html.includes('send_page_view: false') || !html.includes('page_referrer: ""')
+      || !html.includes('page_location: "https://www.stodlinjer.se/"')
+      || !html.includes('page_title: "Stödlinjer"')
+      || !html.includes("connect-src https://*.google-analytics.com/g/collect;")
+      || count(html, EXPECTED_MEASUREMENT_ID) !== 1 || count(html, TAG_LOADER_PREFIX) !== 1
+      || count(html, 'gtag("config"') !== 1 || count(html, 'gtag("event"') !== 1) {
+      failures.push(relativePath + ": invalid consent gate, tag or page view");
+    }
+  } else if (/(?:googletagmanager\.com|google-analytics\.com|\bgtag\s*\()/i.test(html)
+    || count(html, "/analytics-frame.html") !== 1 || count(html, 'id="analytics-settings"') !== 1
+    || count(html, 'data-consent="granted"') !== 1 || count(html, 'data-consent="denied"') !== 1
+    || !html.includes("cookie-consent") || !html.includes("ga-disable-" + EXPECTED_MEASUREMENT_ID)) {
+    failures.push(relativePath + ": missing consent controls or unexpected direct tracking");
   }
   if (unexpectedIds.length > 0) {
     failures.push(`${relativePath}: unexpected measurement ID(s): ${[...new Set(unexpectedIds)].join(", ")}`);

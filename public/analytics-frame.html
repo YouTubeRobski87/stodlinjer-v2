@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.googletagmanager.com/gtag/js; connect-src https://*.google-analytics.com/g/collect; img-src https://*.google-analytics.com/g/collect">
+  <title>Stödlinjer</title>
+</head>
+<body>
+<script>
+  // No tag on direct visits. Only the consent controller can start this frame.
+  function start(event) {
+    if (location.search || location.hash || location.pathname !== "/analytics-frame.html") return;
+    if (parent === window || event.source !== parent || event.data !== "count-view") return;
+    if (event.origin !== new URL(location.href).origin) return;
+    if (localStorage.getItem("cookie-consent") !== "granted") return;
+    window.removeEventListener("message", start);
+
+    const id = "G-333BFW1N0N";
+    window.dataLayer = [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("consent", "default", {
+      analytics_storage: "denied", ad_storage: "denied",
+      ad_user_data: "denied", ad_personalization: "denied"
+    });
+    gtag("consent", "update", { analytics_storage: "granted" });
+    gtag("js", new Date());
+    gtag("config", id, {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: 2592000,
+      page_location: "https://www.stodlinjer.se/",
+      page_title: "Stödlinjer",
+      page_referrer: ""
+    });
+    gtag("event", "page_view");
+    window.addEventListener("pagehide", () => { window["ga-disable-" + id] = true; });
+    const loader = document.createElement("script");
+    loader.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    loader.referrerPolicy = "no-referrer";
+    document.head.append(loader);
+  }
+  window.addEventListener("message", start);
+</script>
+</body>
+</html>
