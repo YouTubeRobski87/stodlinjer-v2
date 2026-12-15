@@ -4,6 +4,10 @@ import { chromium } from "playwright";
 
 const origin = "https://www.stodlinjer.se";
 const loader = "https://www.googletagmanager.com/gtag/js?id=G-333BFW1N0N";
+const frameUrl = "https://stodlinjer-v2-e9ei.onrender.com/analytics-frame.html";
+// Explicit local opt-in only. CI never needs outbound traffic to Google.
+const live = process.env.TEST_REAL_GTAG === "1";
+let tagBytes;
 const key = "cookie-consent";
 const settings = "#analytics-settings";
 const grant = '[data-consent="granted"]';
@@ -12,12 +16,14 @@ const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || u
 const mock = `
   const commands = dataLayer.map(args => [...args]);
   const config = commands.find(row => row[0] === "config")[2];
-  document.cookie = "_ga=test; Path=/; Domain=stodlinjer.se";
-  document.cookie = "_ga_333BFW1N0N=test; Path=/";
+  document.cookie = "_ga=test; Path=/; Secure; SameSite=None; Partitioned";
+  document.cookie = "_ga_333BFW1N0N=test; Path=/; Secure; SameSite=None; Partitioned";
   const send = () => fetch("https://region1.google-analytics.com/g/collect?" +
     new URLSearchParams({ en: "page_view", dl: config.page_location, dt: config.page_title, dr: config.page_referrer }));
   if (config.send_page_view !== false) send();
-  for (const row of commands) if (row[0] === "event" && row[1] === "page_view") send();
+  for (const row of commands) if (row[0] === "event" && row[1] === "page_view") {
+    send().then(() => row[2].event_callback());
+  }
   // A conversion pixel could disclose the parent URL. CSP must block it.
   fetch("https://region1.google-analytics.com/measurement/conversion").catch(() => {});
 `;
@@ -29,6 +35,10 @@ async function scenario(name, run) {
   await context.route("**/*", async route => {
     const request = route.request();
     const url = new URL(request.url());
+    if (url.href === frameUrl) {
+      if (request.headers().referer) errors.push("frame received referrer");
+      return route.fulfill({ path: "dist/client/analytics-frame.html" });
+    }
     if (url.origin === origin) {
       const file = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
       try {
@@ -40,7 +50,12 @@ async function scenario(name, run) {
     if (!/google|doubleclick/.test(url.hostname)) return route.abort();
     requests.push({ url, referrer: request.headers().referer, body: request.postData() || "" });
     if (url.href === loader) {
-      return route.fulfill({ contentType: "text/javascript", body: mock });
+      if (live && !tagBytes) {
+        const response = await context.request.get(loader, { maxRedirects: 0 });
+        assert.equal(response.status(), 200);
+        tagBytes = await response.body();
+      }
+      return route.fulfill({ contentType: "text/javascript", body: live ? tagBytes : mock });
     }
     return route.fulfill({ status: 204, headers: { "Access-Control-Allow-Origin": "*" } });
   });
@@ -51,7 +66,7 @@ async function scenario(name, run) {
     await target.waitForSelector(settings, { state: "attached" });
   };
   async function check(n) {
-    for (let tries = 0; requests.length < n * 2 && tries < 40; ++tries) await page.waitForTimeout(50);
+    for (let tries = 0; requests.length < n * 2 && tries < 150; ++tries) await page.waitForTimeout(50);
     await page.waitForTimeout(200);
     assert.deepEqual(errors, [], name);
     assert.equal(requests.filter(x => x.url.href === loader).length, n, name + " loaders");
@@ -118,8 +133,14 @@ try {
     await visit(second);
     await check(4);
     assert.equal((await context.cookies()).filter(c => c.name.startsWith("_ga")).length, 2);
+    const frame = page.frames().find(f => f.url() === frameUrl);
+    assert.ok(frame);
+    assert.equal(await frame.evaluate(() => {
+      try { return Boolean(parent.document); } catch { return false; }
+    }), false);
+    assert.equal(await frame.evaluate(() => document.referrer), "");
     await page.click(settings);
-    await second.waitForSelector('iframe[src="/analytics-frame.html"]', { state: "detached" });
+    await second.waitForSelector('iframe[src$="/analytics-frame.html"]', { state: "detached" });
     assert.equal((await context.cookies()).filter(c => c.name.startsWith("_ga")).length, 0);
     await second.reload();
     await page.reload();
@@ -163,8 +184,58 @@ try {
     await page.goBack();
     await check(2);
   });
+  await scenario("legacy grant needs renewal and previous denial stands", async ({ page, visit, check }) => {
+    await visit();
+    await page.evaluate(k => localStorage.setItem(k, "granted"), key);
+    await page.reload();
+    await page.waitForSelector(grant);
+    await check(0);
+    await page.click(deny);
+    await page.reload();
+    assert.equal(await page.locator(grant).isVisible(), false);
+    await check(0);
+  });
+  await scenario("read-only after grant, writable after reload", async ({ page, context, visit, check }) => {
+    await visit();
+    await page.click(grant);
+    await check(1);
+    await page.evaluate(() => {
+      for (const op of ["setItem", "removeItem", "clear"]) {
+        Storage.prototype[op] = () => { throw new DOMException("read only", "QuotaExceededError"); };
+      }
+    });
+    await page.click(settings);
+    await page.waitForSelector('iframe[src$="/analytics-frame.html"]', { state: "detached" });
+    assert.equal((await context.cookies()).filter(c => /^(?:_ga|__Host-statistics)/.test(c.name)).length, 0);
+    assert.equal(await page.evaluate(k => localStorage.getItem(k), key), "granted:v2");
+    await page.reload();
+    await page.waitForSelector(grant);
+    await check(1);
+  });
+  await scenario("mobile controls remain uncovered", async ({ page, visit, check }) => {
+    for (const [width, height] of [[320,568], [375,667], [390,844], [430,932]]) {
+      await page.setViewportSize({ width, height });
+      for (const path of ["/", "/chatt/", "/stodlinjer/1177-vardguiden/"]) {
+        await visit(page, path);
+        await page.waitForSelector(grant);
+        const overlap = await page.evaluate(() => {
+          const banner = document.querySelector("#consent-banner");
+          const b = banner.getBoundingClientRect();
+          return [...document.querySelectorAll('a[href^="tel:"],.topbar a,.topbar button,textarea')].some(el => {
+            const r = el.getBoundingClientRect();
+            return r.width && r.height && r.bottom > b.top && r.top < b.bottom && r.right > b.left && r.left < b.right;
+          });
+        });
+        assert.equal(overlap, false, path + " at " + width);
+        await page.locator(grant).click({ trial: true });
+        await page.locator(deny).click({ trial: true });
+      }
+    }
+    await check(0);
+  });
   await scenario("direct frame cannot track", async ({ page, check }) => {
     await page.goto(origin + "/analytics-frame.html");
+    await page.goto(frameUrl);
     await check(0);
   });
 } finally { await browser.close(); }

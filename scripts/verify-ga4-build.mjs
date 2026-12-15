@@ -42,14 +42,16 @@ for (const filePath of htmlFiles) {
   }
 
   if (filePath === path.join(CLIENT_DIRECTORY, "analytics-frame.html")) {
-    const guard = html.indexOf('localStorage.getItem("cookie-consent") !== "granted"');
+    const guard = html.indexOf('event.data !== "count-view-v2"');
     const deny = html.indexOf('gtag("consent", "default"');
     const grant = html.indexOf('gtag("consent", "update"');
     const config = html.indexOf('gtag("config"');
-    const view = html.indexOf('gtag("event", "page_view")');
+    const view = html.indexOf('gtag("event", "page_view", { event_callback: closeMeasurement })');
     const loader = html.indexOf(TAG_LOADER_PREFIX);
     if (!(guard >= 0 && guard < deny && deny < grant && grant < config && config < view && view < loader)
-      || !html.includes('event.source !== parent') || !html.includes('event.origin !==')
+      || !html.includes('event.source !== parent') || !html.includes('event.origin !== "https://www.stodlinjer.se"')
+      || !html.includes('location.href !== "https://stodlinjer-v2-e9ei.onrender.com/analytics-frame.html"')
+      || !html.includes('event_callback: closeMeasurement') || !html.includes('SameSite=None;Secure;Partitioned')
       || !html.includes('analytics_storage: "denied"') || !html.includes('analytics_storage: "granted"')
       || !html.includes('send_page_view: false') || !html.includes('page_referrer: ""')
       || !html.includes('page_location: "https://www.stodlinjer.se/"')
@@ -62,7 +64,8 @@ for (const filePath of htmlFiles) {
   } else if (/(?:googletagmanager\.com|google-analytics\.com|\bgtag\s*\()/i.test(html)
     || count(html, "/analytics-frame.html") !== 1 || count(html, 'id="analytics-settings"') !== 1
     || count(html, 'data-consent="granted"') !== 1 || count(html, 'data-consent="denied"') !== 1
-    || !html.includes("cookie-consent") || !html.includes("ga-disable-" + EXPECTED_MEASUREMENT_ID)) {
+    || !html.includes("cookie-consent") || !html.includes("__Host-statistics-v2")
+    || !html.includes("granted:v2") || !html.includes("https://stodlinjer-v2-e9ei.onrender.com")) {
     failures.push(relativePath + ": missing consent controls or unexpected direct tracking");
   }
   if (unexpectedIds.length > 0) {

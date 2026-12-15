@@ -68,8 +68,8 @@ const ogImageUrl = Astro.props.ogImage ? new URL(Astro.props.ogImage, Astro.url)
     <AcuteStrip />
     <slot />
     {showLauncher && <Launcher />}
-    <button id="analytics-settings" type="button" hidden>Ändra statistikval</button>
     <ConsentBanner />
+    <button id="analytics-settings" type="button" hidden>Ändra statistikval</button>
     <GoogleAnalytics />
     <style>
       #analytics-settings {

@@ -9,15 +9,35 @@
 </head>
 <body>
 <script>
-  // No tag on direct visits. Only the consent controller can start this frame.
-  function start(event) {
-    if (location.search || location.hash || location.pathname !== "/analytics-frame.html") return;
-    if (parent === window || event.source !== parent || event.data !== "count-view") return;
-    if (event.origin !== new URL(location.href).origin) return;
-    if (localStorage.getItem("cookie-consent") !== "granted") return;
-    window.removeEventListener("message", start);
+  const id = "G-333BFW1N0N";
+  let started = false;
+  let closedForMeasurement = false;
 
-    const id = "G-333BFW1N0N";
+  function closeMeasurement() {
+    if (closedForMeasurement) return;
+    closedForMeasurement = true;
+    window["ga-disable-" + id] = true;
+    const policy = document.createElement("meta");
+    policy.httpEquiv = "Content-Security-Policy";
+    policy.content = "default-src 'none'";
+    document.head.append(policy);
+  }
+
+  function revoke() {
+    closeMeasurement();
+    for (const name of ["_ga", "_ga_333BFW1N0N"]) {
+      document.cookie = name + "=; Path=/; Max-Age=0; Secure; SameSite=None; Partitioned";
+    }
+  }
+
+  // Never run on the site origin, on direct visits, or embedded by another site.
+  window.addEventListener("message", (event) => {
+    if (location.href !== "https://stodlinjer-v2-e9ei.onrender.com/analytics-frame.html") return;
+    if (parent === window || event.source !== parent || event.origin !== "https://www.stodlinjer.se") return;
+    if (event.data === "stop") return revoke();
+    if (event.data !== "count-view-v2" || started || closedForMeasurement) return;
+    started = true;
+
     window.dataLayer = [];
     function gtag() { window.dataLayer.push(arguments); }
     gtag("consent", "default", {
@@ -30,19 +50,20 @@
       send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
+      cookie_domain: "none",
+      cookie_flags: "SameSite=None;Secure;Partitioned",
       cookie_expires: 2592000,
       page_location: "https://www.stodlinjer.se/",
       page_title: "Stödlinjer",
       page_referrer: ""
     });
-    gtag("event", "page_view");
-    window.addEventListener("pagehide", () => { window["ga-disable-" + id] = true; });
+    gtag("event", "page_view", { event_callback: closeMeasurement });
+    window.addEventListener("pagehide", closeMeasurement);
     const loader = document.createElement("script");
     loader.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
     loader.referrerPolicy = "no-referrer";
     document.head.append(loader);
-  }
-  window.addEventListener("message", start);
+  });
 </script>
 </body>
 </html>
