@@ -10,7 +10,8 @@
     "check": "astro check",
     "test": "node --experimental-strip-types src/lib/crisisDetect.test.ts && node --experimental-strip-types src/lib/verifiedCatalog.test.ts",
     "perf:audit": "node scripts/performance-audit.mjs",
-    "verify:analytics": "node scripts/verify-ga4-build.mjs"
+    "verify:analytics": "node scripts/verify-ga4-build.mjs",
+    "test:analytics": "node scripts/test-ga4-browser.mjs"
   },
   "engines": {
     "node": ">=22.6.0"
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@types/node": "^26.0.0",
+    "playwright": "1.66.0",
     "typescript": "^5.7.0"
   }
 }
