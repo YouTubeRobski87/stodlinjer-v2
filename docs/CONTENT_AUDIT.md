@@ -409,3 +409,60 @@ Information och relationer.
 `.section__h` behåller sin typografi oberoende av taggen. Ändringen rör alla
 stödlinjesidor samtidigt, vilket är skälet att den inte gjordes i samband med
 den nya posten: den hör hemma i en egen ändring med egen visuell kontroll.
+
+### 12.4 Startsidans kortfilter viker inte å, ä och ö
+
+**Problem:** `src/pages/index.astro` filtrerar stödlinjekorten med en rak
+delsträngsjämförelse (`(card.dataset.search ?? "").includes(query)`, rad ~816).
+Söksträngen gemenomvandlas men viks inte. `foldSwedish` i
+[`src/lib/searchText.ts`](../src/lib/searchText.ts) finns och används av både
+artikelsökningen på samma sida och `supportLineSearch.ts`, men inte här.
+
+**Följd:** Samma sökning ger olika resultat beroende på om läsaren skriver
+svenska tecken eller inte. Uppmätt i produktion 2026-12-16, 52 kort:
+
+| Sökord | Med å/ä/ö | Utan |
+| --- | --- | --- |
+| självmord | 11 | 3 |
+| ångest | 12 | 4 |
+| äldre | 1 | 0 |
+| göteborg | 1 | 0 |
+
+Den som skriver `sjalvmord` — för att tangentbordet saknar tecknen, för att
+det går fortare, eller för att hen stavar på det sättet — ser åtta stödlinjer
+färre än den som skriver `självmord`. På den här sajten är det skillnaden
+mellan att hitta hjälp och att tro att den inte finns.
+
+**Riktning:** Vik både `data-search`-strängen och söksträngen genom
+`foldSwedish` innan jämförelsen, på samma sätt som artikelsökningen redan gör.
+Ändringen är liten men rör sökvägen för hela startsidan och bör ha egna
+testfall innan den släpps.
+
+### 12.5 Den flytande knappen täcker kortyta under scroll
+
+**Problem:** Stödkompassens knapp är `position: fixed`. När sidan rullar
+passerar korten under den, och den täcker en 50×50-ruta av det kort som råkar
+ligga där — ibland en korttitel eller en öppettidsknapp.
+
+**Följd:** Begränsad. Ytan krymptes från 228×50 till 50×50 (från 49 % till
+13 % av en telefons bredd) i 447b232, sökrutan ligger aldrig under knappen,
+och vid sidans slut står ingenting under den. Länkarna som berörs sträcker sig
+långt utanför knappen och går att träffa. Men överlappet finns.
+
+**Riktning:** Det här är inneboende i en flytande knapp och går inte att mäta
+bort — bara att designa bort. Alternativen är att dölja knappen under
+nedåtscroll och ta fram den vid uppåtscroll, eller att flytta ingången till en
+fast plats i sidfoten. Båda ändrar beteendet och hör hemma i ett eget beslut,
+inte i en städning.
+
+### 12.6 Åtgärdat i samma omgång
+
+Två fynd från samma kontroll gick att laga direkt och ligger i 447b232:
+
+- `--subtle` klarade inte WCAG AA (3,49:1 i ljust läge). Nu 4,62 mot
+  bakgrunden och 4,81 mot kortytan i ljust, 4,91 respektive 4,53 i mörkt.
+- Korten är grid-objekt med `min-width: auto`, så den bredaste obrytbara raden
+  i ett kort dimensionerade hela grid-spåret. Dokumentet blev 461 px brett på
+  en 375 px-telefon och hela startsidan scrollade i sidled med kapad
+  korttext. `min-width: 0` på `.card` tog bort det; överskottet är nu 0 px vid
+  320, 375 och 390 px.
