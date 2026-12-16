@@ -466,3 +466,25 @@ Två fynd från samma kontroll gick att laga direkt och ligger i 447b232:
   en 375 px-telefon och hela startsidan scrollade i sidled med kapad
   korttext. `min-width: 0` på `.card` tog bort det; överskottet är nu 0 px vid
   320, 375 och 390 px.
+
+### 12.7 Tre ekonomiposter från v1 som saknas i katalogen
+
+**Problem:** Följande fanns i v1-katalogen men hittas inte bland v2:s poster
+vid jämförelse på namn och webbdomän (2026-12-16):
+
+- Kronofogdens kundservice
+- Kommunal budget- och skuldrådgivning
+- Konsumentverkets vägledning
+
+**Följd:** Ekonomiskt stöd nämns i artiklarna men går inte att hitta som
+egna poster i katalogen.
+
+**Riktning:** Verifiera varje post mot aktuell officiell källa före
+publicering, med `source.primaryUrl` och `metadata.lastVerified`. Återanvänd
+inte kontaktuppgifter från v1 utan verifiering. Kontrollera dubbletter, och
+sätt `metadata.supportLine: false` där det är en myndighet eller rådgivning
+och inte en stödlinje. Den kommunala rådgivningen skiljer sig mellan
+kommuner och har inget gemensamt nummer att utgå från utan källa.
+
+v1 finns kvar som historiskt arkiv i GitHub-repot
+`YouTubeRobski87/stodlinjer`.
