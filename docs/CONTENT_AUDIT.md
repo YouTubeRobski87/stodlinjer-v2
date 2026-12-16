@@ -352,3 +352,60 @@ fick `lastVerified: 2026-11-28`. Poster där numret bekräftats men tillgänglig
 inte kunnat kontrolleras fullt ut behöll sitt tidigare datum med avsikt:
 Socialstyrelsen, Folkhälsomyndigheten, Tryggare Sverige, Spelberoendes
 Riksförbund, Gamblers Anonymous, SPES, Randiga Huset, Transformering och WONSA.
+
+---
+
+## 12. Backlog efter första lokala verksamheten (2026-12-16)
+
+Behandlingsgruppen för drogproblem (Göteborgs Stad) lades till som katalogens
+första lokala verksamhet. Posten fungerar, men den gör tre begränsningar i
+plattformen synliga. Ingen av dem är åtgärdad — de ligger här som framtida
+förbättringar, i den ordning de bör tas.
+
+### 12.1 Geografisk filtrering för lokala stödverksamheter
+
+**Problem:** Katalogen är byggd för rikstäckande resurser. Fram till nu hade
+varje post `accessibility.region: "sweden"`. Startsidan sorterar på `featured`,
+`display.priority` och namn — ingenstans på ort. En besökare i Malmö ser därför
+en mottagning som bara tar emot folk som bor i Göteborg.
+
+**Omfattning:** Med en enda lokal post är effekten försumbar. Vid fem till tio
+blir den ett verkligt problem: lokala poster konkurrerar om samma utrymme som
+de nationella jourerna utan att läsaren kan se skillnaden.
+
+**Riktning:** `accessibility.region` finns redan i schemat och är rätt plats att
+bygga på. Det som saknas är ett filter i gränssnittet, en gruppering som skiljer
+"Hela Sverige" från en ort, och en signal på kortet i listan — inte bara på
+detaljsidan. Rangordningen i `supportLineSearch.ts` bör samtidigt väga ner en
+lokal post för en fråga som inte nämner orten.
+
+### 12.2 Strukturerade adressfält och schema.org-markup
+
+**Problem:** Schemat i `src/content.config.ts` har inget adressfält. En
+mottagning med en dörr att gå in genom är inte samma sak som en telefonlinje.
+Besöksadressen ligger i dag i `accessibility.notes` som löptext — läsbart, men
+inte strukturerad data.
+
+**Följd:** `StructuredData.astro` genererar `Service` utan adress. En lokal
+verksamhet borde beskrivas som `LocalBusiness` eller `MedicalClinic` med
+`address`, `geo` och `openingHoursSpecification`, vilket är det som gör den
+synlig i lokal sökning och på karta.
+
+**Riktning:** Ett valfritt `location`-objekt i schemat (gatuadress, postnummer,
+ort, eventuellt koordinater), renderat i detaljsidan, och en utökning av den
+strukturerade datan för poster som har det. Fältet ska vara valfritt — de allra
+flesta posterna är telefonlinjer utan besöksadress.
+
+### 12.3 Rubrikhierarkin hoppar H1 → H3
+
+**Problem:** `SupportLineDetail.astro` inleder varje sektion med `<h3 class="section__h">`
+direkt under sidans `<h1>`. Nivå 2 hoppas över på samtliga stödlinjesidor.
+
+**Följd:** En skärmläsaranvändare som navigerar via rubriklistan får en nivå
+som inte motsvarar innehållets struktur. WCAG 2.1 pekar ut detta under 1.3.1
+Information och relationer.
+
+**Riktning:** Byt `h3` mot `h2` i sektionsrubrikerna och kontrollera att
+`.section__h` behåller sin typografi oberoende av taggen. Ändringen rör alla
+stödlinjesidor samtidigt, vilket är skälet att den inte gjordes i samband med
+den nya posten: den hör hemma i en egen ändring med egen visuell kontroll.
