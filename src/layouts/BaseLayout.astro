@@ -45,9 +45,8 @@ const ogImageUrl = Astro.props.ogImage ? new URL(Astro.props.ogImage, Astro.url)
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 
     <script is:inline>
-      // Set theme + palette before paint to avoid a flash. Theme honours the
-      // saved choice, else the OS preference. Palette defaults to periwinkle
-      // (the bare :root), so it's only set when a non-default is saved.
+      // Set the theme before paint to avoid a flash: the saved choice wins,
+      // otherwise the OS preference decides.
       (function () {
         const root = document.documentElement;
         try {
@@ -55,8 +54,6 @@ const ogImageUrl = Astro.props.ogImage ? new URL(Astro.props.ogImage, Astro.url)
           root.dataset.theme =
             savedTheme ||
             (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-          const savedPalette = localStorage.getItem("palette");
-          if (savedPalette) root.dataset.palette = savedPalette;
         } catch (_) {
           root.dataset.theme = "light";
         }

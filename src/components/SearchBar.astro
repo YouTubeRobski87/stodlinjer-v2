@@ -26,6 +26,18 @@ const { placeholder = "Sök stödlinjer och artiklar…" } = Astro.props;
   <kbd class="searchbar__kbd" aria-hidden="true">⌘K</kbd>
 </div>
 
+<style is:global>
+  /* On a phone the bar keeps the full width, so the floating Stödkompassen
+     button steps up above it instead of squeezing in beside it. 24px bottom
+     offset + 56px bar + 12px gap = 92px, i.e. --space-4 plus 76. Only
+     declared where the bar actually exists. */
+  @media (max-width: 560px) {
+    :root:has(.searchbar) {
+      --launcher-lift: 76px;
+    }
+  }
+</style>
+
 <style>
   .searchbar {
     position: fixed;
@@ -36,7 +48,14 @@ const { placeholder = "Sök stödlinjer och artiklar…" } = Astro.props;
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    width: min(520px, calc(100vw - 32px));
+    /* Centred, so it must stop short of the floating Stödkompassen button
+       on BOTH sides to stay clear of it. --launcher-reserve is 0 at phone
+       width, where the button steps above the bar instead. */
+    width: min(
+      520px,
+      calc(100vw - 32px),
+      calc(100vw - 2 * var(--launcher-reserve, 0px))
+    );
     padding: 13px 13px 13px 20px;
     border: 0;
     border-radius: var(--radius-pill);

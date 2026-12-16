@@ -53,7 +53,14 @@ const legalLinks = [
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-8);
-    padding-block: var(--space-12);
+    /* Bottom padding also reserves room for the floating Stödkompassen
+       button, which is fixed and would otherwise rest on the legal links.
+       --launcher-clear is 0 on pages that render no launcher. */
+    padding-block: var(--space-12)
+      calc(
+        var(--space-12) + var(--launcher-clear, 0px) +
+          var(--launcher-lift, 0px)
+      );
   }
 
   /* Left: brand wordmark over copyright + org number */

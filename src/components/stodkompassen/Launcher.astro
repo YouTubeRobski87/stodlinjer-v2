@@ -14,6 +14,7 @@ import Mascot from "./Mascot.astro";
     data-sk-open
     aria-expanded="false"
     aria-controls="sk-panel"
+    aria-label="Fråga Stödkompassen"
   >
     <span class="sk-avatar launcher__avatar">
       <Mascot size={22} />
@@ -25,6 +26,34 @@ import Mascot from "./Mascot.astro";
     <Stodkompassen variant="panel" />
   </div>
 </div>
+
+<style is:global>
+  /* The button is fixed, so the end of the document would otherwise sit
+     underneath it for good. The footer reserves exactly this much room.
+     Declared by the launcher itself, so a page without one (chatt) keeps
+     its normal footer. */
+  :root {
+    --launcher-clear: 74px;
+    /* Horizontal room the button occupies on the right, including its
+       gutter and a gap. Other fixed UI (the floating search bar) keeps
+       out of it, so the two never sit on top of each other. */
+    --launcher-reserve: 264px;
+  }
+  @media (max-width: 1024px) {
+    :root {
+      --launcher-reserve: 86px;
+    }
+  }
+  /* Phone: the search field needs its full width more than the button needs
+     a column of its own, so nothing is reserved sideways here. The button
+     steps up above the bar instead — see --launcher-lift in SearchBar. */
+  @media (max-width: 560px) {
+    :root {
+      --launcher-clear: 72px;
+      --launcher-reserve: 0px;
+    }
+  }
+</style>
 
 <style>
   .launcher {
@@ -98,11 +127,33 @@ import Mascot from "./Mascot.astro";
     }
   }
 
-  /* Phone: dock to a near-fullscreen sheet. */
+  /* Below desktop width the labelled pill covered up to half the viewport,
+     sat on top of card links and ran into the floating search bar. Collapse
+     it to a disc: the mascot carries the meaning and the aria-label keeps the
+     accessible name, so nothing is lost to a screen reader. */
+  @media (max-width: 1024px) {
+    .launcher__btn {
+      padding: 8px;
+    }
+    .launcher__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* Phone: dock the panel to a near-fullscreen sheet. */
   @media (max-width: 560px) {
     .launcher {
       right: var(--space-4);
-      bottom: var(--space-4);
+      /* --launcher-lift is set only on a page that carries the floating
+         search bar, and only at phone width; elsewhere it resolves to 0. */
+      bottom: calc(var(--space-4) + var(--launcher-lift, 0px));
     }
     .launcher__panel {
       right: 0;

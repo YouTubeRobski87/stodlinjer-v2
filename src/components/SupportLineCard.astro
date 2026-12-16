@@ -152,6 +152,11 @@ const search = [name, shortDescription, categoryLabel, ...keywords]
     position: relative;
     display: flex;
     flex-direction: column;
+    /* A grid item defaults to min-width: auto, so the card's widest
+       unbreakable child (an opening-hours line) was sizing the whole grid
+       track. On a 375px phone that pushed the document to 461px and the
+       page scrolled sideways. */
+    min-width: 0;
     gap: var(--space-4);
     padding: var(--space-4);
     /* Extra room on the left so content clears the category rail below. */
