@@ -75,7 +75,10 @@ const crisisText = d.urgency.emergencyText ?? DEFAULT_EMERGENCY_TEXT;
 // Languages/region are already written out in Swedish — they only need a
 // capital. Facet slugs go through facetLabel() instead (see lib/labels.ts).
 const pretty = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
-const REGION_LABEL: Record<string, string> = { sweden: "Hela Sverige" };
+const REGION_LABEL: Record<string, string> = {
+  sweden: "Hela Sverige",
+  goteborg: "Göteborgs kommun",
+};
 
 const verified = new Intl.DateTimeFormat("sv-SE", { dateStyle: "long" }).format(
   new Date(d.metadata.lastVerified),
@@ -393,6 +396,10 @@ const showOrg = d.organization && d.organization !== d.name;
     font-size: 1.3125rem;
     line-height: 1.2;
     color: var(--foreground);
+    /* A long address is one unbreakable token. Without this it pushes the
+       whole page wider than a phone screen instead of wrapping. */
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
   a.contact__action:hover {
     text-decoration: underline;

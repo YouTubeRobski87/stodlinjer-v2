@@ -1,0 +1,104 @@
+{
+  "id": "behandlingsgruppen-goteborg",
+  "slug": "behandlingsgruppen-goteborg",
+  "name": "Behandlingsgruppen för drogproblem",
+  "organization": "Göteborgs Stad",
+  "type": "public_service",
+  "status": "active",
+  "category": "substance_use",
+  "shortDescription": "Göteborgs Stads öppenvårdsmottagning med samtalsbehandling för dig över 20 år som bor i Göteborg och har problem med droger, och för dig som är anhörig.",
+  "longDescription": "Behandlingsgruppen för drogproblem är Göteborgs Stads öppenvårdsmottagning för dig som är över 20 år, bor i Göteborg och vill förändra ett skadligt bruk eller beroende av droger. Behandlingen är frivillig och avgiftsfri, och mottagningen har inget remisstvång — du bokar tid själv genom att ringa eller fylla i stadens kontaktformulär. Behandlarna är socionomer med vidareutbildning i psykoterapi och arbetar i huvudsak med enskilda samtal; digitala samtal erbjuds som komplement till fysiska besök. Samtalen kan handla om återfallsprevention, drogernas funktion i ditt liv, relationer och föräldraskap, och livet utan droger. Som en del av behandlingen kan du få träffa en arbetsspecialist som ger individanpassat stöd mot arbete eller studier enligt IPS-metoden. Anhöriga — förälder, barn, partner, syskon eller vän — kan få råd, stöd och information enskilt eller i anhöriggrupp, utan att den närstående själv söker hjälp. Mottagningen gör inga drogtester och skriver inte ut mediciner; för provtagning eller medicinering hänvisar den till sjukvården.",
+  "helpsWith": [
+    "droganvandning",
+    "skadligt-bruk-och-beroende",
+    "samtalsbehandling",
+    "aterfallsprevention",
+    "forandring-av-drogvanor",
+    "anhorigstod",
+    "anhoriggrupp",
+    "stod-mot-arbete-och-studier"
+  ],
+  "targetGroups": [
+    "personer-som-anvander-droger",
+    "vuxna-over-20",
+    "boende-i-goteborg",
+    "anhoriga"
+  ],
+  "contactMethods": [
+    {
+      "id": "phone",
+      "channel": "phone",
+      "label": "Telefon",
+      "value": "031-367 92 92",
+      "openingHours": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu"
+          ],
+          "open": "13:00",
+          "close": "15:00",
+          "timezone": "Europe/Stockholm"
+        },
+        {
+          "days": [
+            "fri"
+          ],
+          "open": "08:30",
+          "close": "10:30",
+          "timezone": "Europe/Stockholm"
+        }
+      ]
+    },
+    {
+      "id": "booking-form",
+      "channel": "web",
+      "label": "Boka samtal eller be oss ringa upp",
+      "url": "https://goteborg.se/wps/portal/enheter/behandlingsgruppen-for-drogproblem/boka-samtal",
+      "note": "Formuläret kan fyllas i när som helst. Mottagningen ringer upp samma vardag eller nästa vardag under telefontiderna. Du kan bara boka tid åt dig själv.",
+      "openingHours": []
+    },
+    {
+      "id": "email",
+      "channel": "email",
+      "label": "E-post",
+      "value": "behandlingsgruppen@socialcentrum.goteborg.se",
+      "openingHours": []
+    }
+  ],
+  "accessibility": {
+    "anonymous": false,
+    "free": true,
+    "languages": [
+      "svenska"
+    ],
+    "region": "goteborg",
+    "notes": "Mottagningen ligger på Första Långgatan 28B i Göteborg och vänder sig till dig som bor i kommunen. Besöken är avgiftsfria och personalen har tystnadsplikt, men kontakten är inte anonym — du bokar en tid i ditt eget namn. Behandlingsgruppen är en del av kommunen och är inte kopplad till vårdens journalsystem. Den viktigaste informationen finns översatt till arabiska, engelska, persiska och somaliska, och tolk erbjuds vid behov."
+  },
+  "urgency": {
+    "level": "standard",
+    "showEmergencyNotice": true,
+    "emergencyText": "Vid akut fara för liv, ring 112."
+  },
+  "source": {
+    "primaryUrl": "https://goteborg.se/wps/portal/enheter/behandlingsgruppen-for-drogproblem/kontakt",
+    "secondaryUrl": "https://goteborg.se/wps/portal/enheter/behandlingsgruppen-for-drogproblem",
+    "checkedAt": "2026-12-16",
+    "sourceUpdatedAt": "2026-11-16",
+    "confidence": "high"
+  },
+  "display": {
+    "featured": false,
+    "priority": 30,
+    "primaryLabel": "Ring 031-367 92 92",
+    "availabilityLabel": "Telefon: mån-tors 13-15, fre 8.30-10.30"
+  },
+  "metadata": {
+    "lastVerified": "2026-12-16",
+    "nextReview": "2027-06-16",
+    "resourceKind": "municipal_treatment_service",
+    "supportLine": false
+  }
+}
