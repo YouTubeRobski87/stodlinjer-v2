@@ -3,7 +3,6 @@ title: När det är jobbigt hemma – och varför det inte är ditt fel
 description: Bråk, oro eller en vuxen som mår dåligt kan göra dig rädd eller ledsen. Här om varför ansvaret aldrig är ditt, och var du kan få hjälp.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["barn-som-anhörig", "familj", "föräldrar", "otrygghet", "trygghet", "söka-hjälp"]
 readingTime: 7 min

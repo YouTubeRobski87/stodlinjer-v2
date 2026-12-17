@@ -3,7 +3,6 @@ title: Att följa sitt mående över tid – se mönstren du missar i stunden
 description: I vardagen är det svårt att se hur du faktiskt mår. Här tittar vi på hur du följer ditt mående över tid, och vad mönstren kan avslöja om sömn, stress och energi.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "psykisk-ohälsa", "stress", "sömn", "självkännedom", "rutiner"]
 readingTime: 6 min

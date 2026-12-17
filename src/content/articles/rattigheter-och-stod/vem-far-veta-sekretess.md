@@ -3,7 +3,6 @@ title: Vem får veta? – om sekretess när du söker hjälp hos socialtjänsten
 description: Rädslan att andra ska få reda på det stoppar många från att söka stöd. Här reder vi ut vad sekretessen skyddar, vad som kan delas och med vem.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["sekretess", "tystnadsplikt", "socialtjänsten", "integritet", "samtycke", "rättssäkerhet"]
 readingTime: 9 min

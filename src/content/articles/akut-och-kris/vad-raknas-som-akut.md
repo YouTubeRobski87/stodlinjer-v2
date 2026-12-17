@@ -3,7 +3,6 @@ title: Vad räknas som akut? – så vet du när du inte ska vänta
 description: Är det här en kris eller går det att vänta till imorgon? Här får du hjälp att avgöra hur akut det är, vem du ringer och vad som gäller just nu.
 date: 2026-06-14
 updated: 2026-11-28
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["akut", "söka-hjälp", "självmordstankar", "112", "vård", "närstående"]
 readingTime: 6 min

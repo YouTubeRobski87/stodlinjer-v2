@@ -3,7 +3,6 @@ title: Dagarna efter en kris – när det värsta är över men inget känns kla
 description: Efter en akut kris kommer en skör tid som sällan pratas om. Här tittar vi på hur du tar hand om dig själv efteråt och bygger något tryggare framåt.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["kris", "återhämtning", "eftervård", "krisplan", "rutiner", "söka-hjälp"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: "\"Skärp dig\" – hur pojkar lär sig att inte känna"
 description: "Mycket grundläggs tidigt: gråt inte, klaga inte, bit ihop. Här tittar vi på hur uppfostran format mäns känsloliv och vad det kostar långt senare i livet."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["maskulinitet", "känslor", "känsloreglering", "uppväxt", "psykisk-ohälsa", "skam"]
 readingTime: 6 min

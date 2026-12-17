@@ -3,7 +3,6 @@ title: Att sätta gränser utan skuld – och stå kvar i dem
 description: Att säga nej känns för många som ett svek. Här tittar vi på varför gränser är så svåra, och hur du sätter dem utan att sjunka i skuld efteråt.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "gränser", "självkänsla", "skuld", "stress", "relationer"]
 readingTime: 6 min

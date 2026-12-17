@@ -60,8 +60,12 @@ const crisisText =
   <p class="article__lede">{d.description}</p>
 
   <div class="article__meta mono">
-    <span>{d.author}</span>
-    <span aria-hidden="true">·</span>
+    {d.author && (
+      <>
+        <span>{d.author}</span>
+        <span aria-hidden="true">·</span>
+      </>
+    )}
     <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
     {
       d.readingTime && (

@@ -3,7 +3,6 @@ title: Varför mår jag sämst när allt borde vara bra?
 description: Måendet följer inte alltid logiken. Här tittar vi på varför ångesten kan slå till efter en framgång eller mitt i lugnet, och vad det säger om dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["ångest", "stress", "återhämtning", "prestationskrav", "självkänsla", "självhjälp"]
 readingTime: 6 min

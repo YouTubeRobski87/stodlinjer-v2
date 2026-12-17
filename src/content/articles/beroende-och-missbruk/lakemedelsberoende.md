@@ -3,7 +3,6 @@ title: Läkemedelsberoende – när det började med ett recept
 description: Beroende av tabletter är inte samma sak som att vara "knarkare". Om hur det kan uppstå, hur en nedtrappning går till och var stöd finns.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["läkemedelsberoende", "beroende", "tabletter", "nedtrappning", "söka-hjälp", "skam"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Skammen inifrån – om att bära fördomar mot sig själv
 description: Ibland kommer fördömandet inte utifrån utan inombords. Vi pratar lugnt om internaliserad homo- och transfobi, var den kommer ifrån och hur den kan lätta.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["internaliserad-homofobi", "skam", "hbtqi", "självstigma", "minoritetsstress", "självmedkänsla"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Rädd för att söka hjälp – vad händer om jag berättar?
 description: "Många väntar av rädsla för konsekvenser: jobbet, barnen, körkortet. Vad som faktiskt händer när du söker stöd, och vad sekretessen skyddar."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["söka-hjälp", "sekretess", "tystnadsplikt", "oro", "körkort", "rättigheter"]
 readingTime: 7 min

@@ -3,7 +3,6 @@ title: PMDS – när hormonerna kapar måendet varje månad
 description: Inte "lite PMS" utan dagar då du knappt känner igen dig själv. Vad PMDS är, varför det sällan tas på allvar, och vad som faktiskt kan hjälpa.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["pmds", "pms", "hormoner", "mens", "nedstämdhet", "söka-hjälp"]
 readingTime: 7 min

@@ -3,7 +3,6 @@ title: Din journal och dina uppgifter – vad du har rätt att se och styra öve
 description: Du har mer kontroll över din information än du kanske tror. Här går vi igenom rätten att läsa din journal, begära rättelse och förstå vem som ser vad.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["journal", "personuppgifter", "integritet", "patienträttigheter", "vård", "gdpr"]
 readingTime: 9 min

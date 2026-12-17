@@ -3,7 +3,6 @@ title: När hjälpen inte hjälpte förra gången – ge inte upp om stöd
 description: Ett dåligt bemötande kan få en att sluta söka. Här pratar vi om varför det är värt att försöka igen, och hur du hittar fram till stöd som faktiskt passar.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["söka-hjälp", "bemötande", "patienträttigheter", "vård", "stödalternativ", "kris"]
 readingTime: 6 min

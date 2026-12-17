@@ -3,7 +3,6 @@ title: Utmattad av att duga åt alla – kvinnan som alltid ställer upp
 description: Snäll, hjälpsam, tillgänglig – tills orken tar slut. Om mönstret att sätta sig själv sist, var det kommer ifrån och hur du börjar säga nej.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["utmattning", "stress", "gränser", "självkänsla", "återhämtning", "självmedkänsla"]
 readingTime: 6 min

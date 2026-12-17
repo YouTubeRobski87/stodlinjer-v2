@@ -3,7 +3,6 @@ title: Att inte ha någon kropp som lyssnar – mäns ovana att söka vård
 description: Många män skjuter upp både kroppsliga och psykiska besvär tills det är allvar. Här tittar vi på varför, och hur du bryter mönstret i tid.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["mäns-hälsa", "söka-vård", "söka-hjälp", "stress", "skam", "vårdcentral"]
 readingTime: 6 min

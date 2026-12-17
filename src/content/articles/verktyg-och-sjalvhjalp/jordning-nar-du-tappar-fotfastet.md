@@ -3,7 +3,6 @@ title: Jordning – hitta tillbaka när du tappar fotfästet
 description: Ibland drar ångesten eller overklighetskänslan iväg med dig. Jordning är enkla sätt att hitta tillbaka till nuet, via sinnena och kroppen, var du än är.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "jordning", "ångest", "panik", "dissociation", "närvaro"]
 readingTime: 6 min

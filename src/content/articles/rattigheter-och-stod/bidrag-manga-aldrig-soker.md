@@ -3,7 +3,6 @@ title: Stödet du kanske går miste om – bidrag många aldrig söker
 description: Det finns ersättningar som många har rätt till men aldrig ansöker om. Här går vi igenom bostadsbidrag, tillägg och annat stöd, och hur du tar reda på vad som gäller dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["ekonomiskt-stöd", "bostadsbidrag", "bostadstillägg", "försäkringskassan", "pensionsmyndigheten", "rättigheter"]
 readingTime: 9 min

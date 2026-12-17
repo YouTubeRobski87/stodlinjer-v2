@@ -3,7 +3,6 @@ title: Är jag beroende? – när vanan blivit något du inte styr över
 description: Var går gränsen mellan att gilla något och att inte kunna sluta? Här känner du igen tecknen, utan dom, och ser vad nästa steg kan vara.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["beroende", "kontrollförlust", "alkohol", "spel", "beteendeberoende", "självhjälp"]
 readingTime: 6 min

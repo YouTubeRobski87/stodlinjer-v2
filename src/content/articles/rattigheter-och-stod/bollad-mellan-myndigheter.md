@@ -3,7 +3,6 @@ title: När myndigheterna bollar dig mellan sig – och ingen tar ansvar
 description: Soc hänvisar till Försäkringskassan, som hänvisar tillbaka. Här reder vi ut vem som faktiskt ansvarar, varför soc har det yttersta ansvaret och hur du står på dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["myndighetskontakter", "socialtjänsten", "samordning", "rättigheter", "överklaga", "försörjningsstöd"]
 readingTime: 9 min

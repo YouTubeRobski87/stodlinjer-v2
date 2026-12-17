@@ -3,7 +3,6 @@ title: Varför blir känslor ibland för stora? – när allt känns på en gån
 description: Ibland kommer ilska, gråt eller oro så starkt att det är svårt att tänka. Här är varför det händer, och vad som hjälper när det stormar inuti.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["känslor", "känsloreglering", "överväldigad", "stress", "oro", "söka-hjälp"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: När din partner mår dåligt – och relationen bär tungt
 description: Psykisk ohälsa påverkar två, inte en. Om hur ni håller ihop utan att du försvinner, och hur du orkar vara kär och stöttande på samma gång.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["partner", "relationer", "anhörig", "psykisk-ohälsa", "gränser", "stötta-närstående"]
 readingTime: 6 min

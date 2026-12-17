@@ -3,7 +3,6 @@ title: Att dricka för att stå ut – när alkoholen blev självmedicinering
 description: Ibland handlar drickandet om att dämpa ångest, inte om att festa. Om sambandet mellan psykisk ohälsa och beroende, och vad som hjälper.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["alkohol", "beroende", "ångest", "självmedicinering", "samsjuklighet", "söka-hjälp"]
 readingTime: 6 min

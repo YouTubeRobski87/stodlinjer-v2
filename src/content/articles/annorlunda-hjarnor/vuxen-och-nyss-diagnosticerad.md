@@ -3,7 +3,6 @@ title: Vuxen och nyss diagnosticerad – när pusselbiten faller på plats sent
 description: Att få en diagnos i vuxen ålder väcker både lättnad och sorg. Här om att förstå sig själv på nytt, och alla tankar om hur det kunde ha varit.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["diagnos", "sen-diagnos", "adhd", "autism", "npf", "självkänsla"]
 readingTime: 6 min

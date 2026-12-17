@@ -3,7 +3,6 @@ title: Sorgen i att bli frisk – när det jobbiga ändå var hemma
 description: Att lämna en sjukdom, relation eller roll bakom sig kan väcka oväntad saknad. Om den motsägelsefulla sorgen i att förändras till det bättre.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["tillfrisknande", "identitet", "sorg", "förändring", "ambivalens", "söka-hjälp"]
 readingTime: 6 min

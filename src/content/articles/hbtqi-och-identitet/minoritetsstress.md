@@ -3,7 +3,6 @@ title: Minoritetsstress – varför hbtqi-personer oftare mår dåligt
 description: Det handlar inte om vem du är, utan om vad omgivningen gör. Här förklarar vi minoritetsstress lugnt – den ständiga vaksamheten som tär, och vad som kan lindra.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["minoritetsstress", "hbtqi", "psykisk-ohälsa", "utanförskap", "stigma", "söka-hjälp"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Vad är egentligen ångest? – kroppens larm som inte stängs av
 description: Hjärtat rusar och tankarna skenar, ändå finns ingen fara. Här är vad ångest är, varför kroppen reagerar och vad som kan dämpa den.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["ångest", "oro", "stressreaktion", "panik", "kbt", "självhjälp"]
 readingTime: 6 min

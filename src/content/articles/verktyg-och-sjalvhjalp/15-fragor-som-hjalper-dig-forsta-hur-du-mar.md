@@ -3,7 +3,6 @@ title: 15 frågor som hjälper dig förstå hur du mår
 description: Ibland behövs bara rätt fråga för att något ska lossna. Här får du enkla reflektionsfrågor som hjälper dig sätta ord på stress, oro och känslor i egen takt.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "reflektion", "stress", "oro", "självkännedom", "känslor"]
 readingTime: 6 min

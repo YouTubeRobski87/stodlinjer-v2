@@ -3,7 +3,6 @@ title: Det fungerande missbruket – när allt ser bra ut utåt
 description: Jobb, familj, träning – och ett beroende ingen anar. Om det dolda, skötsamma missbruket och varför det ofta får pågå längst av alla.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["missbruk", "alkohol", "dolt-missbruk", "fasad", "söka-hjälp", "skam"]
 readingTime: 6 min

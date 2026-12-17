@@ -3,7 +3,6 @@ title: Att tvivla på sig själv – om identitet som inte sitter färdig än
 description: Måste man vara säker för att räknas? Här pratar vi om att vara osäker, att utforska och att låta svaret ta tid, utan press att sätta etikett.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["identitet", "hbtqi", "osäkerhet", "utforskande", "normer", "självmedkänsla"]
 readingTime: 5 min

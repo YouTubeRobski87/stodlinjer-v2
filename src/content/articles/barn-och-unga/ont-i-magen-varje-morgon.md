@@ -3,7 +3,6 @@ title: Ont i magen varje morgon – när det känns för jobbigt att gå till sk
 description: Klump i halsen och tung mage innan skolan är vanligare än du tror. Här om vad det kan bero på, och vem som kan hjälpa dig.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["skola", "skolfrånvaro", "oro", "ångest", "mobbning", "söka-hjälp"]
 readingTime: 6 min

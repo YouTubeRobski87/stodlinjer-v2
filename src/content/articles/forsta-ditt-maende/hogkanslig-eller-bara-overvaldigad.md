@@ -3,7 +3,6 @@ title: Högkänslig eller bara överväldigad? – när intrycken blir för myck
 description: Ljud, ljus, andras humör – allt tränger in. Här tittar vi på vad det innebär att ta in mycket, och hur du värnar om dig utan att stänga världen ute.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["högkänslighet", "intryckskänslighet", "stress", "återhämtning", "gränser", "ångest"]
 readingTime: 6 min

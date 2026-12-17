@@ -3,7 +3,6 @@ title: Att komma ut senare i livet – frihet, sorg och nya frågor
 description: Alla kommer inte ut som unga. Här tittar vi på hur det är att komma ut vid 40, 50 eller 60 – sorgen över förlorad tid och friheten som ändå väntar.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["komma-ut", "hbtqi", "identitet", "sorg", "livsförändring", "medelålder"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: När familjen inte accepterar dig – att förlora och hitta sammanhang
 description: Att inte bli accepterad av sin egen familj gör djupt ont. Här tittar vi på sorgen, på chosen family och var du får stöd när hemmet inte känns tryggt.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["familj", "hbtqi", "utanförskap", "vald-familj", "sorg", "söka-hjälp"]
 readingTime: 6 min

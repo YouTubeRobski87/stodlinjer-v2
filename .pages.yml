@@ -213,7 +213,7 @@ content:
       - { name: description, label: Beskrivning, type: text, required: true }
       - { name: date, label: Datum, type: date, required: true, options: { format: "yyyy-MM-dd", time: false } }
       - { name: updated, label: Uppdaterad, type: date, options: { format: "yyyy-MM-dd", time: false } }
-      - { name: author, label: Författare, type: string, required: true, default: "Johanna Fagerås" }
+      - { name: author, label: Författare, type: string, required: false }
       - name: collection
         label: Ämne
         type: reference

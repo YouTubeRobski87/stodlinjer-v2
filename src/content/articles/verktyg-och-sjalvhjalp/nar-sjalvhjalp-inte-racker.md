@@ -3,7 +3,6 @@ title: När självhjälp inte räcker – och det är helt okej
 description: Övningar och appar löser inte allt, och det är ingen brist hos dig. Här pratar vi ärligt om självhjälpens gränser, och hur du vet när det är dags att söka mer.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "söka-hjälp", "vård", "nedstämdhet", "ångest", "utmattning"]
 readingTime: 6 min

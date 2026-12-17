@@ -3,7 +3,6 @@ title: Att börja smått när orken är slut
 description: När allt känns övermäktigt blir råden om rutiner bara ännu en börda. Här pratar vi om de allra minsta stegen, för dagar då bara att finnas till är nog.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "orkeslöshet", "utmattning", "nedstämdhet", "stress", "små-steg"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: När du måste dra en gräns mot någon du älskar
 description: Ibland är det enda kärleksfulla att säga nej eller ta avstånd ett tag. Om de svåraste gränserna, skulden de väcker, och hur du står kvar i dem.
 date: 2026-06-14
 updated: 2026-11-28
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["anhörig", "närstående", "gränser", "skuld", "relationer", "söka-hjälp"]
 readingTime: 7 min

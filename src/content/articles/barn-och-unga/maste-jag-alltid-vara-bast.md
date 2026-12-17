@@ -3,7 +3,6 @@ title: Måste jag alltid vara bäst? – om press, prov och att aldrig känna si
 description: Känslan av att aldrig duga eller räcka till är jobbig att bära. Här om kraven, och hur du kan vara lite snällare mot dig själv.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["prestationskrav", "perfektionism", "stress", "skola", "självkänsla", "självmedkänsla"]
 readingTime: 6 min

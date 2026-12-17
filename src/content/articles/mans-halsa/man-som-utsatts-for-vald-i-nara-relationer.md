@@ -3,7 +3,6 @@ title: Män som utsätts för våld i nära relationer – tystnaden få bryter
 description: Även män slås, hotas och kontrolleras av en partner, men nästan ingen anmäler. Här tar vi upp varför skammen är så stor och vart en man kan vända sig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["våld-i-nära-relationer", "psykiskt-våld", "kontroll", "skam", "mäns-hälsa", "söka-hjälp"]
 readingTime: 7 min

@@ -3,7 +3,6 @@ title: När en vänskap tar slut – sorgen vi inte tar på allvar
 description: Att förlora en nära vän kan göra lika ont som en kärlekssorg, men sällan med samma förståelse. Här ger vi den underskattade vänskapssorgen plats.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["vänskap", "vänskapssorg", "sorg", "förlust", "ensamhet", "relationer"]
 readingTime: 5 min

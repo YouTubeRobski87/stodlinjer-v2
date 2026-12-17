@@ -3,7 +3,6 @@ title: Spelberoende – det tysta missbruket utan lukt och spår
 description: Spel syns sällan utåt men kan rasera både ekonomi och mående. Om hur det känns igen, risken som sällan pratas om, och vart du vänder dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["spelberoende", "hasardspelsyndrom", "spel", "ekonomi", "söka-hjälp", "skam"]
 readingTime: 6 min

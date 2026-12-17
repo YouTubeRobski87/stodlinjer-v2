@@ -3,7 +3,6 @@ title: Att inte kunna rädda någon – när kärlek inte räcker
 description: Du kan finnas där, men du kan inte bära någon annans tillfrisknande. Om gränsen för vad du rår över, och sorgen i att släppa taget om kontrollen.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["närstående", "anhörig", "gränser", "medberoende", "sorg", "söka-hjälp"]
 readingTime: 6 min

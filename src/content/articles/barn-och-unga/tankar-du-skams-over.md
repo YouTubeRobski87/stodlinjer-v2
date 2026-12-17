@@ -3,7 +3,6 @@ title: Tankar du skäms över – när det snurrar elaka tankar i huvudet
 description: Ibland dyker det upp tankar som känns hemska eller konstiga. Här om varför tankar inte är farliga, och att du inte är dålig för att du tänker dem.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["tvångstankar", "påträngande-tankar", "skam", "ångest", "oro", "söka-hjälp"]
 readingTime: 6 min

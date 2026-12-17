@@ -3,7 +3,6 @@ title: Rätten till en god man eller förvaltare – när du inte orkar själv
 description: Ibland blir vardagens papper och beslut för mycket. Här förklarar vi vad en god man kan hjälpa till med, hur du ansöker och var gränsen går.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["god-man", "förvaltare", "ställföreträdare", "överförmyndare", "framtidsfullmakt", "stöd-i-vardagen"]
 readingTime: 9 min

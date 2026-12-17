@@ -3,7 +3,6 @@ title: Den vaga oron som alltid finns där
 description: En gnagande känsla av att något är fel, utan att du kan peka på vad. Här utforskar vi den molande oron och små sätt att möta den i vardagen.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["oro", "ångest", "gad", "stress", "sömn", "självhjälp"]
 readingTime: 6 min

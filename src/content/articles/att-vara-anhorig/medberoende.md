@@ -3,7 +3,6 @@ title: Medberoende – när omsorgen om någon annan tär ut dig
 description: Att ständigt anpassa, täcka upp och oroa sig kan bli ett eget fängelse. Om medberoendet, hur det smyger sig på, och vägen tillbaka till dig själv.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["medberoende", "anhörig", "beroende", "gränser", "självkänsla", "söka-hjälp"]
 readingTime: 6 min

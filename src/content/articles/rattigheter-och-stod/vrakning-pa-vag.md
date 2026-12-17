@@ -3,7 +3,6 @@ title: Vräkning på väg – vad du kan göra innan du står utan hem
 description: En hyresskuld eller en uppsägning är skrämmande, men inte slutet. Här går vi igenom vräkningsprocessen, dina rättigheter och vart du vänder dig i tid.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["vräkning", "avhysning", "hyresskuld", "boende", "socialtjänsten", "kronofogden"]
 readingTime: 9 min

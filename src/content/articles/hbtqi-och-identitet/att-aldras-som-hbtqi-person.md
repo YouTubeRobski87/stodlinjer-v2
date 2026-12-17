@@ -3,7 +3,6 @@ title: Att åldras som hbtqi-person – generationen som tvingades dölja
 description: Många äldre levde när deras kärlek var brottslig eller en diagnos. Här tittar vi på deras erfarenheter och risken att gå tillbaka in i garderoben i äldreomsorgen.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["äldre", "hbtqi", "äldreomsorg", "historia", "ensamhet", "trygghet"]
 readingTime: 6 min

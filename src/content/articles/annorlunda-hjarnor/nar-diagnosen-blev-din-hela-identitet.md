@@ -3,7 +3,6 @@ title: När diagnosen blev din hela identitet – och när den inte räcker
 description: En diagnos kan förklara mycket, men du är mer än den. Om balansen mellan att ta sin diagnos på allvar och att inte krympa ihop till en etikett.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["diagnos", "identitet", "adhd", "autism", "npf", "självkänsla"]
 readingTime: 6 min

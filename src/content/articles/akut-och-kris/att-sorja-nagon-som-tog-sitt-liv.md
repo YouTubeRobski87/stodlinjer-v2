@@ -3,7 +3,6 @@ title: Att sörja någon som tog sitt liv – när sorgen är full av varför
 description: Att förlora någon i självmord är en särskild sorg, tung av skuld och frågor. Här tar vi upp det ingen förberett dig på, och vart efterlevande kan vända sig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["sorg", "efterlevande", "suicidförlust", "skuld", "närstående", "söka-hjälp"]
 readingTime: 6 min

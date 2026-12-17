@@ -3,7 +3,6 @@ title: Personligt ombud – gratis hjälp att ta dig igenom myndighetsdjungeln
 description: Få känner till det, men du kan ha rätt till ett personligt ombud. Här förklarar vi vad de gör, vem som kan få ett och hur du tar kontakt, utan kostnad.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["personligt-ombud", "psykisk-ohälsa", "myndighetskontakter", "samordning", "rättigheter", "stöd-i-vardagen"]
 readingTime: 8 min

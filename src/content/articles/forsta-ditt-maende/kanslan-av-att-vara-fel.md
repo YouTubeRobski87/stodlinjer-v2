@@ -3,7 +3,6 @@ title: Känslan av att vara fel – om skam som följer dig överallt
 description: Inte "jag gjorde fel" utan "jag är fel". Här pratar vi lugnt om grundskammen som många bär, var den kommer ifrån och hur den kan lätta.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["skam", "självkänsla", "självkritik", "självmedkänsla", "nedstämdhet", "ångest"]
 readingTime: 6 min

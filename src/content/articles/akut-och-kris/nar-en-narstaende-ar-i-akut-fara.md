@@ -3,7 +3,6 @@ title: När en närstående är i akut fara – vad du kan göra nu
 description: Är du rädd att någon ska skada sig? Här får du lugna, konkreta steg för stunden, hur du håller kontakt och vem du ringer när det är bråttom.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["akut", "närstående", "självmordsrisk", "säkerhet", "stötta-närstående", "söka-hjälp"]
 readingTime: 6 min

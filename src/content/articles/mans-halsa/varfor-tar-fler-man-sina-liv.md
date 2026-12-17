@@ -3,7 +3,6 @@ title: Varför tar fler män sina liv? – bakom siffran 70 procent
 description: Män står för ungefär 70 procent av självmorden i Sverige. Här tittar vi lugnt på de möjliga orsakerna, och på vad som händer när män faktiskt söker hjälp.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["självmord", "självmordstankar", "suicidprevention", "mäns-hälsa", "närstående", "söka-hjälp"]
 readingTime: 7 min

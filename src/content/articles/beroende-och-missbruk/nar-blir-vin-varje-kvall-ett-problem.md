@@ -3,7 +3,6 @@ title: Vin varje kväll – när blir det ett problem?
 description: Ett glas för att varva ner kan smyga sig på. Om gråzonen mellan vana och beroende, utan pekpinnar, och hur du ärligt kan känna efter.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["alkohol", "riskbruk", "alkoholvanor", "gråzon", "söka-hjälp", "självhjälp"]
 readingTime: 6 min

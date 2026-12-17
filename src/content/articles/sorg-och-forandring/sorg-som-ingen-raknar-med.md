@@ -3,7 +3,6 @@ title: Sorg som ingen räknar med – missfall, husdjur och tysta förluster
 description: All sorg får inte plats eller medkänsla. Här tittar vi på förlusterna omvärlden ofta missar, och varför de är precis lika verkliga som någon annans.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["sorg", "missfall", "husdjur", "förlust", "ensamhet", "söka-hjälp"]
 readingTime: 6 min

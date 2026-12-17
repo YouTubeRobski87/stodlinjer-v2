@@ -3,7 +3,6 @@ title: Att vara nykter när alla andra dricker
 description: I en kultur där alkohol finns överallt kan nykterhet vara ensamt. Om trycket, undanflykterna som tröttar ut, och hur du står stadigt ändå.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["nykterhet", "alkohol", "socialt-tryck", "återhämtning", "självhjälp", "gränser"]
 readingTime: 6 min

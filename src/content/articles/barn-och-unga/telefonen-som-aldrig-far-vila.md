@@ -3,7 +3,6 @@ title: Telefonen som aldrig får vila – om sömn, stress och sociala medier
 description: Notiser, flöden och ständiga jämförelser kan göra huvudet tungt. Här om hur skärmen påverkar måendet, och hur du hittar lite lugn.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["sociala-medier", "skärmtid", "sömn", "stress", "självkänsla", "återhämtning"]
 readingTime: 6 min

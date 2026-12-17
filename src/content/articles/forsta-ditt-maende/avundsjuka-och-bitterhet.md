@@ -3,7 +3,6 @@ title: Avundsjuka och bitterhet – känslorna vi helst döljer
 description: De känns fula och förbjudna, men alla har dem. Här pratar vi öppet om avund och bitterhet utan dom, och vad de egentligen försöker säga dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["avund", "bitterhet", "skam", "självkänsla", "relationer", "självmedkänsla"]
 readingTime: 6 min

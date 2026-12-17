@@ -3,7 +3,6 @@ title: Panikattack eller fara? – när kroppen känns som att den ska dö
 description: En panikattack kan kännas livshotande utan att vara det. Här förklarar vi vad som händer i kroppen och hur du tar dig igenom den värsta vågen.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["panikattack", "panikångest", "ångest", "andning", "stressreaktion", "söka-hjälp"]
 readingTime: 6 min

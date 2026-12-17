@@ -3,7 +3,6 @@ title: Att klaga när systemet sviktar – JO, IVO och dina vägar att bli hörd
 description: Du får ifrågasätta en myndighet som gör fel. Här går vi igenom hur du klagar, vart anmälan ska skickas och vad du kan vänta dig att det leder till.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["klagomål", "jo", "ivo", "tillsyn", "överklaga", "rättssäkerhet"]
 readingTime: 9 min

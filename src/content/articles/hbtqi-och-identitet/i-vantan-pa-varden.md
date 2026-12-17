@@ -3,7 +3,6 @@ title: I väntan på vården – måendet under en lång transutredning
 description: Att vänta år på utredning sliter på psyket. Här tar vi upp måendet under väntan, ovissheten och vart du kan vända dig för stöd under tiden.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["transvård", "könsbekräftande-vård", "väntetid", "transpersoner", "psykisk-ohälsa", "söka-hjälp"]
 readingTime: 6 min

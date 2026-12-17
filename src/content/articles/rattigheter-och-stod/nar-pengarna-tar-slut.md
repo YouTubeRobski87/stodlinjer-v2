@@ -3,7 +3,6 @@ title: När pengarna tar slut före månadens slut – akut hjälp att äta
 description: Står du utan pengar till mat den här veckan? Här finns konkreta vägar till akut hjälp, från soc till matkassar och frivilligorganisationer, utan skam.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["ekonomiskt-bistånd", "försörjningsstöd", "socialtjänsten", "akut", "mat", "hemlöshet"]
 readingTime: 9 min

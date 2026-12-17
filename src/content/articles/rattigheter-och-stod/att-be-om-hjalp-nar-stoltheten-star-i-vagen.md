@@ -3,7 +3,6 @@ title: Att be om hjälp när stoltheten står i vägen
 description: För många är det svåraste inte blanketten utan känslan av att misslyckas. Här pratar vi om skammen i att söka stöd, och varför det inte är ett nederlag.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["söka-hjälp", "skam", "självkänsla", "socialtjänsten", "ekonomiskt-bistånd", "självmedkänsla"]
 readingTime: 5 min

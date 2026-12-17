@@ -3,7 +3,6 @@ title: Alla verkar ha kompisar utom jag – om att känna sig utanför
 description: Att stå ensam när andra hänger ihop gör ont. Här om varför det blir så, att det inte är ditt fel, och hur det kan bli bättre.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["ensamhet", "utanförskap", "vänskap", "skola", "självkänsla", "söka-hjälp"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Klimakteriet och psyket – ångesten ingen varnade dig för
 description: Klimakteriet handlar om långt mer än värmevallningar. Om nedstämdhet, ångest och oro under övergångsåren, och varför det så ofta missas.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["klimakteriet", "perimenopaus", "hormoner", "nedstämdhet", "ångest", "söka-hjälp"]
 readingTime: 7 min

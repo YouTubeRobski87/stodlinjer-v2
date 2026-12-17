@@ -3,7 +3,6 @@ title: Att sörja någon du hade en trasig relation med
 description: När den som dör var svår att älska blir sorgen rörig och full av skuld. Om den motsägelsefulla sorgen som ingen riktigt förberett dig på.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["sorg", "ambivalent-sorg", "skuld", "relationer", "förlust", "söka-hjälp"]
 readingTime: 6 min

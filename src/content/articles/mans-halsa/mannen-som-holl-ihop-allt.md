@@ -3,7 +3,6 @@ title: Mannen som höll ihop allt – tills han inte gjorde det
 description: "Den som alltid är stark och löser allt får sällan frågan hur han mår. Här pratar vi om kollapsen som kommer plötsligt, och rätten att luta sig mot någon."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["utmattning", "stress", "ansvar", "maskulinitet", "prestationskrav", "psykisk-ohälsa"]
 readingTime: 7 min

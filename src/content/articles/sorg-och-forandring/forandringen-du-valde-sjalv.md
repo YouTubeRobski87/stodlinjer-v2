@@ -3,7 +3,6 @@ title: Förändringen du valde själv – men som ändå gör ont
 description: "Även efterlängtade kliv kan bära sorg: flytten, jobbet, uppbrottet. Om varför rätt beslut ändå kan svida, och att du får sörja det du lämnar."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["förändring", "sorg", "livsval", "flytt", "ambivalens", "nystart"]
 readingTime: 5 min

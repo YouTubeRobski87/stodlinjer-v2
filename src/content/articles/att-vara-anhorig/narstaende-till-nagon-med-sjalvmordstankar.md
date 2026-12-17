@@ -3,7 +3,6 @@ title: Att vara närstående till någon med självmordstankar
 description: Att leva med oron att förlora någon är en tung, tyst börda. Om sätt att finnas där, fråga rakt och hålla ut, utan att bära allt ansvar själv.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["närstående", "anhörig", "självmordstankar", "suicidprevention", "akut", "säkerhet"]
 readingTime: 7 min

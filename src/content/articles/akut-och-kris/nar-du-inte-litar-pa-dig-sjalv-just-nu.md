@@ -3,7 +3,6 @@ title: När du inte litar på dig själv just nu
 description: Ibland känns det inte tryggt att vara ensam med sig själv. Här finns lugna, konkreta steg för att ta dig igenom stunden och nå någon som kan hjälpa.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["akut", "självmordstankar", "trygghet", "säkerhet", "söka-hjälp", "krisplan"]
 readingTime: 5 min

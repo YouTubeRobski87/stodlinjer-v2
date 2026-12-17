@@ -3,7 +3,6 @@ title: Heder och hbtqi – när din identitet hotar familjens rykte
 description: För en del är riskerna med att vara öppen mycket konkreta. Här pratar vi varsamt om hedersrelaterat förtryck kopplat till identitet, och var det finns skyddat stöd.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["heder", "hbtqi", "hedersrelaterat-våld", "omvändelseförsök", "säkerhet", "söka-hjälp"]
 readingTime: 7 min

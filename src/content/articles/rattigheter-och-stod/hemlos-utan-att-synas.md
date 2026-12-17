@@ -3,7 +3,6 @@ title: Hemlös utan att synas – om soffsurfing och det dolda boendet
 description: Alla hemlösa sover inte på gatan. Här tittar vi på den dolda hemlösheten, vad du har rätt till och vart du vänder dig för akut tak över huvudet.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["hemlöshet", "boende", "socialtjänsten", "akut", "ekonomiskt-bistånd", "skälig-levnadsnivå"]
 readingTime: 9 min

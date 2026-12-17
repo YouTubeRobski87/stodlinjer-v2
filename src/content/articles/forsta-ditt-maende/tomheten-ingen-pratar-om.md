@@ -3,7 +3,6 @@ title: Tomheten ingen pratar om – när du inte känner någonting alls
 description: Ibland gör det inte ont, det gör ingenting. Här tittar vi på känslan av tomhet och avtrubbning, vad den kan betyda och varför den är värd att lyssna på.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["tomhet", "avtrubbning", "depression", "stress", "utmattning", "söka-hjälp"]
 readingTime: 5 min

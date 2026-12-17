@@ -3,7 +3,6 @@ title: Den farliga ron – när någon plötsligt verkar lugn igen
 description: Ibland är det inte gråten utan ett plötsligt lugn som oroar mest. Här får du veta vilka tecken hos någon du bryr dig om som inte bör viftas bort.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["självmordstankar", "självmordsrisk", "varningstecken", "närstående", "akut", "säkerhet"]
 readingTime: 6 min

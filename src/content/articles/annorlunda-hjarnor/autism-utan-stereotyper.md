@@ -3,7 +3,6 @@ title: Autism utan stereotyper – långt bortom klichéerna
 description: Autism ser ut på tusen sätt, sällan som på film. Om hur det kan kännas att uppleva världen annorlunda, och vad som faktiskt underlättar i vardagen.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["autism", "ast", "spektrum", "sensorisk-känslighet", "npf", "myter"]
 readingTime: 6 min

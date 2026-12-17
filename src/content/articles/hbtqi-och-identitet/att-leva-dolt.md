@@ -3,7 +3,6 @@ title: Att leva dolt – när du inte kan vara öppen och måste anpassa dig
 description: Inte alla kan eller vill vara öppna, och det har ett pris. Här tittar vi på vad det gör med en att ständigt dölja, och hur du värnar ditt mående ändå.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["leva-dolt", "hbtqi", "minoritetsstress", "anpassning", "psykisk-ohälsa", "säkerhet"]
 readingTime: 6 min

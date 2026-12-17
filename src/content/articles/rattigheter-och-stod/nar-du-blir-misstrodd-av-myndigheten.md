@@ -3,7 +3,6 @@ title: När du blir misstrodd av myndigheten – och vad du kan göra
 description: Att inte bli trodd när du ber om hjälp gör ont. Här pratar vi om bemötandet som brister, dina rättigheter och hur du driver din sak vidare ändå.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["myndigheter", "bemötande", "socialtjänsten", "överklaga", "partsinsyn", "klagomål"]
 readingTime: 9 min

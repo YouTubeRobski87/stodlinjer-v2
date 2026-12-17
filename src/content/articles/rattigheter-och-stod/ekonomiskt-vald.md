@@ -3,7 +3,6 @@ title: Ekonomiskt våld – när någon annan styr över dina pengar och skulder
 description: Skulder i ditt namn, ingen insyn i ekonomin, ingen egen plånbok. Här tittar vi på det ekonomiska våldet få pratar om, dina rättigheter och vägar ut.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["ekonomiskt-våld", "våld-i-nära-relationer", "skulder", "skuldsanering", "socialtjänsten", "säkerhet"]
 readingTime: 9 min

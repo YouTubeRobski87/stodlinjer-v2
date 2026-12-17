@@ -3,7 +3,6 @@ title: Får män må dåligt? – om att söka hjälp utan att tävla i lidande
 description: "Många män tvekar att prata om sitt mående av rädsla att låta gnälliga. Här reder vi ut: andras svårigheter gör inte dina mindre verkliga – du får söka stöd."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["mäns-hälsa", "psykisk-ohälsa", "skam", "maskulinitet", "söka-hjälp", "självhjälp"]
 readingTime: 6 min

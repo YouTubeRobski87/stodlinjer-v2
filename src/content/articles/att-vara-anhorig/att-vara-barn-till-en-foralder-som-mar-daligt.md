@@ -3,7 +3,6 @@ title: Att vara barn till en förälder som mår dåligt
 description: När en förälder är sjuk, deprimerad eller beroende får barnet ofta bära för mycket. Om den rollen, både i barndomen och långt upp i vuxen ålder.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["barn-som-anhörig", "föräldraskap", "uppväxt", "ansvar", "psykisk-ohälsa", "söka-hjälp"]
 readingTime: 7 min

@@ -3,7 +3,6 @@ title: Ältandet som aldrig tar slut – varför fastnar tankarna?
 description: Samma tanke, om och om igen, mitt i natten. Här förklarar vi varför hjärnan fastnar i grubbel och vad som kan hjälpa dig bryta varvet.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["ältande", "oro", "ångest", "sömn", "självhjälp", "kbt"]
 readingTime: 6 min

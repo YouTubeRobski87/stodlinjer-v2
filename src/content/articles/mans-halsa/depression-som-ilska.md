@@ -3,7 +3,6 @@ title: Depression som ilska – när måendet visar sig som kort stubin
 description: Hos många män syns inte nedstämdhet som tårar utan som irritation och aggression. Här hjälper vi dig känna igen depressionen som göms bakom ilskan.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["depression", "nedstämdhet", "ilska", "irritation", "söka-hjälp", "suicidprevention"]
 readingTime: 6 min

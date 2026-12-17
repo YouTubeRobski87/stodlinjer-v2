@@ -3,7 +3,6 @@ title: Adhd är inte bara stökiga pojkar – om det inre kaoset ingen ser
 description: Bilden av adhd stämmer sällan med hur det känns inifrån. Här reder vi ut myterna och tittar på rastlösheten, ältandet och tröttheten som inte syns utåt.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["adhd", "add", "myter", "inre-rastlöshet", "npf", "vuxen-diagnos"]
 readingTime: 6 min

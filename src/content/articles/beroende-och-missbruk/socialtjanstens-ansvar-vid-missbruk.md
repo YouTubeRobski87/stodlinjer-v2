@@ -3,7 +3,6 @@ title: Socialtjänstens ansvar vid missbruk – vad du har rätt att kräva
 description: Du har rätt till stöd även mitt i ett aktivt missbruk. Vad socialtjänsten faktiskt ska erbjuda, hur processen ser ut och vad du gör om hjälpen uteblir.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["missbruk", "socialtjänsten", "rättigheter", "bistånd", "behandling", "lvm"]
 readingTime: 9 min

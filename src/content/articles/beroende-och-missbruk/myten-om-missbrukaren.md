@@ -3,7 +3,6 @@ title: Myten om missbrukaren – det många missförstår
 description: Bilden av hur en missbrukare "ser ut" stämmer sällan. Om vanliga missuppfattningar och hur de gör det svårare att be om och få hjälp.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["beroende", "missbruk", "fördomar", "stigma", "söka-hjälp", "skam"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Beroenden vi inte tar på allvar – mat, sex, träning och skärm
 description: Allt beroende handlar inte om substanser. Om de vardagliga beroendena vi skämtar bort, och när de tippar över i något som tär.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["beteendeberoende", "skärmberoende", "träning", "mat", "sex", "skam"]
 readingTime: 6 min

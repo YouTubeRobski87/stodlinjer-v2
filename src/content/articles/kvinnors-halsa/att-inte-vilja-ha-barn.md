@@ -3,7 +3,6 @@ title: Att inte vilja ha barn – och tröttna på att försvara det
 description: "Frågan kommer om och om igen: när då? Om friheten och trycket i att välja bort moderskap, och rätten att slippa motivera sitt liv."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["barnfri", "livsval", "normer", "identitet", "självkänsla", "relationer"]
 readingTime: 6 min

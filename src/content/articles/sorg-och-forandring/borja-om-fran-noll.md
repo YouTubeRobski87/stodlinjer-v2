@@ -3,7 +3,6 @@ title: Att börja om från noll – när allt du kände är borta
 description: Ibland tvingar livet fram en omstart du aldrig önskat. Om tomheten och rädslan i att bygga nytt, och de små stegen som ändå bär framåt.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["kris", "förändring", "sorg", "livsförändring", "nystart", "söka-hjälp"]
 readingTime: 6 min

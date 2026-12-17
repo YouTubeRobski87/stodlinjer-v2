@@ -3,7 +3,6 @@ title: Att vara ledsen länge – när det inte går över av sig själv
 description: Alla är ledsna ibland, men ibland släpper det inte på flera veckor. Här märker du skillnaden, och vågar säga till en vuxen att det är tungt.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["nedstämdhet", "depression", "psykisk-ohälsa", "trygg-vuxen", "självmedkänsla", "söka-hjälp"]
 readingTime: 6 min

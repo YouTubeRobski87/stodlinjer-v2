@@ -3,7 +3,6 @@ title: Tankar du skäms över – om tvångstankar som känns hemska
 description: Plötsliga, otäcka tankar om våld eller annat förbjudet betyder inte att du är farlig. Här förklarar vi varför de skrämmer just snälla människor mest.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["påträngande-tankar", "tvångstankar", "ocd", "ångest", "skam", "söka-hjälp"]
 readingTime: 6 min

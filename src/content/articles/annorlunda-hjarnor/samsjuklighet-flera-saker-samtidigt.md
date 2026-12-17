@@ -3,7 +3,6 @@ title: Samsjuklighet – när hjärnan bär flera saker samtidigt
 description: Adhd, ångest och depression följs ofta åt och förstärker varann. Om hur sakerna hänger ihop, och varför det ena sällan kommer ensamt.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["samsjuklighet", "adhd", "autism", "ångest", "depression", "npf"]
 readingTime: 6 min

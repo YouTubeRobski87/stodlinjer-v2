@@ -3,7 +3,6 @@ title: Får jag vara trött på den jag stöttar? – om skuld och ambivalens
 description: Att känna irritation eller utmattning mot någon som mår dåligt väcker ofta skam. Om de förbjudna känslorna, och varför de är så mänskliga.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["anhörig", "närstående", "skuld", "ambivalens", "utmattning", "skam"]
 readingTime: 6 min

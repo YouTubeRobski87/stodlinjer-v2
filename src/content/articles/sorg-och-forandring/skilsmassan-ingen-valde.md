@@ -3,7 +3,6 @@ title: Skilsmässan ingen valde – när livet du byggt rämnar
 description: "En separation river ofta upp långt mer än kärleken: hemmet, vardagen, framtiden. Om sorgen i att börja om när du inte bad om förändringen."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["separation", "skilsmässa", "sorg", "kris", "förändring", "söka-hjälp"]
 readingTime: 6 min

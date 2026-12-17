@@ -3,7 +3,6 @@ title: Pappan som tappade kontakten – sorg, vårdnad och psykisk ohälsa
 description: Att förlora vardagen med sina barn efter en separation kan vara förödande. Här tittar vi på pappors sorg, ensamheten efteråt och var stöd finns.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["separation", "sorg", "föräldraskap", "vårdnad", "ensamhet", "relationer"]
 readingTime: 7 min

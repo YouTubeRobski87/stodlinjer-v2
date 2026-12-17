@@ -3,7 +3,6 @@ title: Att vara snäll mot sig själv – när den inre rösten är hård
 description: Många pratar till sig själva på ett sätt de aldrig skulle göra mot en vän. Här tittar vi på den hårda inre rösten, och hur du tränar en mjukare ton.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "självmedkänsla", "självkritik", "skam", "stress", "självkänsla"]
 readingTime: 6 min

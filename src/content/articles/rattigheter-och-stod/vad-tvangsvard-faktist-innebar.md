@@ -3,7 +3,6 @@ title: Tvångsvård – vad LPT och LVM faktiskt innebär
 description: Att vårdas mot sin vilja väcker rädsla och frågor. Här förklarar vi lugnt vad tvångsvård är, vilka rättigheter du har och vad som händer efteråt.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["tvångsvård", "lpt", "lvm", "psykiatri", "beroende", "rättigheter"]
 readingTime: 10 min

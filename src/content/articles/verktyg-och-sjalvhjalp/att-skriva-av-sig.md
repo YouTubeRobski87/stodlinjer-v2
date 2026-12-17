@@ -3,7 +3,6 @@ title: Att skriva av sig – varför det hjälper att få ut tankarna
 description: Att sätta ord på det som snurrar lättar ofta trycket. Här förklarar vi varför skrivandet fungerar, och hur du börjar även när du inte vet vad du ska skriva.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "skrivande", "stress", "ångest", "oro", "bearbetning"]
 readingTime: 6 min

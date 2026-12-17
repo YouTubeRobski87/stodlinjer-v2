@@ -3,7 +3,6 @@ title: När någon är elak mot dig – om mobbning i skolan och på nätet
 description: Elaka ord, att bli utfryst eller hatad på nätet sätter djupa spår. Här om vad du kan göra och vilka vuxna som måste sätta stopp.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["mobbning", "näthat", "utfrysning", "kränkande-behandling", "skola", "söka-hjälp"]
 readingTime: 7 min

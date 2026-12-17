@@ -3,7 +3,6 @@ title: När någon säger att de inte orkar mer – våga fråga rakt
 description: Att fråga om självmordstankar gör inte saken värre, tvärtom. Här får du veta hur du frågar, lyssnar och hjälper någon vidare till rätt stöd.
 date: 2026-06-14
 updated: 2026-08-08
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["självmordstankar", "närstående", "våga-fråga", "stötta-närstående", "söka-hjälp", "akut", "varningstecken", "säkerhet"]
 readingTime: 9 min

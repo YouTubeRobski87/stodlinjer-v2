@@ -3,7 +3,6 @@ title: När du mår dåligt utan att veta varför
 description: Ibland finns ingen tydlig orsak, och det gör det svårare. Här tittar vi på det diffusa måendet och hur du börjar nysta i något som inte har ett namn.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["diffust-mående", "nedstämdhet", "stress", "ensamhet", "självhjälp", "söka-hjälp"]
 readingTime: 5 min

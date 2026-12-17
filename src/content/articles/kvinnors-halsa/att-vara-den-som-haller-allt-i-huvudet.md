@@ -3,7 +3,6 @@ title: Den mentala lasten – att vara den som håller allt i huvudet
 description: Vem köper presenten, bokar tandläkaren, minns allt? Om den osynliga bördan som tär, varför den ofta landar på kvinnor och hur den kan delas.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["mental-belastning", "stress", "ojämställdhet", "ansvar", "utmattning", "gränser"]
 readingTime: 6 min

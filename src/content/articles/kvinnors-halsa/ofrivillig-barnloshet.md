@@ -3,7 +3,6 @@ title: Ofrivillig barnlöshet – sorgen, väntan och alla andras graviditeter
 description: Att längta efter ett barn som inte kommer är en sorg utan slut och utan ritualer. Om ensamheten i det, och stödet som finns på vägen.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["ofrivillig-barnlöshet", "infertilitet", "sorg", "längtan", "ångest", "söka-hjälp"]
 readingTime: 7 min

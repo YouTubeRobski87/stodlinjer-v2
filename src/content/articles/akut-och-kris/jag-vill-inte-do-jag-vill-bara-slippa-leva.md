@@ -3,7 +3,6 @@ title: "Jag vill inte dö – jag vill bara slippa leva"
 description: Tankar om att inte orka leva betyder inte alltid att man vill ta sitt liv. Här pratar vi om dem utan larm, och visar vart du kan vända dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["självmordstankar", "dödstankar", "livströtthet", "ambivalens", "söka-hjälp", "säkerhet"]
 readingTime: 6 min

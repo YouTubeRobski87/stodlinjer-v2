@@ -3,7 +3,6 @@ title: Var femte saknar någon att prata med – om unga män och ensamheten som
 description: Pressen att lyckas, passa in och vara tillräcklig tär på unga män. Här pratar vi om den ensamheten med medkänsla, och om var vägen vidare finns.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["unga-män", "ensamhet", "prestation", "självkänsla", "sociala-medier", "psykisk-ohälsa"]
 readingTime: 6 min

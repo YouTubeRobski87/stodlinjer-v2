@@ -3,7 +3,6 @@ title: Andningen som faktiskt lugnar – enkla övningar som fungerar
 description: Kroppen kan hjälpa hjärnan att sakta ner. Här får du några enkla andningsövningar att ta till när ångesten eller stressen drar igång, var du än är.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "andning", "ångest", "stress", "panik", "nedvarvning"]
 readingTime: 6 min

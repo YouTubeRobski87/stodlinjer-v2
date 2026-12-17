@@ -3,7 +3,6 @@ title: Är jag trasig? – om asexualitet och att sakna det alla pratar om
 description: Att inte känna begär kan väcka frågan om man är fel. Här reder vi ut vad asexualitet är, avdramatiserar den och visar att du varken är ensam eller söndrig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["asexualitet", "hbtqi", "identitet", "normer", "skam", "självmedkänsla"]
 readingTime: 6 min

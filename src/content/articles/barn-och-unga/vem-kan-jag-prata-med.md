@@ -3,7 +3,6 @@ title: Vem kan jag prata med? – om att berätta att du inte mår bra
 description: Det kan kännas läskigt att säga att man mår dåligt. Här om att hitta orden, välja vem du berättar för, och veta vad som händer sen.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["söka-hjälp", "trygg-vuxen", "psykisk-ohälsa", "skam", "stödlinjer", "vård"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Att leva vidare efter en självmordsförlust
 description: Att förlora någon i självmord är en särskild sorg, tung av skuld och frågor. Om det ingen förberett dig på, och vart efterlevande kan vända sig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["suicidförlust", "efterlevande", "sorg", "skuld", "suicidprevention", "söka-hjälp"]
 readingTime: 7 min

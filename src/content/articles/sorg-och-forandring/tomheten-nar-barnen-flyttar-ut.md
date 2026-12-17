@@ -3,7 +3,6 @@ title: Tomheten när barnen flyttar ut – vem är jag nu?
 description: När huset tystnar kan en oväntad sorg och vilsenhet komma. Om identiteten efter föräldrarollen, och hur du hittar tillbaka till dig själv.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["tomma-boet", "föräldraskap", "identitet", "sorg", "förändring", "medelålder"]
 readingTime: 5 min

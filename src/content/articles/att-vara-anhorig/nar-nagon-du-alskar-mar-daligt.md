@@ -3,7 +3,6 @@ title: När någon du älskar mår dåligt – vad du kan säga och göra
 description: Rädslan att säga fel gör att många inte säger något alls. Här får du lugna, konkreta sätt att finnas där, fråga och lyssna utan att ta över.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["närstående", "anhörig", "lyssna", "psykisk-ohälsa", "oro", "stötta-närstående"]
 readingTime: 6 min

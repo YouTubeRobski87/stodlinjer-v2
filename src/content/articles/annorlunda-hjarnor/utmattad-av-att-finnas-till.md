@@ -3,7 +3,6 @@ title: Utmattad av att finnas till – när vardagen kräver mer av din hjärna
 description: För den som fungerar annorlunda kostar det vanliga ofta mer energi. Om den ständiga tröttheten, och varför vanlig vila inte alltid räcker till.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["utmattning", "orkeslöshet", "autism", "adhd", "npf", "återhämtning"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: När sorgen inte går över – om att fastna i förlusten
 description: Ibland släpper inte sorgen sitt grepp månader eller år efteråt. Om den långvariga sorgen, när den blir något mer, och vart du kan vända dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["sorg", "komplicerad-sorg", "förlängd-sorg", "förlust", "söka-hjälp", "bearbetning"]
 readingTime: 6 min

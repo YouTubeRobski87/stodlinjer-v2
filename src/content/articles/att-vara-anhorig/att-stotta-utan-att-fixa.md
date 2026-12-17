@@ -3,7 +3,6 @@ title: Att stötta utan att fixa – konsten att bara finnas där
 description: Viljan att lösa kan få den andra att känna sig som ett problem. Om skillnaden mellan att rädda och att finnas, och varför närvaro ofta räcker.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["anhörig", "närstående", "lyssna", "närvaro", "validering", "stötta-närstående"]
 readingTime: 6 min

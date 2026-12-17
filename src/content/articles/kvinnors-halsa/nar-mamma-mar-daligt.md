@@ -3,7 +3,6 @@ title: När mamma mår dåligt – skulden över att inte räcka till
 description: Att vara förälder med egen psykisk ohälsa väcker ofta tung skuld. Om att inte orka vara den mamma du vill, utan dom, och var stöd finns.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["föräldraskap", "psykisk-ohälsa", "skuld", "barn-som-anhörig", "söka-hjälp", "vårdcentral"]
 readingTime: 6 min

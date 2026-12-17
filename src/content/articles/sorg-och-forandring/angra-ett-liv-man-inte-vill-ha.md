@@ -3,7 +3,6 @@ title: Att ångra ett liv man inte längre vill ha
 description: Ibland vaknar insikten att vägen man valt inte var rätt. Om sorgen och modet i att inse det, utan att fastna i skuld över förlorad tid.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["ånger", "livsval", "förändring", "ältande", "självmedkänsla", "mening"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Att förlora någon till deras sjukdom medan de lever
 description: När en närstående förändras av psykisk ohälsa eller beroende kan du sörja någon som ännu finns. Här får den tysta, levande sorgen plats och ord.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["anhörig", "närstående", "sorg", "levande-sorg", "psykisk-ohälsa", "söka-hjälp"]
 readingTime: 6 min

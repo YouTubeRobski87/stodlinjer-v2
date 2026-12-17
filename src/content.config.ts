@@ -147,7 +147,7 @@ const articles = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
-    author: z.string(),
+    author: z.string().optional(),
     collection: z.string(), // topic area, e.g. "rattigheter-och-stod"
     tags: z.array(z.string()).default([]),
     readingTime: z.string().optional(),

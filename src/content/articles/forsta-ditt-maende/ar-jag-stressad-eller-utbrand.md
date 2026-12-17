@@ -3,7 +3,6 @@ title: Är jag bara stressad eller är det utbrändhet?
 description: Gränsen mellan hög press och att gå in i väggen är glidande. Här får du hjälp att känna igen tecknen innan kroppen tvingar dig att stanna.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["stress", "utmattning", "återhämtning", "sömn", "ångest", "söka-hjälp"]
 readingTime: 6 min

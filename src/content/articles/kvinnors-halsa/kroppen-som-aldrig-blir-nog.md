@@ -3,7 +3,6 @@ title: Kroppen som aldrig blir nog – om utseendepress genom livet
 description: Pressen att se ut på rätt sätt tar aldrig riktigt paus. Om hur ständig granskning, jämförelse och skam påverkar måendet i det tysta.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["utseendepress", "kroppsuppfattning", "självkänsla", "sociala-medier", "skam", "självmedkänsla"]
 readingTime: 6 min

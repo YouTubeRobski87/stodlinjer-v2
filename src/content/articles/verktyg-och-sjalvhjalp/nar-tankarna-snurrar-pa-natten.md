@@ -3,7 +3,6 @@ title: När tankarna snurrar på natten – sätt att varva ner
 description: Mörkret förstorar allt och sömnen uteblir. Här får du lugna, konkreta sätt att bryta tankevarvet och möta de vakna timmarna lite mjukare.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "sömn", "oro", "stress", "ångest", "nedvarvning"]
 readingTime: 6 min

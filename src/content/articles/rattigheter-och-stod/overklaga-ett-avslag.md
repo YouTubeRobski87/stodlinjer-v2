@@ -3,7 +3,6 @@ title: Överklaga ett avslag – så gör du, steg för steg
 description: Fått nej på försörjningsstöd eller annat bistånd? Här går vi igenom hur du överklagar till förvaltningsrätten, vad du bifogar och vilka tider som gäller.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["överklaga", "avslag", "ekonomiskt-bistånd", "försörjningsstöd", "socialtjänsten", "förvaltningsrätten"]
 readingTime: 9 min

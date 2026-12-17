@@ -3,7 +3,6 @@ title: Sjukskriven men ifrågasatt – när Försäkringskassan säger nej
 description: Att bli nekad ersättning mitt i en sjukdom är både orättvist och utmattande. Här tittar vi på vad som gäller, hur du överklagar och var du får stöd.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["försäkringskassan", "sjukpenning", "sjukskrivning", "överklaga", "omprövning", "sgi"]
 readingTime: 9 min

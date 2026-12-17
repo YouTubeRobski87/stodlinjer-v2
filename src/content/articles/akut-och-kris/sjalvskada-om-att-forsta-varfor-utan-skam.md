@@ -3,7 +3,6 @@ title: Självskada – om att förstå varför, utan skam
 description: Att skada sig själv handlar sällan om att vilja dö. Här tittar vi lugnt på vad det kan fylla för funktion, och vart du kan vända dig för stöd.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["självskada", "känsloreglering", "skam", "ångest", "självmedkänsla", "söka-hjälp"]
 readingTime: 6 min

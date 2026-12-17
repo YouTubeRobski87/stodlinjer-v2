@@ -3,7 +3,6 @@ title: Att vara förälder till ett barn som fungerar annorlunda – och kanske 
 description: Ofta är det barnets utredning som väcker frågorna om en själv. Om dubbelheten i att stötta sitt barn och samtidigt börja förstå sin egen hjärna.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["föräldraskap", "barn-som-anhörig", "adhd", "autism", "npf", "ärftlighet"]
 readingTime: 6 min

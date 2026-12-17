@@ -3,7 +3,6 @@ title: Rutinen som håller även dåliga dagar – utan prestationskrav
 description: De flesta vanor faller när du mår som sämst. Här pratar vi om hur du bygger en mjuk rutin som bär även de tunga dagarna, utan att bli ännu ett krav.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "rutiner", "återhämtning", "självmedkänsla", "nedstämdhet", "stress"]
 readingTime: 6 min

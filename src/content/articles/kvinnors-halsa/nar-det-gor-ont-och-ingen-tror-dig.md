@@ -3,7 +3,6 @@ title: När det gör ont och ingen tror dig – om kvinnors smärta i vården
 description: Många kvinnor möts av att deras smärta tonas ner eller psykologiseras. Om hur det sliter på kropp och självkänsla, och hur du står på dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["kvinnors-hälsa", "smärta", "bemötande", "vård", "patienträttigheter", "självkänsla"]
 readingTime: 7 min

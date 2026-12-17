@@ -3,7 +3,6 @@ title: Prestationen som identitet – när du är vad du presterar
 description: "Jobbet, lönen, statusen – för många män sitter värdet i vad de levererar. Här tittar vi på vad som händer med måendet när prestationen sviktar eller tar slut."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["prestation", "prestationskrav", "självkänsla", "identitet", "utmattning", "arbete"]
 readingTime: 6 min

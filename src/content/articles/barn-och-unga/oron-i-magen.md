@@ -3,7 +3,6 @@ title: Oron i magen – om nervositet och ångest
 description: Hjärtat bankar och magen knyter sig, fast inget farligt händer. Här är vad ångest är, varför kroppen reagerar så, och hur du lugnar den.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["ångest", "oro", "nervositet", "stress", "kroppsliga-symtom", "självhjälp"]
 readingTime: 6 min

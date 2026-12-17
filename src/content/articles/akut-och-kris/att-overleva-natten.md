@@ -3,7 +3,6 @@ title: Att överleva natten – när klockan är tre och allt är olidligt
 description: På natten växer allt och hjälpen känns långt borta. Här får du sätt att ta dig genom de tyngsta timmarna tills morgonen och stödet finns där igen.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: akut-och-kris
 tags: ["natt", "självmordstankar", "ångest", "sömn", "akut", "säkerhet"]
 readingTime: 6 min

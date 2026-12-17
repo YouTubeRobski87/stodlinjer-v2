@@ -3,7 +3,6 @@ title: Att be om anpassningar – dina rättigheter på jobbet och i skolan
 description: Rätt stöd kan göra hela skillnaden, men det kräver ofta att du ber om det. Om vad du kan be om, vilka rättigheter du har och hur du orkar driva det.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["anpassningar", "rättigheter", "arbete", "skola", "bemötande", "npf"]
 readingTime: 9 min

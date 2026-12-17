@@ -3,7 +3,6 @@ title: Återfall – inte ett misslyckande utan en del av vägen
 description: Att falla tillbaka väcker ofta skam och uppgivenhet. Om återfallet som något att förstå och lära av, inte beviset på att du gett upp.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: beroende-och-missbruk
 tags: ["återfall", "beroende", "återfallsprevention", "tillfrisknande", "skam", "söka-hjälp"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Kvinnorna som missades – adhd och autism bakom en duktig fasad
 description: Flickor och kvinnor förbises ofta för att svårigheterna inte syns utåt. Om varför så många får sin diagnos först som vuxna, efter år av att inte förstå.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["kvinnor", "flickor", "adhd", "autism", "npf", "sen-diagnos"]
 readingTime: 6 min

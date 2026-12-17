@@ -3,7 +3,6 @@ title: Skulder som tär på psyket – och vägen till skuldsanering
 description: Skulder och ångest göder ofta varandra. Här tittar vi på sambandet, vad skuldsanering faktiskt innebär och hur du börjar, även när allt känns hopplöst.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["skulder", "skuldsanering", "ekonomi", "kronofogden", "ångest", "budgetrådgivning"]
 readingTime: 9 min

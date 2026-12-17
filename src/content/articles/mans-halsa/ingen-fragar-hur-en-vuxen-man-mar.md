@@ -3,7 +3,6 @@ title: Ingen frågar hur en vuxen man mår – om manlig ensamhet
 description: Många män i livets mitt har ingen att ringa när det blir tungt. Om den tysta ensamheten, vänskapen som glesnar med åren och vägar tillbaka till närhet.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["ensamhet", "vänskap", "medelålder", "mäns-hälsa", "psykisk-ohälsa", "suicidprevention"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Att prata in i stället för att skriva – röst som ett sätt att refle
 description: Alla tänker inte bäst med tangentbordet. Här tittar vi på hur det är att prata in sina tankar, och varför rösten ibland når dit pennan inte kommer.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: verktyg-och-sjalvhjalp
 tags: ["självhjälp", "självkännedom", "reflektion", "skrivande", "bearbetning", "stress"]
 readingTime: 6 min

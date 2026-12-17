@@ -3,7 +3,6 @@ title: Dina rättigheter hos socialtjänsten – mer än du tror
 description: "Mötet med soc kan kännas som ett underläge. Här får du veta vad du faktiskt har rätt till: ombud med dig, att läsa din egen akt och få beslut skriftligt."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["socialtjänsten", "rättigheter", "ombud", "partsinsyn", "överklaga", "bemötande"]
 readingTime: 9 min

@@ -3,7 +3,6 @@ title: Din egen rätt till stöd – du behöver inte vänta tills du rasar
 description: Anhöriga skjuter ofta upp sina egna behov tills de går sönder. Om anhörigstödet som finns, och varför din ork också räknas.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["anhörig", "anhörigstöd", "socialtjänsten", "avlastning", "rättigheter", "söka-hjälp"]
 readingTime: 6 min

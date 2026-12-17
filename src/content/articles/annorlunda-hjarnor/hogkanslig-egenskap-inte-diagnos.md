@@ -3,7 +3,6 @@ title: Högkänslig – egenskap, inte diagnos, men ändå på riktigt
 description: Att ta in mycket och starkt är inget fel, men kan bli överväldigande. Om vad högkänslighet kan innebära, utan att sjukförklara det.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["högkänslighet", "hsp", "personlighetsdrag", "sensorisk-känslighet", "överväldigad", "återhämtning"]
 readingTime: 6 min

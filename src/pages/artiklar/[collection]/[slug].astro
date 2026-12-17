@@ -40,7 +40,7 @@ const structuredData = {
       url,
       datePublished: isoDate(entry.data.date),
       ...(entry.data.updated ? { dateModified: isoDate(entry.data.updated) } : {}),
-      author: authorEntity(entry.data.author),
+      ...(entry.data.author ? { author: authorEntity(entry.data.author) } : {}),
       publisher: { "@id": `${SITE_URL}/#organization` },
       mainEntityOfPage: { "@id": `${url}#webpage` },
     },

@@ -3,7 +3,6 @@ title: Nedstämd eller deprimerad? – så känner du skillnaden
 description: Alla har tunga dagar, men när blir det något mer? Här reder vi ut gränsen mellan att må dåligt en period och en depression som behöver tas på allvar.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: forsta-ditt-maende
 tags: ["nedstämdhet", "depression", "orkeslöshet", "sömn", "självhjälp", "söka-hjälp"]
 readingTime: 6 min

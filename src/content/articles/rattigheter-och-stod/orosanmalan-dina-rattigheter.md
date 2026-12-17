@@ -3,7 +3,6 @@ title: När socialtjänsten utreder din familj – dina rättigheter vid en oros
 description: En orosanmälan betyder inte automatiskt att barnen tas ifrån dig. Här förklarar vi lugnt vad som faktiskt händer, hur en utredning går till och vad du har rätt till.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["orosanmälan", "socialtjänsten", "barnutredning", "vårdnad", "lvu", "rättssäkerhet"]
 readingTime: 10 min

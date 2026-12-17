@@ -3,7 +3,6 @@ title: Årsdagar och högtider – när saknaden slår till som värst
 description: Vissa datum river upp allt på nytt, år efter år. Om varför högtider och årsdagar gör så ont, och hur du kan möta dem lite mjukare.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: sorg-och-forandring
 tags: ["sorg", "årsdag", "högtider", "saknad", "förlust", "bearbetning"]
 readingTime: 5 min

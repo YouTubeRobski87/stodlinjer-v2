@@ -3,7 +3,6 @@ title: Skälig levnadsnivå – vad betyder det egentligen?
 description: Ett begrepp som avgör mycket men förklaras sällan. Här reder vi ut vad "skälig levnadsnivå" kan innebära i praktiken, och vad du kan kräva utifrån det.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: rattigheter-och-stod
 tags: ["skälig-levnadsnivå", "ekonomiskt-bistånd", "försörjningsstöd", "riksnorm", "socialtjänsten", "överklaga"]
 readingTime: 9 min

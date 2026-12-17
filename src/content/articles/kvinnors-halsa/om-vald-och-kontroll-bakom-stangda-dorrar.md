@@ -3,7 +3,6 @@ title: Trygg hemma? – om våld och kontroll bakom stängda dörrar
 description: Våld i nära relationer är inte alltid blåmärken. Om kontroll, hot och nedbrytning, hur det smyger sig på, och vart du kan vända dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["våld-i-nära-relationer", "psykiskt-våld", "kontroll", "säkerhet", "kvinnofridslinjen", "söka-hjälp"]
 readingTime: 7 min

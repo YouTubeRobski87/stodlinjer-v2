@@ -3,7 +3,6 @@ title: Kroppen som ändrar sig – om att känna sig konstig i puberteten
 description: Kroppen förändras och känslorna åker bergodalbana. Här om vad som händer och varför det är helt normalt, även när det känns rörigt.
 date: 2026-06-15
 updated: 2026-06-15
-author: Johanna Fagerås
 collection: barn-och-unga
 tags: ["pubertet", "kroppen", "känslor", "identitet", "självkänsla", "söka-hjälp"]
 readingTime: 6 min

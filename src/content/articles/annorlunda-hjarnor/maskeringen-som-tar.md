@@ -3,7 +3,6 @@ title: Maskeringen som tär – att låtsas vara som alla andra
 description: Många lär sig dölja sina svårigheter så väl att ingen anar något, till priset av djup utmattning. Om vad det kostar att ständigt spela normal.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["maskering", "autism", "adhd", "utmattning", "npf", "självkänsla"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Att sörja åren innan du visste
 description: En sen diagnos väcker ofta sorg över ett liv av att kämpa i blindo. Om att ge den sorgen plats, utan att fastna i det som inte gick att göra annorlunda.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: annorlunda-hjarnor
 tags: ["sorg", "sen-diagnos", "adhd", "autism", "npf", "bearbetning"]
 readingTime: 6 min

@@ -3,7 +3,6 @@ title: Anhörig till någon med missbruk – mellan hopp och uppgivenhet
 description: Att älska någon mitt i ett aktivt missbruk sliter sönder. Om berg-och-dalbanan, gränserna du får sätta och stödet som finns även för dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: att-vara-anhorig
 tags: ["anhörig", "närstående", "missbruk", "beroende", "medberoende", "gränser"]
 readingTime: 7 min

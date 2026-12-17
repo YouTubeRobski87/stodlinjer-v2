@@ -3,7 +3,6 @@ title: Pensionerad och vilse – när jobbet var allt och rutinen försvann
 description: "För många män var arbetet både identitet och socialt liv. Här tittar vi på tomheten efter pensionen och hur du bygger nytt innehåll och nya sammanhang."
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: mans-halsa
 tags: ["pension", "ensamhet", "identitet", "meningsfullhet", "rutiner", "livsförändring"]
 readingTime: 7 min

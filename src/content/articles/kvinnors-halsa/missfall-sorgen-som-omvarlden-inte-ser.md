@@ -3,7 +3,6 @@ title: Missfall – sorgen som omvärlden inte ser
 description: En förlust som ofta bärs i tysthet, ibland innan någon ens visste. Här ger vi den sorgen plats, orden som saknas, och vart du kan vända dig.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["missfall", "sorg", "förlust", "graviditet", "nedstämdhet", "söka-hjälp"]
 readingTime: 6 min

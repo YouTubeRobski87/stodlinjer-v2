@@ -3,7 +3,6 @@ title: Transpersoner och psykisk ohälsa – bortom rubrikerna
 description: Bakom debatten finns människor som bara vill må bra. Här tittar vi lugnt på den psykiska ohälsan, ensamheten och vad som faktiskt fungerar som stöd.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["transpersoner", "hbtqi", "psykisk-ohälsa", "minoritetsstress", "ensamhet", "söka-hjälp"]
 readingTime: 6 min

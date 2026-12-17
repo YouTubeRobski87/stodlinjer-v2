@@ -3,7 +3,6 @@ title: Förlossningsdepression – när känslan för barnet inte kom
 description: Tänk om lyckan uteblev och skammen kom i stället? Om förlossningsdepression utan dom, och om tanken "jag borde känna mer" som så många bär.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: kvinnors-halsa
 tags: ["förlossningsdepression", "postpartum", "föräldraskap", "nedstämdhet", "skam", "söka-hjälp"]
 readingTime: 7 min

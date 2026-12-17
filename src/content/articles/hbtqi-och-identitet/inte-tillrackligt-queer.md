@@ -3,7 +3,6 @@ title: Inte tillräckligt queer? – om att inte känna att man passar in
 description: Bi, pan och andra "mittemellan" kan känna sig osynliga både i hbtqi-rummet och utanför. Här pratar vi om den ensamheten, och om att du räcker som du är.
 date: 2026-06-14
 updated: 2026-06-14
-author: Johanna Fagerås
 collection: hbtqi-och-identitet
 tags: ["bisexualitet", "pansexualitet", "hbtqi", "osynlighet", "utanförskap", "självkänsla"]
 readingTime: 6 min
