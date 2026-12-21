@@ -1,0 +1,63 @@
+---
+// Quick exit — "Lämna sidan". One component, used by every sticky header (the
+// shared SiteHeader and the slim one on the line pages), so the button is on
+// every page a visitor can land on.
+//
+// A plain link, so it works without JavaScript; the script makes it replace
+// this page in the tab's history instead of adding to it. It does NOT clear the
+// browser history — /om#snabbutgang says so in plain words.
+---
+
+<a
+  class="quickexit"
+  href="https://www.google.com/"
+  rel="noreferrer noopener"
+  data-quick-exit
+  aria-describedby="quickexit-hint"
+>
+  <span class="quickexit__label">Lämna sidan</span>
+  <span class="sr-only" id="quickexit-hint">
+    Öppnar google.com i stället för den här sidan. Raderar inte webbläsarens historik. Läs mer under Om Stödlinjer.
+  </span>
+</a>
+
+<script>
+  // location.replace puts the neutral page where this one was, so Back in this
+  // tab does not return here. Modified clicks (new tab etc.) keep the default.
+  for (const el of document.querySelectorAll<HTMLAnchorElement>("[data-quick-exit]")) {
+    el.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      window.location.replace(el.href);
+    });
+  }
+</script>
+
+<style>
+  /* Always in the sticky bar, so it is reachable at any scroll position. A solid
+     fill rather than an outline: it must be findable at a glance when someone
+     needs to leave quickly. */
+  .quickexit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .quickexit:hover {
+    opacity: 0.88;
+  }
+  @media (max-width: 560px) {
+    .quickexit {
+      padding-inline: 10px;
+      font-size: 0.8125rem;
+    }
+  }
+</style>

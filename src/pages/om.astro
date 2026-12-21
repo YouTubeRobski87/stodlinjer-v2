@@ -31,7 +31,52 @@ const structuredData = {
       Stödlinjer.se hjälper dig att hitta stöd via telefon, chatt eller webben när du behöver
       någon att vända dig till.
     </p>
-    <p>Stödlinjer drivs av Robert Claesson. Organisationsnummer: 871228-4895.</p>
+    <h2 id="avsandare">Vem som står bakom</h2>
+    <p>
+      Stödlinjer drivs av Robert Claesson. Organisationsnummer: 871228-4895. Sajten drivs av
+      samma avsändare som <a href="https://www.mittpsyke.se/">MittPsyke</a>.
+    </p>
+    <p>
+      Stödlinjer är ingen vårdgivare och ger inte själv stöd eller behandling. Sajten visar vägen
+      till andra som gör det.
+    </p>
+
+    <h2 id="urval">Hur urvalet går till</h2>
+    <p>
+      Telefonnummer, chattlänkar, webbadresser och öppettider hämtas från en egen, granskad
+      katalog. Varje stödlinje i katalogen har en länk till organisationens egen sida och ett
+      datum för när uppgifterna senast kontrollerades. Uppgifter som inte kan beläggas på det
+      sättet visas inte.
+    </p>
+    <p>
+      Stödkompassen, sajtens AI-hjälp, väljer bara <em>vilken</em> post i katalogen som passar.
+      Kontaktuppgifterna på kortet hämtas alltid direkt från katalogen och aldrig från AI:ns egen
+      text. Myndigheter och kunskapsorganisationer som inte är stödlinjer kallas inte för det.
+    </p>
+
+    <h2 id="kontroll">Hur ofta uppgifterna kontrolleras</h2>
+    <p>
+      Varje stödlinje visar när den senast kontrollerades, och varje post har ett planerat datum
+      för nästa kontroll, normalt sex månader senare. Hittar du en uppgift som är fel kan du
+      rapportera den med länken <em>Rapportera fel uppgift</em> längst ned på stödlinjens sida.
+      Du behöver inget konto.
+    </p>
+
+    <h2 id="snabbutgang">Knappen Lämna sidan</h2>
+    <p>
+      Knappen <em>Lämna sidan</em> högst upp byter ut den här sidan mot google.com i den flik du
+      använder, så att Tillbaka-knappen i fliken inte tar dig hit igen. Den fungerar utan konto
+      och finns kvar när du scrollar.
+    </p>
+    <p>
+      Knappen <strong>raderar inte</strong> webbläsarens historik, och den döljer inte att du har
+      besökt sajten för den som kan se din historik, din wifi-trafik eller din arbetsgivares nät.
+      Vill du inte lämna spår kan du använda ett privat fönster (ofta kallat inkognito) när du
+      öppnar sajten, och stänga fönstret när du är klar. Du kan också rensa historiken i
+      webbläsarens inställningar.
+    </p>
+
+    <h2 id="kontakt">Kontakt</h2>
     <p>
       Frågor om sajten kan skickas till
       <a href="mailto:support@mittpsyke.se">support@mittpsyke.se</a>.
@@ -51,6 +96,12 @@ const structuredData = {
     font-weight: 400;
     line-height: 1.06;
     letter-spacing: -0.01em;
+  }
+  h2 {
+    margin-top: var(--space-10, 2.5rem);
+    font-size: 1.375rem;
+    font-weight: 500;
+    scroll-margin-top: calc(var(--acute-strip-h, 0px) + 76px);
   }
   p {
     max-width: var(--measure);

@@ -3,7 +3,8 @@ import type { CollectionEntry } from "astro:content";
 import CategoryIcon from "./CategoryIcon.astro";
 import Icon from "./Icon.astro";
 import categoriesData from "../content/categories.json";
-import { detailHours, closedDays, liveStatus, type Hours } from "../lib/hours";
+import { detailHours, closedDays, LIVE_CHANNELS, type Hours } from "../lib/hours";
+import { absoluteUrl } from "../lib/structuredData";
 import { lineNeedsCrisisBanner, DEFAULT_EMERGENCY_TEXT } from "../lib/crisis";
 import { facetLabel } from "../lib/labels";
 
@@ -63,7 +64,17 @@ function contactView(m: Method) {
     note: m.note,
     hours: detailHours(entries),
     closed: closedDays(entries),
-    live: liveStatus(entries),
+    // The status is worked out in the browser (see liveStatus.client.ts): the
+    // page is prerendered, so anything computed here would be frozen at build
+    // time. Only channels where someone answers live get one.
+    liveHours:
+      entries.length > 0 && (LIVE_CHANNELS as readonly string[]).includes(m.channel)
+        ? JSON.stringify(
+            entries.map(({ days, open, close, validFrom, validTo, holidays }) => ({
+              days, open, close, validFrom, validTo, holidays,
+            })),
+          )
+        : null,
   };
 }
 
@@ -84,6 +95,17 @@ const verified = new Intl.DateTimeFormat("sv-SE", { dateStyle: "long" }).format(
   new Date(d.metadata.lastVerified),
 );
 const showOrg = d.organization && d.organization !== d.name;
+
+// Anyone can report a wrong detail without an account: a prefilled mail to the
+// site's published contact address. It carries only the page and the line's
+// name — nothing about the person writing.
+const REPORT_ADDRESS = "support@mittpsyke.se";
+const reportHref =
+  `mailto:${REPORT_ADDRESS}` +
+  `?subject=${encodeURIComponent(`Fel uppgift: ${d.name}`)}` +
+  `&body=${encodeURIComponent(
+    `Sida: ${absoluteUrl(`/stodlinjer/${d.slug}/`)}\n\nVad är fel och vad stämmer i stället?\n`,
+  )}`;
 ---
 
 <article
@@ -129,9 +151,7 @@ const showOrg = d.organization && d.organization !== d.name;
             <div class="contact__body">
               <div class="contact__top">
                 <span class="contact__label">{c.label}</span>
-                {c.live && (
-                  <span class={`status status--${c.live.tone}`}>{c.live.label}</span>
-                )}
+                {c.liveHours && <span class="status" data-live-hours={c.liveHours} hidden />}
               </div>
 
               {c.href ? (
@@ -239,7 +259,11 @@ const showOrg = d.organization && d.organization !== d.name;
       Besök webbplats
       <Icon name="share-arrow-exiting-rounded-square" size={14} />
     </a>
-    <p class="verified">Senast verifierad {verified}</p>
+    <p class="verified">
+      Senast kontrollerad <time datetime={d.metadata.lastVerified}>{verified}</time>
+      <span aria-hidden="true">·</span>
+      <a class="report" href={reportHref}>Rapportera fel uppgift</a>
+    </p>
   </footer>
 </article>
 
@@ -437,6 +461,17 @@ const showOrg = d.organization && d.organization !== d.name;
   .status--soon::before {
     background: var(--status-soon);
   }
+  /* Holiday and similar: neither "open" nor "closed" is a safe thing to claim. */
+  .status--unsure::before {
+    background: transparent;
+    border: 1.5px solid var(--status-soon);
+  }
+  .status[hidden] {
+    display: none;
+  }
+  .status--unsure {
+    white-space: normal;
+  }
 
   /* ── Opening hours ──────────────────────────────────────── */
   .hours {
@@ -536,6 +571,14 @@ const showOrg = d.organization && d.organization !== d.name;
     font-size: 0.84375rem;
     color: var(--subtle);
   }
+  .report {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .report:hover {
+    color: var(--foreground);
+  }
 
   @media (max-width: 560px) {
     .contact {
@@ -544,3 +587,8 @@ const showOrg = d.organization && d.organization !== d.name;
     }
   }
 </style>
+
+<script>
+  import { startLiveStatus } from "../lib/liveStatus.client.ts";
+  startLiveStatus();
+</script>

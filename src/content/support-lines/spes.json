@@ -39,7 +39,8 @@
           "open": "19:00",
           "close": "22:00",
           "timezone": "Europe/Stockholm",
-          "note": "Även röda dagar"
+          "note": "Även röda dagar",
+          "holidays": "open"
         }
       ]
     },

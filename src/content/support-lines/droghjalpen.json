@@ -35,7 +35,8 @@
           "open": "09:00",
           "close": "16:00",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfria måndagar och torsdagar"
+          "note": "Helgfria måndagar och torsdagar",
+          "holidays": "closed"
         }
       ]
     },

@@ -32,6 +32,14 @@ const openingHours = z.object({
   close: z.string(),
   timezone: z.string().default("Europe/Stockholm"),
   note: z.string().optional(),
+  // Season the entry applies in, as "MM-DD" (inclusive). from > to wraps the
+  // year ("08-24"–"06-14"). Omit both for an entry that holds all year.
+  validFrom: z.string().regex(/^\d{2}-\d{2}$/).optional(),
+  validTo: z.string().regex(/^\d{2}-\d{2}$/).optional(),
+  // What the source says about Swedish public holidays (röda dagar). Left out
+  // when the source is silent: the site then marks the status as uncertain
+  // instead of guessing.
+  holidays: z.enum(["open", "closed"]).optional(),
 });
 
 const contactMethod = z.object({

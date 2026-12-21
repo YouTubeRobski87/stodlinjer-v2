@@ -36,7 +36,9 @@
           ],
           "open": "18:00",
           "close": "21:00",
-          "timezone": "Europe/Stockholm"
+          "timezone": "Europe/Stockholm",
+          "validFrom": "08-24",
+          "validTo": "06-14"
         },
         {
           "days": [
@@ -45,7 +47,9 @@
           ],
           "open": "14:00",
           "close": "17:00",
-          "timezone": "Europe/Stockholm"
+          "timezone": "Europe/Stockholm",
+          "validFrom": "08-24",
+          "validTo": "06-14"
         },
         {
           "days": [
@@ -56,6 +60,8 @@
           "open": "18:00",
           "close": "21:00",
           "timezone": "Europe/Stockholm",
+          "validFrom": "06-15",
+          "validTo": "08-23",
           "note": "Sommartid 15 juni-23 augusti"
         },
         {
@@ -65,6 +71,8 @@
           "open": "14:00",
           "close": "17:00",
           "timezone": "Europe/Stockholm",
+          "validFrom": "06-15",
+          "validTo": "08-23",
           "note": "Sommartid 15 juni-23 augusti"
         }
       ]
@@ -86,7 +94,7 @@
   },
   "source": {
     "primaryUrl": "https://www.rkuf.se/fa-stod/jourhavande-kompis/",
-    "checkedAt": "2026-11-28",
+    "checkedAt": "2026-12-21",
     "confidence": "high"
   },
   "display": {
@@ -96,7 +104,7 @@
     "availabilityLabel": "Chatt: mån-fre 18-21, lör-sön 14-17. Sommartid: tis-tors 18-21, sön 14-17"
   },
   "metadata": {
-    "lastVerified": "2026-11-28",
-    "nextReview": "2027-05-28"
+    "lastVerified": "2026-12-21",
+    "nextReview": "2027-06-21"
   }
 }

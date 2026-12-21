@@ -410,7 +410,11 @@ Information och relationer.
 stödlinjesidor samtidigt, vilket är skälet att den inte gjordes i samband med
 den nya posten: den hör hemma i en egen ändring med egen visuell kontroll.
 
-### 12.4 Startsidans kortfilter viker inte å, ä och ö
+### 12.4 Startsidans kortfilter viker inte å, ä och ö — åtgärdat 2026-12-21
+
+**Åtgärdat:** `data-search` och söksträngen viks nu båda genom `foldSwedish`. Mätt
+lokalt efter ändringen: `självmord` och `sjalvmord` ger båda 11 kort. Texten
+nedan beskriver läget före ändringen.
 
 **Problem:** `src/pages/index.astro` filtrerar stödlinjekorten med en rak
 delsträngsjämförelse (`(card.dataset.search ?? "").includes(query)`, rad ~816).
@@ -488,3 +492,26 @@ kommuner och har inget gemensamt nummer att utgå från utan källa.
 
 v1 finns kvar som historiskt arkiv i GitHub-repot
 `YouTubeRobski87/stodlinjer`.
+
+### 12.8 Roadmappunkter från 2026-12-21
+
+Kodpunkterna 2, 3, 4, 7 och 8 i listan över kvarstående arbete är gjorda: synlig
+kontrolldatering och felrapportering, öppettidslogik (säsong, röda dagar,
+midnatt), snabbutgång, öppen information om avsändaren och snabbval i
+filtreringen. Det som återstår:
+
+- **Fullständig kontroll av alla 52 poster mot officiella sidor** (källa,
+  kontrolldatum, nästa kontroll). Ligger i roadmapens SL0.5. Vid
+  genomgången 2026-12-21 hade nio aktiva poster `lastVerified` 2026-06-04 eller
+  2026-06-05 och därmed passerat sitt planerade `nextReview` (sex månader).
+- **SPES öppettider:** "första söndagen i månaden öppet till 22:00" finns bara
+  som fritext och modelleras inte; statusen utgår från ordinarie tider. SPES
+  chatt anger dessutom två olika tider (18:30–20:00 respektive 19–21) som måste
+  avgöras mot källan.
+- **Helgdagsregler saknas för poster där källan är tyst.** Statusen visas då som
+  osäker ("Helgdag – kontrollera tider") i stället för öppet. Varje post som får
+  ett uttryckligt `holidays: "open" | "closed"` från källan blir säkrare.
+- **Finansiering** saknas på Om-sidan. Texten måste komma från ägaren; ingenting
+  är påhittat i sidan.
+- **MittPsyke (annan sajt, inte detta repo):** förtydliga formuleringen om
+  anonymitet (punkt 5) och reglage för AI-minne (punkt 6).

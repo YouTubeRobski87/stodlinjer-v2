@@ -1,6 +1,7 @@
 ---
 import CategoryIcon from "./CategoryIcon.astro";
 import Icon from "./Icon.astro";
+import { foldSwedish } from "../lib/searchText";
 
 interface HoursRow {
   dayRange: string;
@@ -27,6 +28,13 @@ interface Props {
   website?: string | null;
   keywords?: string[];
   href?: string;
+  /** Quick-filter facets, all derived from verified catalogue fields. */
+  channels?: string[];
+  anonymous?: boolean;
+  youth?: boolean;
+  relative?: boolean;
+  /** JSON pass-list of every live contact (phone/chat/sms), for "Öppet nu". */
+  liveHours?: string | null;
 }
 
 const {
@@ -44,14 +52,18 @@ const {
   website = null,
   keywords = [],
   href = "#",
+  channels = [],
+  anonymous = false,
+  youth = false,
+  relative = false,
+  liveHours = null,
 } = Astro.props;
 
 const isPhone = primaryChannel === "phone";
 
-// One lowercased haystack the ⌘K filter matches against.
-const search = [name, shortDescription, categoryLabel, ...keywords]
-  .join(" ")
-  .toLowerCase();
+// One haystack the filter matches against, folded the same way as the query
+// (å/ä/ö → a/o), so "självmord" and "sjalvmord" find the same cards.
+const search = foldSwedish([name, shortDescription, categoryLabel, ...keywords].join(" "));
 ---
 
 <article
@@ -60,6 +72,11 @@ const search = [name, shortDescription, categoryLabel, ...keywords]
   data-kind="line"
   data-cat={categoryId}
   data-search={search}
+  data-channels={channels.join(" ")}
+  data-anon={anonymous ? "1" : undefined}
+  data-youth={youth ? "1" : undefined}
+  data-relative={relative ? "1" : undefined}
+  data-live-hours={liveHours ?? undefined}
   style={`--c: var(--cat-${categoryColor}, var(--accent-soft)); --c-fg: var(--cat-${categoryColor}-fg, var(--accent-soft-fg));`}
 >
   <span class="card__head">

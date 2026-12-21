@@ -34,7 +34,8 @@
           "open": "09:00",
           "close": "19:00",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri vardag"
+          "note": "Helgfri vardag",
+          "holidays": "closed"
         },
         {
           "days": [
@@ -44,7 +45,8 @@
           "open": "09:00",
           "close": "17:00",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri vardag"
+          "note": "Helgfri vardag",
+          "holidays": "closed"
         },
         {
           "days": [
@@ -53,7 +55,8 @@
           "open": "11:00",
           "close": "19:00",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri vardag. Arabisk rådgivning via telefon 15-19"
+          "note": "Helgfri vardag. Arabisk rådgivning via telefon 15-19",
+          "holidays": "closed"
         },
         {
           "days": [
@@ -62,7 +65,8 @@
           "open": "09:00",
           "close": "15:00",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri vardag"
+          "note": "Helgfri vardag",
+          "holidays": "closed"
         }
       ]
     },
@@ -79,7 +83,8 @@
           "open": "09:00",
           "close": "18:45",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri vardag"
+          "note": "Helgfri vardag",
+          "holidays": "closed"
         },
         {
           "days": [
@@ -89,7 +94,8 @@
           "open": "09:00",
           "close": "16:45",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri vardag"
+          "note": "Helgfri vardag",
+          "holidays": "closed"
         },
         {
           "days": [
@@ -98,7 +104,8 @@
           "open": "11:00",
           "close": "18:45",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri vardag"
+          "note": "Helgfri vardag",
+          "holidays": "closed"
         },
         {
           "days": [
@@ -107,7 +114,8 @@
           "open": "09:00",
           "close": "14:45",
           "timezone": "Europe/Stockholm",
-          "note": "Helgfri vardag"
+          "note": "Helgfri vardag",
+          "holidays": "closed"
         }
       ]
     }
