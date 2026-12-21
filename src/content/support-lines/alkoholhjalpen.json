@@ -48,7 +48,120 @@
           "timezone": "Europe/Stockholm",
           "note": "Helgfria vardagar"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://alkoholhjalpen.se/linjen",
+          "verifiedAt": "2026-12-21"
+        },
+        "exceptions": [
+          {
+            "from": "2026-12-23",
+            "through": "2026-12-23",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "11:00",
+                "close": "16:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://alkoholhjalpen.se/linjen",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Avvikande telefontid."
+          },
+          {
+            "from": "2026-12-24",
+            "through": "2026-12-27",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://alkoholhjalpen.se/linjen",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Julstängt."
+          },
+          {
+            "from": "2026-12-28",
+            "through": "2026-12-30",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "11:00",
+                "close": "16:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://alkoholhjalpen.se/linjen",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Avvikande telefontid."
+          },
+          {
+            "from": "2026-12-31",
+            "through": "2027-01-03",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://alkoholhjalpen.se/linjen",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Nyårsstängt."
+          },
+          {
+            "from": "2027-01-04",
+            "through": "2027-01-05",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "11:00",
+                "close": "16:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://alkoholhjalpen.se/linjen",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Avvikande telefontid."
+          },
+          {
+            "from": "2027-01-06",
+            "through": "2027-01-06",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://alkoholhjalpen.se/linjen",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Stängt på trettondedagen."
+          }
+        ]
+      }
     },
     {
       "id": "web-support",

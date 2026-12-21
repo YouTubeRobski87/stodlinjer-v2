@@ -14,6 +14,7 @@ interface ClientLine {
   primaryChannel: "phone" | "chat" | "sms" | "email" | "web";
   primaryHref: string | null;
   hoursDetail: { dayRange: string; time: string }[];
+  hoursNotice: string;
   hoursClosed: string | null;
   website: string | null;
   href: string;
@@ -179,10 +180,15 @@ function initChat(root: HTMLElement) {
       const open = line.hoursDetail[0];
       hours.textContent =
         line.hoursDetail.length === 1 && (open.dayRange === "" || open.time === "Dygnet runt")
-          ? open.time
-          : `${open.dayRange} ${open.time}`;
+          ? `Ordinarie: ${open.time}`
+          : `Ordinarie: ${open.dayRange} ${open.time}`;
       foot.appendChild(hours);
     }
+
+    const hoursNotice = document.createElement("p");
+    hoursNotice.className = "sk-card__source";
+    hoursNotice.textContent = line.hoursNotice;
+    card.appendChild(hoursNotice);
 
     // Provenance line — every recommended line states where the facts come
     // from and when they were last checked, straight from verified data.
@@ -201,7 +207,8 @@ function initChat(root: HTMLElement) {
     verified.textContent = `Verifierad ${formatVerifiedDate(line.verifiedAt)}`;
     src.append(srcLink, document.createTextNode(" · "), verified);
 
-    card.append(head, name, desc, foot, src);
+    card.prepend(head, name, desc, foot);
+    card.append(src);
     return card;
   }
 

@@ -12,7 +12,7 @@ const key = "cookie-consent";
 const settings = "#analytics-settings";
 const grant = '[data-consent="granted"]';
 const deny = '[data-consent="denied"]';
-const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || undefined });
+const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL || undefined, executablePath: process.env.CHROME_EXECUTABLE_PATH || undefined });
 const mock = `
   const commands = dataLayer.map(args => [...args]);
   const config = commands.find(row => row[0] === "config")[2];

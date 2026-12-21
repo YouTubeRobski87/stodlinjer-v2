@@ -46,7 +46,32 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Be att få prata med Fråga DO. Gäller helgfria tisdagar och torsdagar."
+      "note": "Be att få prata med Fråga DO. Gäller helgfria tisdagar och torsdagar.",
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.do.se/om-do/kontakta-oss/fraga-do",
+          "verifiedAt": "2026-12-21"
+        },
+        "holidays": {
+          "hours": [],
+          "evidence": {
+            "sourceUrl": "https://www.do.se/om-do/kontakta-oss/fraga-do",
+            "verifiedAt": "2026-12-21"
+          }
+        },
+        "exceptions": [
+          {
+            "from": "2026-12-18",
+            "through": "2027-01-11",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://www.do.se/om-do/kontakta-oss/fraga-do",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Fråga DO:s telefontjänst har julstängt; sista höstdag 17 december och återöppning 12 januari."
+          }
+        ]
+      }
     },
     {
       "id": "email",
