@@ -114,7 +114,7 @@ check("home: names 112", /112/.test(home));
 
 // ── The real catalogue ──────────────────────────────────────────────────────
 const DIR = new URL("../content/support-lines/", import.meta.url);
-const lines: (MetaLine & { slug: string; status: string })[] = readdirSync(DIR)
+const lines: (MetaLine & { slug: string; status: string; metadata?: { supportLine?: boolean } })[] = readdirSync(DIR)
   .filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(new URL(f, DIR), "utf8")))
   .filter((r) => r.status === "active");
@@ -138,9 +138,9 @@ for (const l of lines) {
 const counts = catalogueCounts(lines);
 eq("catalogue: every active record is counted once", counts.supportLines + counts.otherResources, lines.length);
 check("catalogue: non-lines exist and are not counted as lines", counts.otherResources > 0 && counts.supportLines < lines.length);
-eq("catalogue: classification matches the records", counts.otherResources, lines.filter((l) => (l as any).metadata?.supportLine === false).length);
+eq("catalogue: classification matches the records", counts.otherResources, lines.filter((l) => l.metadata?.supportLine === false).length);
 for (const [t, s] of titles) check(`catalogue: unique title "${t}"`, s.length === 1, s.join(", "));
-for (const [d, s] of descs) check(`catalogue: unique description (${s[0]})`, s.length === 1, s.join(", "));
+for (const [, s] of descs) check(`catalogue: unique description (${s[0]})`, s.length === 1, s.join(", "));
 
 console.log(`\nLine metadata: ${pass} passed, ${failures.length} failed (${pass + failures.length} total)\n`);
 if (failures.length) {
