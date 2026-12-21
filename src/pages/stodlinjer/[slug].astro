@@ -9,6 +9,7 @@ import SupportLineDetail from "../../components/SupportLineDetail.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import StructuredData from "../../components/StructuredData.astro";
 import { absoluteUrl, breadcrumbList } from "../../lib/structuredData";
+import { lineMeta } from "../../lib/lineMeta";
 
 // One static page per active support line — the deep-link / no-JS / SEO
 // fallback behind the homepage modal. The card grid links here via
@@ -21,6 +22,8 @@ export const getStaticPaths = (async () => {
 const { line } = Astro.props;
 const d = line.data;
 const path = `/stodlinjer/${d.slug}/`;
+// Title and description come from the same verified record as the page body.
+const meta = lineMeta(d);
 const url = absoluteUrl(path);
 const contactPoints = d.contactMethods.flatMap((method) => {
   const point: Record<string, unknown> = { "@type": "ContactPoint", contactType: method.label };
@@ -59,7 +62,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={`${d.name} | Stödlinjer`} description={d.shortDescription}>
+<BaseLayout title={meta.title} description={meta.description}>
   <StructuredData data={structuredData} />
   <header class="topbar">
     <div class="topbar__inner container--wide">

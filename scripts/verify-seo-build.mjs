@@ -13,7 +13,7 @@ const SITE = "https://www.stodlinjer.se";
 // Pure: returns the list of problems (and the page count) for a built tree, so
 // tests can feed it broken fixtures. Never throws on a bad page: a page that
 // cannot be read becomes an error line instead of a crash.
-export function verifySeo(ROOT = DEFAULT_ROOT) {
+export function verifySeo(ROOT = DEFAULT_ROOT, { expectedSlugs = [] } = {}) {
   const errors = [];
   const fail = (page, msg) => errors.push(`${page}: ${msg}`);
   if (!existsSync(ROOT)) return { errors: [`${ROOT}: byggkatalogen finns inte`], checked: 0 };
@@ -102,11 +102,22 @@ export function verifySeo(ROOT = DEFAULT_ROOT) {
   }
   for (const [t, p] of titles) if (p.length > 1) fail(p.join(", "), `dubblett av titel: ${t}`);
   for (const [d, p] of descs) if (p.length > 1) fail(p.join(", "), `dubblett av metabeskrivning: ${d.slice(0, 60)}…`);
+  // Non-line resources (authorities etc.) must stay in the catalogue: every
+  // active record keeps its own page.
+  for (const slug of expectedSlugs) {
+    if (!existsSync(join(ROOT, "stodlinjer", slug, "index.html"))) fail(`/stodlinjer/${slug}/`, "posten saknar sida i bygget");
+  }
   return { errors, checked };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const { errors, checked } = verifySeo();
+  const dir = fileURLToPath(new URL("../src/content/support-lines/", import.meta.url));
+  const expectedSlugs = readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")))
+    .filter((r) => r.status === "active")
+    .map((r) => r.slug);
+  const { errors, checked } = verifySeo(DEFAULT_ROOT, { expectedSlugs });
   if (errors.length) {
     console.error(`SEO build verification failed (${errors.length}):\n` + errors.slice(0, 40).map((e) => "  ✗ " + e).join("\n"));
     process.exit(1);

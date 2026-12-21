@@ -72,6 +72,12 @@ r = run([{ path: "/a/", title: "Samma", desc: "A" }, { path: "/b/", title: "Samm
 check("duplicate title reported", has(r, /dubblett av titel/));
 r = run([{ path: "/a/", title: "A", desc: "Samma" }, { path: "/b/", title: "B", desc: "Samma" }]);
 check("duplicate description reported", has(r, /dubblett av metabeskrivning/));
+{
+  const root = build([{ path: "/" }, { path: "/stodlinjer/a/" }]);
+  r = verifySeo(root, { expectedSlugs: ["a", "myndighet"] });
+  rmSync(root, { recursive: true, force: true });
+  check("a record without a built page is reported", r.errors.length === 1 && /stodlinjer\/myndighet.*saknar sida/.test(r.errors[0]), r.errors.join("\n"));
+}
 r = verifySeo(join(tmpdir(), "finns-inte-" + Date.now()));
 check("missing build dir is an error, not a crash", r.errors.length === 1 && /byggkatalogen finns inte/.test(r.errors[0]));
 
