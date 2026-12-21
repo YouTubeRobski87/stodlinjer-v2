@@ -6,24 +6,43 @@ import Launcher from "../components/stodkompassen/Launcher.astro";
 import AcuteStrip from "../components/AcuteStrip.astro";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
+import { buildSocialMeta, type OgType } from "../lib/socialMeta";
+import { absoluteUrl } from "../lib/structuredData";
 
 interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: OgType;
   noindex?: boolean;
 }
 
 const {
   title,
-  description = "Hitta svenska stödlinjer för kris, ångest, våld, ensamhet och oro. Anonymt, kostnadsfritt och tillgängligt.",
+  // Generic fallback for a page that sets no description. It must not credit
+  // every line with a property only some have (anonymous, free, 24/7).
+  description = "Hitta svenska stödlinjer och stöd vid kris, ångest, våld, ensamhet och oro: telefon, chatt och öppettider på ett ställe. Vid akut fara ring 112.",
   noindex = false,
+  ogImage,
+  ogImageAlt,
+  ogType,
 } = Astro.props;
 
 // The full chat already lives on /chatt/, so the floating launcher is shown
 // everywhere else.
 const showLauncher = !Astro.url.pathname.startsWith("/chatt");
-const ogImageUrl = Astro.props.ogImage ? new URL(Astro.props.ogImage, Astro.url).href : undefined;
+// The canonical is built from the site URL and the request path, so the preview
+// URL cannot drift from it (and never points at a preview or localhost host).
+const canonicalUrl = absoluteUrl(Astro.url.pathname);
+const social = buildSocialMeta({
+  title,
+  description,
+  url: canonicalUrl,
+  type: ogType,
+  image: ogImage,
+  imageAlt: ogImageAlt,
+});
 ---
 
 <!doctype html>
@@ -34,10 +53,9 @@ const ogImageUrl = Astro.props.ogImage ? new URL(Astro.props.ogImage, Astro.url)
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
-    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
-    {ogImageUrl && <meta name="twitter:card" content="summary_large_image" />}
     <meta name="color-scheme" content="light dark" />
-    <link rel="canonical" href={Astro.url.href} />
+    <link rel="canonical" href={canonicalUrl} />
+    {social.map((m) => (m.attr === "property" ? <meta property={m.key} content={m.content} /> : <meta name={m.key} content={m.content} />))}
 
     <!-- Type faces load from the jsdelivr CDN (GT Alpina via @font-face,
          Söhne / Söhne Mono via @import in global.css); preconnect so the
