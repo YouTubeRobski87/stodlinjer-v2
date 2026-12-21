@@ -37,7 +37,25 @@
           "timezone": "Europe/Stockholm",
           "note": "Direkt anonym kontakt med kurator"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.rfsl.se/verksamhet/stod/stodmottagning/",
+          "verifiedAt": "2026-12-21"
+        },
+        "exceptions": [
+          {
+            "from": "2026-12-23",
+            "through": "2027-01-06",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://www.rfsl.se/verksamhet/stod/stodmottagning/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Stödmottagningen har julstängt."
+          }
+        ]
+      }
     },
     {
       "id": "callback",
@@ -60,7 +78,10 @@
           "timezone": "Europe/Stockholm",
           "note": "Tala in namn och nummer så ringer stödmottagningen upp"
         }
-      ]
+      ],
+      "schedule": {
+        "kind": "message"
+      }
     },
     {
       "id": "email",

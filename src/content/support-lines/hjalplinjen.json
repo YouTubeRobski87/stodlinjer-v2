@@ -40,7 +40,17 @@
           "close": "24:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://hjalplinjen.se/telefon",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://hjalplinjen.se/telefon",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "phone-alt",
@@ -63,7 +73,17 @@
           "timezone": "Europe/Stockholm",
           "note": "För samtal som inte kopplas fram till 90390, exempelvis från växel eller utländskt SIM-kort"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://hjalplinjen.se/telefon",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://hjalplinjen.se/telefon",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "written-advice",

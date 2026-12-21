@@ -1,9 +1,10 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import OpeningHours from "./OpeningHours.astro";
 import CategoryIcon from "./CategoryIcon.astro";
 import Icon from "./Icon.astro";
 import categoriesData from "../content/categories.json";
-import { detailHours, closedDays, liveStatus, type Hours } from "../lib/hours";
+import { detailHours, closedDays, type Hours } from "../lib/hours";
 import { lineNeedsCrisisBanner, DEFAULT_EMERGENCY_TEXT } from "../lib/crisis";
 import { facetLabel } from "../lib/labels";
 
@@ -63,7 +64,9 @@ function contactView(m: Method) {
     note: m.note,
     hours: detailHours(entries),
     closed: closedDays(entries),
-    live: liveStatus(entries),
+    entries,
+    schedule: m.schedule,
+    channel: m.channel,
   };
 }
 
@@ -103,7 +106,7 @@ const showOrg = d.organization && d.organization !== d.name;
     <p class="line__lede">{d.shortDescription}</p>
     {
       d.display.availabilityLabel && (
-        <p class="line__avail">{d.display.availabilityLabel}</p>
+        <p class="line__avail">Ordinarie uppgifter: {d.display.availabilityLabel}</p>
       )
     }
   </header>
@@ -129,9 +132,7 @@ const showOrg = d.organization && d.organization !== d.name;
             <div class="contact__body">
               <div class="contact__top">
                 <span class="contact__label">{c.label}</span>
-                {c.live && (
-                  <span class={`status status--${c.live.tone}`}>{c.live.label}</span>
-                )}
+
               </div>
 
               {c.href ? (
@@ -154,22 +155,8 @@ const showOrg = d.organization && d.organization !== d.name;
 
               {c.note && <p class="contact__note">{c.note}</p>}
 
-              {c.hours.length > 0 && (
-                <dl class="hours">
-                  {c.hours.map((row) => (
-                    <div class="hours__row">
-                      <dt class="hours__day">{row.dayRange}</dt>
-                      <dd class="hours__time mono">{row.time}</dd>
-                    </div>
-                  ))}
-                  {c.closed && (
-                    <div class="hours__row hours__row--off">
-                      <dt class="hours__day">{c.closed}</dt>
-                      <dd class="hours__time">Stängt</dd>
-                    </div>
-                  )}
-                </dl>
-              )}
+              <OpeningHours entries={c.entries} schedule={c.schedule} channel={c.channel} />
+
             </div>
           </li>
         ))

@@ -13,6 +13,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 import categoriesData from "../content/categories.json";
 import { detailHours, closedDays, type Hours } from "./hours";
+import { scheduleNotes } from "./schedule";
 import { getArticleCollection } from "./articleCollections";
 import { admissionIssues, verificationStatus, type RawSupportLine } from "./verifiedCatalog";
 
@@ -99,7 +100,9 @@ function catalogEntry(line: Line): string {
     `  ${d.shortDescription}`,
     d.helpsWith.length ? `  hjälper med: ${d.helpsWith.join(", ")}` : null,
     d.targetGroups.length ? `  för: ${d.targetGroups.join(", ")}` : null,
-    `  kontakt: ${contactSummary(line)} · ${d.display.availabilityLabel}`,
+    `  kontakt: ${contactSummary(line)} · ordinarie uppgifter: ${d.display.availabilityLabel}`,
+    ...d.contactMethods.flatMap(c => scheduleNotes(c.schedule).map(n => `  ${c.label}, avvikelse: ${n}`)),
+    "  Öppet enligt ordinarie schema garanterar inte tillgänglighet. Kontrollera daterade undantag och verksamhetens aktuella information.",
     `  anonymt: ${yesno(d.accessibility.anonymous)} · gratis: ${yesno(
       d.accessibility.free,
     )} · språk: ${d.accessibility.languages.join(", ")} · brådska: ${d.urgency.level}`,
@@ -345,6 +348,7 @@ export interface ClientLine {
   primaryChannel: "phone" | "chat" | "sms" | "email" | "web";
   primaryHref: string | null;
   hoursDetail: { dayRange: string; time: string }[];
+  hoursNotice: string;
   hoursClosed: string | null;
   website: string | null;
   href: string;
@@ -385,6 +389,7 @@ function clientLineOf(line: Line): ClientLine {
     primaryChannel: headline.channel,
     primaryHref,
     hoursDetail: detailHours(entries),
+    hoursNotice: "Ordinarie tider kan avvika. Se öppettider och verifierade undantag på resursens sida.",
     hoursClosed: closedDays(entries),
     website: d.source.primaryUrl ?? null,
     href: `/stodlinjer/${d.slug}/`,

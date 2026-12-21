@@ -14,7 +14,8 @@
 // READ-ONLY BY CONSTRUCTION: nothing here writes, and every returned object is
 // frozen. There is no code path from an AI surface back into the content files.
 
-import { detailHours, is247, type Hours } from "./hours.ts";
+import { detailHours, is247, type Hours, type Schedule } from "./hours.ts";
+import { scheduleNotes, isMessageChannel } from "./schedule.ts";
 import { facetLabel } from "./labels.ts";
 
 // ── Raw record: structurally what content.config.ts validates ───────────────
@@ -27,6 +28,7 @@ export interface RawContactMethod {
   url?: string;
   note?: string;
   openingHours?: Hours[];
+  schedule?: Schedule;
 }
 
 export interface RawSupportLine {
@@ -227,9 +229,10 @@ function contactOf(m: RawContactMethod): VerifiedContact {
     label: m.label,
     value: m.value ?? null,
     url: m.url ?? null,
-    note: m.note ?? null,
+    note: [m.note, ...scheduleNotes(m.schedule), "Ordinarie tider kan avvika vid helger; se verksamhetens aktuella information."].filter(Boolean).join(" "),
     openingHours: Object.freeze(detailHours(entries)),
-    roundTheClock: entries.length > 0 && is247(entries),
+    roundTheClock: !isMessageChannel(m.channel, m.schedule) && !!m.schedule?.yearRound &&
+      !m.schedule?.uncertainty && !m.schedule?.holidays && !m.schedule?.exceptions?.length && !m.schedule?.seasons?.length && entries.length > 0 && is247(entries),
   }) as VerifiedContact;
 }
 
@@ -275,7 +278,7 @@ export function toVerifiedSupportLine(
     phoneNumbers: Object.freeze(phoneNumbers),
     chatUrl,
     websiteUrl: raw.source.primaryUrl,
-    availabilityNote: raw.display.availabilityLabel,
+    availabilityNote: [raw.display.availabilityLabel, ...raw.contactMethods.flatMap(m => scheduleNotes(m.schedule).map(n => `${m.label}: ${n}`)), "Ordinarie tider kan avvika vid helger; kontrollera aktuell tillgänglighet hos verksamheten."].join(" "),
     roundTheClock: contacts.some((c) => c.roundTheClock),
 
     anonymous: raw.accessibility.anonymous,

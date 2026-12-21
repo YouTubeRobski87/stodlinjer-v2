@@ -1,4 +1,6 @@
 ---
+import OpeningHours from "./OpeningHours.astro";
+import type { Hours, Schedule } from "../lib/hours";
 import CategoryIcon from "./CategoryIcon.astro";
 import Icon from "./Icon.astro";
 
@@ -8,6 +10,8 @@ interface HoursRow {
 }
 
 interface Props {
+  openingHours?: Hours[];
+  schedule?: Schedule;
   name: string;
   shortDescription: string;
   categoryColor: string;
@@ -30,6 +34,8 @@ interface Props {
 }
 
 const {
+  openingHours = [],
+  schedule,
   name,
   shortDescription,
   categoryColor,
@@ -39,8 +45,6 @@ const {
   primaryValue,
   primaryChannel,
   primaryHref,
-  hoursDetail = [],
-  hoursClosed = null,
   website = null,
   keywords = [],
   href = "#",
@@ -120,31 +124,9 @@ const search = [name, shortDescription, categoryLabel, ...keywords]
       )
     }
 
-    {
-      hoursDetail.length > 0 && (
-        <details class="card__hours">
-          <summary class="card__hourstrigger">
-            <Icon name="round-clock-face" size={14} />
-            <span>Öppettider</span>
-          </summary>
-          <div class="card__hourspanel">
-            {hoursDetail.map((row) => (
-              <div class="card__hoursrow">
-                <span class="card__hoursday">{row.dayRange}</span>
-                <span class="card__hourstime mono">{row.time}</span>
-              </div>
-            ))}
-            {hoursClosed && (
-              <div class="card__hoursrow card__hoursrow--off">
-                <span class="card__hoursday">{hoursClosed}</span>
-                <span class="card__hourstime">Stängt</span>
-              </div>
-            )}
-          </div>
-        </details>
-      )
-    }
+
   </span>
+  <div class="card__availability"><OpeningHours entries={openingHours} schedule={schedule} channel={primaryChannel} /></div>
 </article>
 
 <style>
@@ -195,7 +177,7 @@ const search = [name, shortDescription, categoryLabel, ...keywords]
   .card:hover::before {
     width: 6px;
   }
-  .card:has(.card__hours[open]) {
+  .card:has(details[open]) {
     z-index: 5;
   }
 
@@ -332,119 +314,5 @@ const search = [name, shortDescription, categoryLabel, ...keywords]
     transform: translateY(0.5px);
   }
 
-  /* Öppettider popover — native <details>, keyboard-accessible, no JS.
-     Above the stretched link so toggling it never navigates. */
-  .card__hours {
-    position: relative;
-    z-index: 2;
-    flex-shrink: 0;
-  }
-  .card__hourstrigger {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 11px;
-    border: var(--hairline) solid
-      color-mix(in oklch, var(--border) 60%, transparent);
-    border-radius: var(--radius-md, 8px);
-    font-size: 0.8125rem;
-    color: var(--muted);
-    background: var(--surface);
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-    white-space: nowrap;
-    transition:
-      color 0.15s ease,
-      border-color 0.15s ease,
-      background 0.15s ease;
-  }
-  /* Kill the native disclosure triangle across engines. Setting the
-     summary to flex (above) already drops display:list-item, but reset
-     both marker pseudo-elements too for older Chrome/Safari. */
-  .card__hourstrigger::marker,
-  .card__hourstrigger::-webkit-details-marker {
-    display: none;
-    content: "";
-  }
-  .card__hourstrigger:hover {
-    color: var(--foreground);
-    border-color: var(--border-strong);
-    background: var(--hover);
-  }
-  .card__hourstrigger :global(.icon) {
-    flex-shrink: 0;
-  }
-  .card__hours[open] .card__hourstrigger {
-    color: var(--foreground);
-    border-color: color-mix(in oklch, var(--c-fg) 32%, var(--border));
-    background: color-mix(in oklch, var(--c) 58%, var(--surface));
-  }
-
-  .card__hourspanel {
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + 12px);
-    z-index: 3;
-    width: max-content;
-    min-width: min(216px, calc(100vw - 32px));
-    max-width: min(260px, calc(100vw - 32px));
-    padding: var(--space-2) var(--space-3);
-    border: var(--hairline) solid
-      color-mix(in oklch, var(--border-strong) 82%, transparent);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow:
-      0 20px 48px -22px oklch(0 0 0 / 0.48),
-      0 6px 18px -10px oklch(0 0 0 / 0.28);
-    animation: hours-in 0.14s ease-out;
-  }
-  .card__hourspanel::after {
-    content: "";
-    position: absolute;
-    right: 45px;
-    bottom: -5px;
-    width: 9px;
-    height: 9px;
-    border-right: var(--hairline) solid var(--border-strong);
-    border-bottom: var(--hairline) solid var(--border-strong);
-    background: var(--surface);
-    transform: rotate(45deg);
-  }
-  .card__hoursrow {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
-    padding: 7px 2px;
-    font-size: 0.84375rem;
-    line-height: 1.25;
-  }
-  .card__hoursrow + .card__hoursrow {
-    border-top: var(--hairline) solid
-      color-mix(in oklch, var(--border) 72%, transparent);
-  }
-  .card__hoursday {
-    color: var(--muted);
-  }
-  .card__hourstime {
-    color: var(--foreground);
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .card__hoursrow--off .card__hoursday,
-  .card__hoursrow--off .card__hourstime {
-    color: var(--subtle);
-  }
-
-  @keyframes hours-in {
-    from {
-      opacity: 0;
-      transform: translateY(4px) scale(0.985);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
+  .card__availability { position: relative; z-index: 1; min-width: 0; }
 </style>
