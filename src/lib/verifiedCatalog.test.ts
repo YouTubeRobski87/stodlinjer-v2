@@ -288,6 +288,22 @@ eq("verification: due within 30 days is review-soon", verificationStatus("2026-0
 eq("verification: past due is stale", verificationStatus("2025-01-01", "2025-06-01", NOW), "stale");
 eq("verification: no date at all is missing", verificationStatus("", "", NOW), "missing");
 
+// Opening schedules are scoped evidence, not a blanket 24/7 guarantee.
+const noHolidayEvidence = toVerifiedSupportLine(raw(), NOW)!;
+eq("hours: weekly 24/7 without holiday evidence is not verified year-round", noHolidayEvidence.roundTheClock, false);
+const datedRaw = raw();
+datedRaw.contactMethods[0].schedule = {
+  yearRound: { sourceUrl: "https://mind.se/official", verifiedAt: "2026-12-21" },
+  exceptions: [{ from: "2026-12-24", through: "2026-12-26", hours: [], note: "Synthetic closure", evidence: { sourceUrl: "https://mind.se/official", verifiedAt: "2026-12-21" } }],
+};
+const dated = toVerifiedSupportLine(datedRaw, NOW)!;
+eq("hours: an exception prevents blanket year-round claim", dated.roundTheClock, false);
+check("hours: exception survives the AI catalog boundary", dated.availabilityNote.includes("2026-12-24") && dated.contacts[0].note!.includes("Synthetic closure"));
+const inboxRaw = raw();
+inboxRaw.contactMethods[0].schedule = { kind: "message", yearRound: { sourceUrl: "https://mind.se/official", verifiedAt: "2026-12-21" } };
+eq("hours: voicemail is not 24/7 staffed support", toVerifiedSupportLine(inboxRaw, NOW)!.roundTheClock, false);
+check("hours: returned contact remains frozen", Object.isFrozen(dated.contacts[0]));
+
 // ── Report ──────────────────────────────────────────────────────────────────
 
 console.log(`\nVerified catalog + search: ${pass} passed, ${failures.length} failed (${pass + failures.length} total)\n`);

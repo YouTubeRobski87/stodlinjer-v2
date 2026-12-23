@@ -85,7 +85,50 @@
           "close": "20:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.friskfri.se/fa-stod/telefonlinjer/",
+          "verifiedAt": "2026-12-21"
+        },
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "through": "2026-12-26",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/telefonlinjer/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Telefonlinjen håller stängt 24–26 december."
+          },
+          {
+            "from": "2026-12-31",
+            "through": "2026-12-31",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "13:00",
+                "close": "14:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/telefonlinjer/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Nyårsafton: öppet 13–14."
+          }
+        ]
+      }
     },
     {
       "id": "narstaendelinjen",
@@ -158,7 +201,345 @@
           "close": "17:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+          "verifiedAt": "2026-12-21"
+        },
+        "holidays": {
+          "hours": [],
+          "evidence": {
+            "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+            "verifiedAt": "2026-12-21"
+          }
+        },
+        "exceptions": [
+          {
+            "from": "2026-12-23",
+            "through": "2026-12-23",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2026-12-24",
+            "through": "2026-12-24",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "09:00",
+                "close": "10:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2026-12-25",
+            "through": "2026-12-25",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "09:00",
+                "close": "10:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2026-12-26",
+            "through": "2026-12-26",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2026-12-27",
+            "through": "2026-12-27",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2026-12-28",
+            "through": "2026-12-28",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2026-12-29",
+            "through": "2026-12-29",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "09:00",
+                "close": "10:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2026-12-30",
+            "through": "2026-12-30",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "16:00",
+                "close": "17:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2026-12-31",
+            "through": "2026-12-31",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2027-01-01",
+            "through": "2027-01-01",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "16:00",
+                "close": "17:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Närståendelinjens publicerade ersättningsschema för jul och nyår."
+          },
+          {
+            "from": "2027-01-02",
+            "through": "2027-01-05",
+            "hours": [
+              {
+                "days": [
+                  "mon"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "tue"
+                ],
+                "open": "09:00",
+                "close": "10:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "tue"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "wed"
+                ],
+                "open": "16:00",
+                "close": "17:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "wed"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "thu"
+                ],
+                "open": "09:00",
+                "close": "11:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "thu"
+                ],
+                "open": "19:00",
+                "close": "20:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "fri"
+                ],
+                "open": "16:00",
+                "close": "17:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/narstaendelinjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Återgång till ordinarie tider från 2 januari enligt källan."
+          }
+        ]
+      }
     },
     {
       "id": "chat",
@@ -207,7 +588,57 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Chatten är stängd alla helgdagar. Volontärerna bemannar chatten en timme per pass."
+      "note": "Chatten är stängd alla helgdagar. Volontärerna bemannar chatten en timme per pass.",
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.friskfri.se/fa-stod/chatt/",
+          "verifiedAt": "2026-12-21"
+        },
+        "holidays": {
+          "hours": [],
+          "evidence": {
+            "sourceUrl": "https://www.friskfri.se/fa-stod/chatt/",
+            "verifiedAt": "2026-12-21"
+          }
+        },
+        "exceptions": [
+          {
+            "from": "2026-12-25",
+            "through": "2026-12-25",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "19:00",
+                "close": "21:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/chatt/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Extraöppet 19–21 trots generell helgdagsstängning."
+          },
+          {
+            "from": "2026-12-31",
+            "through": "2026-12-31",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://www.friskfri.se/fa-stod/chatt/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Chatten håller stängt på nyårsafton."
+          }
+        ]
+      }
     },
     {
       "id": "support-email",

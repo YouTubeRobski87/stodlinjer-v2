@@ -40,7 +40,14 @@
           "timezone": "Europe/Stockholm",
           "note": "Kön stänger 21:45"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://tjejzonen.se/hitta-hjalp/allmanna-chatten/",
+          "verifiedAt": "2026-12-21"
+        },
+        "lastAdmission": "21:45"
+      }
     }
   ],
   "accessibility": {

@@ -28,10 +28,41 @@ const weekday = z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]);
 
 const openingHours = z.object({
   days: z.array(weekday).nonempty(),
-  open: z.string(), // "00:00" — 24h. "24:00" used in data for end-of-day.
-  close: z.string(),
-  timezone: z.string().default("Europe/Stockholm"),
+  open: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/),
+  close: z.string().regex(/^(?:(?:[01]\d|2[0-3]):[0-5]\d|24:00)$/),
+  timezone: z.literal("Europe/Stockholm").default("Europe/Stockholm"),
   note: z.string().optional(),
+}).refine(h => h.open !== h.close, "Använd 00:00–24:00 för ett helt dygn");
+
+const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(
+  value => !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value,
+  "Ogiltigt kalenderdatum",
+);
+const evidence = z.object({ sourceUrl: z.string().url(), verifiedAt: isoDate });
+const monthDay = z.string().regex(/^\d{2}-\d{2}$/).refine(
+  value => !Number.isNaN(Date.parse(`2000-${value}`)) && new Date(`2000-${value}`).toISOString().slice(5, 10) === value,
+  "Ogiltig säsongsgräns",
+);
+const schedule = z.object({
+  evidence: evidence.optional(),
+  kind: z.enum(["staffed", "message"]).optional(),
+  uncertainty: z.string().optional(),
+  yearRound: evidence.optional(),
+  holidays: z.object({ hours: z.array(openingHours), evidence }).optional(),
+  seasons: z.array(z.object({
+    from: monthDay, through: monthDay, hours: z.array(openingHours), evidence, note: z.string(),
+  })).optional(),
+  exceptions: z.array(z.object({
+    from: isoDate, through: isoDate, hours: z.array(openingHours).nullable(), evidence, note: z.string(),
+  }).refine(p => p.from <= p.through, "Omvänd datumperiod")).optional(),
+  lastAdmission: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/).optional(),
+}).superRefine((s, ctx) => {
+  const periods = s.exceptions ?? [];
+  for (let i = 0; i < periods.length; i++) for (let j = i + 1; j < periods.length; j++) {
+    if (periods[i].from <= periods[j].through && periods[j].from <= periods[i].through) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Överlappande datumundantag" });
+    }
+  }
 });
 
 const contactMethod = z.object({
@@ -42,6 +73,7 @@ const contactMethod = z.object({
   url: z.string().url().optional(),
   note: z.string().optional(),
   openingHours: z.array(openingHours).default([]),
+  schedule: schedule.optional(),
 });
 
 // ─────────────────────────────────────────────────────────────

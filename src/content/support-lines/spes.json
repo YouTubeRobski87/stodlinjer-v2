@@ -41,7 +41,17 @@
           "timezone": "Europe/Stockholm",
           "note": "Även röda dagar"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://spes.se/blog/fa-stod/",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://spes.se/blog/fa-stod/",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "chat",
@@ -66,7 +76,14 @@
           "timezone": "Europe/Stockholm",
           "note": "Första söndagen i månaden öppet till 22:00"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://spes.se/chatt/",
+          "verifiedAt": "2026-12-21"
+        },
+        "uncertainty": "SPES anger onsdag/söndag 19–21 (första söndagen till 22) på chattsidan, men stödöversikten anger 18.30–20. Kontrollera aktuella tider direkt hos SPES."
+      }
     }
   ],
   "accessibility": {

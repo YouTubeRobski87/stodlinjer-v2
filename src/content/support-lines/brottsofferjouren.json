@@ -30,20 +30,13 @@
         {
           "days": [
             "mon",
-            "tue"
-          ],
-          "open": "09:00",
-          "close": "19:00",
-          "timezone": "Europe/Stockholm"
-        },
-        {
-          "days": [
+            "tue",
             "wed",
             "thu",
             "fri"
           ],
           "open": "09:00",
-          "close": "17:00",
+          "close": "19:00",
           "timezone": "Europe/Stockholm"
         },
         {
@@ -64,7 +57,38 @@
           "close": "16:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.brottsofferjouren.se/om-oss/kontakt/",
+          "verifiedAt": "2026-12-21"
+        },
+        "seasons": [
+          {
+            "from": "06-01",
+            "through": "07-31",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri"
+                ],
+                "open": "09:00",
+                "close": "19:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.brottsofferjouren.se/om-oss/kontakt/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Juni och juli: telefon vardagar, helger stängt enligt kontaktsidan."
+          }
+        ]
+      }
     },
     {
       "id": "email",
@@ -125,7 +149,13 @@
           "close": "16:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.brottsofferjouren.se/om-oss/kontakt/",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     }
   ],
   "accessibility": {

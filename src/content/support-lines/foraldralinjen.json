@@ -46,7 +46,42 @@
           "close": "21:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/foraldralinjen",
+          "verifiedAt": "2026-12-21"
+        },
+        "holidays": {
+          "hours": [],
+          "evidence": {
+            "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/foraldralinjen",
+            "verifiedAt": "2026-12-21"
+          }
+        },
+        "exceptions": [
+          {
+            "from": "2026-12-24",
+            "through": "2026-12-24",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/foraldralinjen",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Stängt 24/12 enligt Mind."
+          },
+          {
+            "from": "2026-12-31",
+            "through": "2026-12-31",
+            "hours": null,
+            "evidence": {
+              "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/foraldralinjen",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Nyårsafton är inte verifierad. Källans stängningslista anger 31/1, inte 31/12; uppgiften behöver bekräftas."
+          }
+        ]
+      }
     }
   ],
   "accessibility": {

@@ -2,8 +2,9 @@
 // evaluated in Europe/Stockholm. Shared by the card grid (index.astro) and
 // any future surface that needs to show when a line is reachable.
 
-export type Hours = { days: string[]; open: string; close: string };
-export type LiveStatus = { tone: "open" | "soon" | "closed"; label: string };
+import type { Hours } from "./schedule.ts";
+export type { Hours, LiveStatus, Schedule } from "./schedule.ts";
+export { scheduleStatus as liveStatus } from "./schedule.ts";
 
 const DAY_ORDER = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 const DAY_LABEL: Record<string, string> = {
@@ -62,63 +63,11 @@ export const is247 = (entries: Hours[]) => {
 };
 
 export const detailHours = (entries: Hours[]) =>
-  entries.map((e) => ({ dayRange: groupDays(e.days), time: fmtRange(e.open, e.close) }));
+  entries.map((e) => ({ dayRange: groupDays(e.days), time: fmtRange(e.open, e.close) + (e.note ? ` (${e.note})` : "") }));
 
 export function closedDays(entries: Hours[]): string | null {
   const covered = new Set<string>();
   for (const e of entries) for (const d of e.days) covered.add(d);
   const off = DAY_ORDER.filter((d) => !covered.has(d));
   return off.length ? groupDays(off as unknown as string[]) : null;
-}
-
-const toMin = (t: string) => {
-  const [h, m] = t.split(":").map(Number);
-  return h * 60 + m;
-};
-const clock = (m: number) =>
-  `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-
-export function liveStatus(entries: Hours[]): LiveStatus | null {
-  if (!entries.length) return null;
-  if (is247(entries)) return { tone: "open", label: "Dygnet runt" };
-
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "Europe/Stockholm",
-    weekday: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(new Date());
-  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-  const wdToIdx: Record<string, number> = {
-    Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6,
-  };
-  const todayIdx = wdToIdx[get("weekday")] ?? 0;
-  const nowM = ((parseInt(get("hour"), 10) % 24) * 60) + parseInt(get("minute"), 10);
-
-  // Flatten opening hours into per-weekday intervals.
-  const ivals = entries.flatMap((e) =>
-    e.days
-      .map((d) => DAY_ORDER.indexOf(d as (typeof DAY_ORDER)[number]))
-      .filter((day) => day >= 0)
-      .map((day) => ({ day, open: toMin(e.open), close: toMin(e.close) })),
-  );
-
-  // Open right now?
-  if (ivals.some((iv) => iv.day === todayIdx && nowM >= iv.open && nowM < iv.close)) {
-    return { tone: "open", label: "Öppet nu" };
-  }
-
-  // Otherwise the next opening within the coming week.
-  for (let ahead = 0; ahead < 7; ahead++) {
-    const day = (todayIdx + ahead) % 7;
-    const next = ivals
-      .filter((iv) => iv.day === day && (ahead > 0 || iv.open > nowM))
-      .sort((a, b) => a.open - b.open)[0];
-    if (!next) continue;
-    if (ahead === 0) return { tone: "soon", label: `Öppnar ${clock(next.open)}` };
-    const dayName = DAY_LABEL[DAY_ORDER[day]].toLowerCase();
-    return { tone: "closed", label: `Öppnar ${dayName} ${clock(next.open)}` };
-  }
-  return { tone: "closed", label: "Stängt" };
 }
