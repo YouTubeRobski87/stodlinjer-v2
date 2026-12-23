@@ -2,6 +2,7 @@
 export const prerender = true;
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import QuickExit from "../../components/QuickExit.astro";
 import categories from "../../content/categories.json";
 
 const lines = (await getCollection("supportLines", ({ data }) => data.status === "active"));
@@ -34,6 +35,7 @@ const today = new Intl.DateTimeFormat("sv-SE", { dateStyle: "long" }).format(new
   noindex
 >
   <main class="page">
+    <QuickExit />
     <header class="masthead">
       <div>
         <p class="eyebrow">Stödlinjer · intern analys</p>

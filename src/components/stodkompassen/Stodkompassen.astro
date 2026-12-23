@@ -1,5 +1,6 @@
 ---
 import Mascot from "./Mascot.astro";
+import QuickExit from "../QuickExit.astro";
 
 interface Props {
   /** "page" = full surface on /chatt/, "panel" = inside the launcher (adds close). */
@@ -33,6 +34,8 @@ const greeting =
         }
       </div>
       <p class="sk__tagline">Du behöver inte veta vad du ska säga.</p>
+      {/* The open panel can cover the page header, so it has its own exit. */}
+      {variant === "panel" && <QuickExit />}
     </div>
   </header>
 

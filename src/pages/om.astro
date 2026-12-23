@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import StructuredData from "../components/StructuredData.astro";
+import ReportError from "../components/ReportError.astro";
 import { absoluteUrl } from "../lib/structuredData";
 
 const path = "/om/";
@@ -31,10 +32,41 @@ const structuredData = {
       Stödlinjer.se hjälper dig att hitta stöd via telefon, chatt eller webben när du behöver
       någon att vända dig till.
     </p>
+    <p>
+      Stödlinjer.se drivs av samma avsändare som
+      <a href="https://www.mittpsyke.se/">MittPsyke</a>. Syftet är att göra det lättare att hitta
+      rätt stöd i Sverige – per telefon, chatt eller mejl.
+    </p>
+    <p>
+      Vi listar verksamheter som erbjuder stöd till personer i utsatta situationer, anhöriga eller
+      yrkesverksamma som möter dem. Telefonnummer, länkar och öppettider kontrolleras mot
+      organisationernas officiella sidor, och varje post anger när uppgifterna senast
+      kontrollerades. När en uppgift inte är verifierad, till exempel vid helger, visas det öppet i
+      stället för att vi gissar.
+    </p>
+    <p>
+      Stödlinjer.se är inte en vårdgivare och ersätter inte akut hjälp. Vid akut fara: ring
+      <a href="tel:112">112</a>.
+    </p>
+    <!-- EJ FÖR PUBLICERING: ersätts med Robbans uppgift före merge. -->
+    <p class="placeholder" data-placeholder="finansiering">
+      [FINANSIERING – ROBBAN FYLLER I: hur tjänsten finansieras och om verksamheter betalar för att
+      listas. Hitta inte på något här.]
+    </p>
     <p>Stödlinjer drivs av Robert Claesson. Organisationsnummer: 871228-4895.</p>
     <p>
       Frågor om sajten kan skickas till
       <a href="mailto:support@mittpsyke.se">support@mittpsyke.se</a>.
+    </p>
+
+    <h2>Hittar du ett fel?</h2>
+    <ReportError />
+
+    <h2 id="snabbutgang">Lämna sidan snabbt</h2>
+    <p>
+      Knappen ”Lämna sidan snabbt” tar dig till en neutral sida (smhi.se). Besöket kan
+      fortfarande synas i webbläsarens historik. Använd privat läge och radera historiken
+      efteråt om det är viktigt.
     </p>
   </main>
 
@@ -52,9 +84,19 @@ const structuredData = {
     line-height: 1.06;
     letter-spacing: -0.01em;
   }
+  h2 {
+    margin-top: var(--space-12);
+    font-size: 1.5rem;
+    font-weight: 500;
+    scroll-margin-top: 140px;
+  }
+  .placeholder {
+    padding: var(--space-4);
+    border: 2px dashed var(--urgency-emergency);
+  }
   p {
     max-width: var(--measure);
-    margin-top: var(--space-5);
+    margin-top: var(--space-4);
     color: var(--muted);
     font-size: 1.0625rem;
     line-height: 1.6;

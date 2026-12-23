@@ -5,6 +5,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SupportLineCard from "../components/SupportLineCard.astro";
 import SupportLineDetail from "../components/SupportLineDetail.astro";
 import SearchBar from "../components/SearchBar.astro";
+import QuickExit from "../components/QuickExit.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Icon from "../components/Icon.astro";
@@ -94,7 +95,7 @@ function cardPropsOf(line: Line) {
       <p class="hero__eyebrow mono">{lines.length} stödlinjer · {categories.length} kategorier</p>
       <p class="hero__partner">
         <span aria-hidden="true"></span>
-        I samarbete med <a href="https://www.mittpsyke.se/">MittPsyke</a>
+        <span class="hero__sender">Drivs av samma avsändare som <a href="https://www.mittpsyke.se/">MittPsyke</a>.</span>
         <span aria-hidden="true"></span>
       </p>
       <h1 class="hero__title">Behöver du hjälp nu?</h1>
@@ -233,6 +234,7 @@ function cardPropsOf(line: Line) {
     <button class="line-modal__close" type="button" aria-label="Stäng" data-modal-close>
       <Icon name="diagonal-cross-mark" size={16} />
     </button>
+    <div class="line-modal__exit"><QuickExit /></div>
     <div class="line-modal__inner" data-modal-inner>
       {
         lines.map((line) => (
@@ -268,7 +270,7 @@ function cardPropsOf(line: Line) {
     color: var(--muted);
     font-size: 0.875rem;
   }
-  .hero__partner span {
+  .hero__partner span[aria-hidden] {
     width: 28px;
     height: 1px;
     background: var(--border-strong);
@@ -619,7 +621,7 @@ function cardPropsOf(line: Line) {
     max-height: min(88vh, 940px);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: var(--space-12) var(--space-8) var(--space-8);
+    padding: 64px var(--space-8) var(--space-8);
   }
   .line-modal__close {
     position: absolute;
@@ -643,6 +645,14 @@ function cardPropsOf(line: Line) {
     background: var(--hover);
     color: var(--foreground);
     border-color: var(--border-strong);
+  }
+
+  /* The open dialog makes the header inert, so it carries its own exit. */
+  .line-modal__exit {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    z-index: 3;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -682,7 +692,7 @@ function cardPropsOf(line: Line) {
     }
     .line-modal__inner {
       max-height: 92vh;
-      padding: var(--space-12) var(--space-6) var(--space-8);
+      padding: 64px var(--space-6) var(--space-8);
     }
   }
 

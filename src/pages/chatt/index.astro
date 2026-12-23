@@ -45,6 +45,14 @@ import Stodkompassen from "../../components/stodkompassen/Stodkompassen.astro";
     padding-block: clamp(var(--space-4), 3vw, var(--space-8)) var(--space-6);
   }
 
+  /* On the narrowest phones the header wraps to two rows (quick exit). */
+  @media (max-width: 374px) {
+    .chat-page {
+      height: calc(100vh - 106px - var(--acute-strip-h, 0px));
+      height: calc(100svh - 106px - var(--acute-strip-h, 0px));
+    }
+  }
+
   /* ── Ambient periwinkle field ──────────────────────────────────
      Two soft radial washes (mixed from the brand accent) give the card an
      intentional environment to rest in, so its flat surface separates from the

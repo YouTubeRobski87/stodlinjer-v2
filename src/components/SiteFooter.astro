@@ -3,6 +3,8 @@
 // mirrors the topbar's chrome. Brand + copyright + org number on the left;
 // contact email + legal links on the right. Theme-aware via tokens only;
 // columns stack on narrow screens.
+import { reportMailto, REPORT_NOTICE, CONTACT_EMAIL } from "../lib/reportMail";
+
 const year = new Date().getFullYear();
 
 const legalLinks = [
@@ -25,11 +27,11 @@ const legalLinks = [
 
     <div class="footer__links-col">
       <a class="footer__mittpsyke" href="https://www.mittpsyke.se/">
-        Upptäck MittPsyke – skriv anonymt om ditt mående
+        Upptäck MittPsyke – en digital dagbok du kan börja använda utan konto
       </a>
-      <a class="footer__email" href="mailto:support@mittpsyke.se"
-        >support@mittpsyke.se</a
-      >
+      <a class="footer__email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      <a class="footer__email footer__report" href={reportMailto()}>Rapportera fel uppgift</a>
+      <p class="footer__note">{REPORT_NOTICE}</p>
       <nav class="footer__legal" aria-label="Juridiska sidor">
         {
           legalLinks.map((l) => (
@@ -100,6 +102,17 @@ const legalLinks = [
     color: var(--muted);
     transition: color 0.15s ease;
   }
+  .footer__note {
+    max-width: 34ch;
+    text-align: right;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .footer__report {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
   .footer__legal {
     display: flex;
     flex-wrap: wrap;
@@ -136,6 +149,9 @@ const legalLinks = [
     }
     .footer__links-col {
       align-items: flex-start;
+    }
+    .footer__note {
+      text-align: left;
     }
     .footer__legal {
       justify-content: flex-start;
