@@ -1,6 +1,6 @@
 ---
 // Quick exit. A plain link, so it works without JavaScript; the script makes it
-// replace this page in the tab's history instead of adding to it. It does NOT
+// clear this tab's saved chat and replace the page in history. It does NOT
 // clear the browser history — /om/#snabbutgang says so in plain words.
 //
 // It lives in the sticky bars (below the acute strip), so it never covers the
@@ -19,6 +19,13 @@
     const el = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[data-quick-exit]");
     if (!el || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    // Best effort, this tab only. The flag stops a streaming reply from saving it again.
+    document.documentElement.dataset.quickExit = "";
+    try {
+      sessionStorage.removeItem("stodkompassen:messages");
+    } catch {
+      /* storage blocked: nothing was saved */
+    }
     window.location.replace(el.href);
   });
 </script>

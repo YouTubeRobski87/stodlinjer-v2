@@ -23,6 +23,40 @@ import SiteFooter from "../components/SiteFooter.astro";
       som webbläsartyp, språk och skärmstorlek. Statistik använder även identifierare i kakor.
       <a href="/cookiepolicy/">Läs om kakor och hur du återkallar ditt val</a>.
     </p>
+    <h2>Stödkompassen (AI-chatten)</h2>
+    <p>
+      När du skickar ett meddelande skickas konversationen via vår server till OpenAI, som
+      skapar svaret. Skriv inte namn, personnummer eller andra uppgifter som kan identifiera
+      dig eller någon annan.
+    </p>
+    <ul>
+      <li>
+        <strong>Hos oss:</strong> servern sparar inte dina meddelanden. Vid fel loggar vi feltyp
+        och statuskod, inte vad du skrivit. Din IP-adress hålls tillfälligt i serverns minne för
+        att begränsa antalet meddelanden.
+      </li>
+      <li>
+        <strong>I din webbläsare:</strong> konversationen sparas i fliken (sessionStorage) tills
+        du stänger fliken. Om du trycker på ”Lämna sidan snabbt” med JavaScript påslaget rensas
+        den i den fliken.
+      </li>
+      <li>
+        <strong>Hos OpenAI:</strong> enligt
+        <a href="https://developers.openai.com/api/docs/guides/your-data">OpenAI:s beskrivning av sitt API</a>
+        används uppgifterna inte för att träna deras modeller om kunden inte själv valt det.
+        Innehåll kan sparas i loggar mot missbruk i upp till 30 dagar, längre om lag kräver det
+        eller det behövs för att skydda deras tjänster eller andra.
+      </li>
+    </ul>
+    <p>Vi kan inte radera det som redan har skickats till OpenAI från din webbläsare.</p>
+
+    <h2>När du besöker sajten</h2>
+    <p>
+      Webbplatsen driftas hos Render, och typsnitt hämtas från jsDelivr. De får tekniska
+      uppgifter som din IP-adress när webbläsaren hämtar innehåll, och kan spara dem enligt sina
+      egna villkor. Mejlar du oss får vi din e-postadress och det du skriver.
+    </p>
+
     <p>
       Har du frågor kan du
       kontakta <a href="mailto:support@mittpsyke.se">support@mittpsyke.se</a>.
@@ -54,5 +88,21 @@ import SiteFooter from "../components/SiteFooter.astro";
     color: var(--foreground);
     text-decoration: underline;
     text-underline-offset: 0.18em;
+  }
+  h2 {
+    margin-top: var(--space-12);
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  ul {
+    max-width: var(--measure);
+    margin-top: var(--space-4);
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  li + li {
+    margin-top: var(--space-2);
   }
 </style>
