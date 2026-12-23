@@ -56,8 +56,33 @@ const structuredData = {
 
     <h2>Finansiering</h2>
     <p>
-      Stödlinjer.se finansieras i dagsläget av grundaren, som själv står för tjänstens
-      driftkostnader.
+      Det är för närvarande kostnadsfritt för verksamheter att listas på Stödlinjer.se.
+      Webbplatsens drift finansieras av grundaren. Vårt mål är att göra det enkelt att hitta
+      relevant och tillförlitligt stöd, oavsett ekonomiska förutsättningar.
+    </p>
+
+    <h2>Redaktionellt oberoende</h2>
+    <ul>
+      <li>
+        Det är kostnadsfritt för besökare att hitta stöd här. Samtalskostnader och villkor hos
+        verksamheterna kan skilja sig.
+      </li>
+      <li>Betalning påverkar inte verksamheternas placering i listor eller sökresultat.</li>
+      <li>Eventuella framtida kommersiella samarbeten ska märkas tydligt.</li>
+      <li>Samma kvalitetskrav gäller alla verksamheter.</li>
+    </ul>
+
+    <h2>Anonymitet och integritet</h2>
+    <p>
+      Du behöver inget konto för att använda Stödlinjer.se, men det betyder inte att du är helt
+      anonym. När webbläsaren hämtar sidan hanteras tekniska uppgifter som din IP-adress. Det du
+      skriver till Stödkompassen skickas till en extern AI-tjänst för att du ska få ett svar, och
+      konversationen sparas i webbläsarfliken tills du stänger den. Statistik används bara om du
+      tillåter den. <a href="/integritetspolicy/">Läs integritetspolicyn</a>.
+    </p>
+    <p>
+      Verksamheterna vi listar har egna regler för anonymitet och personuppgifter. När en linje
+      anges som anonym gäller det kontakten med verksamheten, inte ditt besök här.
     </p>
 
     <h2>Hittar du ett fel?</h2>
@@ -65,9 +90,10 @@ const structuredData = {
 
     <h2 id="snabbutgang">Lämna sidan snabbt</h2>
     <p>
-      Knappen ”Lämna sidan snabbt” tar dig till en neutral sida (smhi.se). Besöket kan
-      fortfarande synas i webbläsarens historik. Använd privat läge och radera historiken
-      efteråt om det är viktigt.
+      Knappen ”Lämna sidan snabbt” tar dig till en neutral sida (smhi.se). Den raderar inte
+      historiken och skyddar inte mot digital spårning. Besöket kan fortfarande synas i
+      webbläsarens historik, för den som driver nätverket eller i övervakningsprogram på
+      enheten. Privat läge gör att mindre sparas på enheten, men döljer inte din trafik.
     </p>
   </main>
 
@@ -84,6 +110,18 @@ const structuredData = {
     font-weight: 400;
     line-height: 1.06;
     letter-spacing: -0.01em;
+  }
+  ul {
+    max-width: var(--measure);
+    margin-top: var(--space-4);
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  li + li {
+    margin-top: var(--space-2);
   }
   h2 {
     margin-top: var(--space-12);
