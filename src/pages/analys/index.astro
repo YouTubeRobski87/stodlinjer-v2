@@ -45,7 +45,7 @@ const today = new Intl.DateTimeFormat("sv-SE", { dateStyle: "long" }).format(new
     </header>
 
     <section class="metrics" aria-label="Nyckeltal">
-      <article><strong>{total}</strong><span>aktiva stödlinjer</span></article>
+      <article><strong>{total}</strong><span>aktiva stödresurser</span></article>
       <article><strong>{categoryRows.length}</strong><span>områden för stöd</span></article>
       <article><strong>{alwaysOpen}</strong><span>med dygnet runt-stöd</span></article>
       <article><strong>{Math.round((verified / total) * 100)}%</strong><span>har verifierad information</span></article>
@@ -71,7 +71,7 @@ const today = new Intl.DateTimeFormat("sv-SE", { dateStyle: "long" }).format(new
       <article class="panel channels">
         <p class="kicker">Kontaktvägar</p>
         <h2>Telefon är basen.<br />Chatten breddar tillgängligheten.</h2>
-        <div class="ring" aria-label={`${withPhone} stödlinjer har telefonkontakt och ${withChat} har chatt.`}>
+        <div class="ring" aria-label={`${withPhone} stödresurser har telefonkontakt och ${withChat} har chatt.`}>
           <strong>{withPhone}</strong><span>telefon</span>
         </div>
         <div class="channel-stats"><span><i class="dot phone"></i>Telefon <b>{withPhone}</b></span><span><i class="dot chat"></i>Chatt <b>{withChat}</b></span></div>

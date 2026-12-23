@@ -8,7 +8,7 @@
     "build": "astro build && node scripts/verify-ga4-build.mjs && node scripts/verify-seo-build.mjs",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "node --experimental-strip-types src/lib/crisisDetect.test.ts && node --experimental-strip-types src/lib/verifiedCatalog.test.ts && node --experimental-strip-types --test src/lib/schedule.test.ts && node --experimental-strip-types src/lib/socialMeta.test.ts && node scripts/verify-seo-build.test.mjs",
+    "test": "node --experimental-strip-types src/lib/crisisDetect.test.ts && node --experimental-strip-types src/lib/verifiedCatalog.test.ts && node --experimental-strip-types --test src/lib/schedule.test.ts && node --experimental-strip-types src/lib/socialMeta.test.ts && node --experimental-strip-types src/lib/lineMeta.test.ts && node scripts/verify-seo-build.test.mjs",
     "perf:audit": "node scripts/performance-audit.mjs",
     "verify:analytics": "node scripts/verify-ga4-build.mjs",
     "test:analytics": "node scripts/test-ga4-browser.mjs",
