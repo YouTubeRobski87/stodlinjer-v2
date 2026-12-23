@@ -47,7 +47,34 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Under juni, juli och augusti är chatten öppen endast söndagar 19-21. Vid storhelger och akuta händelser öppnar Invidzonen chatten extra och meddelar det på startsidan."
+      "note": "Under juni, juli och augusti är chatten öppen endast söndagar 19-21. Vid storhelger och akuta händelser öppnar Invidzonen chatten extra och meddelar det på startsidan.",
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://invidzonen.se/vart-stod/chatt/",
+          "verifiedAt": "2026-12-21"
+        },
+        "seasons": [
+          {
+            "from": "06-01",
+            "through": "08-31",
+            "hours": [
+              {
+                "days": [
+                  "sun"
+                ],
+                "open": "19:00",
+                "close": "21:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://invidzonen.se/vart-stod/chatt/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Juni–augusti: endast söndagar"
+          }
+        ]
+      }
     },
     {
       "id": "email",

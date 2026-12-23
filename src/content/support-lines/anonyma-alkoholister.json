@@ -40,7 +40,17 @@
           "timezone": "Europe/Stockholm",
           "note": "Även helgdagar"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.aa.se/kontakt/",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://www.aa.se/kontakt/",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "email",

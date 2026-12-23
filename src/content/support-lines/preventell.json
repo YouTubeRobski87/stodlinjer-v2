@@ -103,7 +103,10 @@
           "note": "Meddelande kan lämnas dygnet runt; återuppringning inom 1-2 arbetsdagar"
         }
       ],
-      "note": "Telefonsvararen är öppen dygnet runt. PrevenTell ringer upp senast nästkommande vardag, från dolt nummer."
+      "note": "Telefonsvararen är öppen dygnet runt. PrevenTell ringer upp senast nästkommande vardag, från dolt nummer.",
+      "schedule": {
+        "kind": "message"
+      }
     }
   ],
   "accessibility": {

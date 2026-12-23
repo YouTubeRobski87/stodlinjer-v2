@@ -67,7 +67,7 @@ the History API, so back/forward, deep links, and sharing all work. With JS off
 All content lives in [`src/content/`](src/content/) and is loaded through Astro
 content collections defined in [`src/content.config.ts`](src/content.config.ts).
 
-- **Support lines** — `src/content/support-lines/*.json`, one file per line (53 lines). Each carries contact methods (phone / chat / SMS / email / web), per-method opening hours, accessibility flags, urgency level, source provenance, and display metadata.
+- **Support lines** — `src/content/support-lines/*.json`, one file per record (support lines and other support resources; authorities and knowledge organisations are marked `metadata.supportLine: false` and are never counted as stödlinjer). Each carries contact methods (phone / chat / SMS / email / web), per-method opening hours, accessibility flags, urgency level, source provenance, and display metadata.
 - **Articles** — `src/content/articles/<topic>/*.md` (152 articles). Markdown body with frontmatter (title, description, date, author, `collection`, tags, references, related articles/support lines). Articles can opt into the crisis banner and embed live support-line cards via `relatedSupportLines`.
 - **Categories** — `src/content/categories.json`, a single 13-entry lookup table that classifies support lines and drives the homepage filter pills.
 - **Article topics** — `src/content/article-topics/*.json` (12 topics). The taxonomy folders under `articles/`. This is **plain data** read via `import.meta.glob` in [`src/lib/articleCollections.ts`](src/lib/articleCollections.ts), *not* an Astro content collection; an article's `collection` frontmatter field is the topic slug as a plain string.
@@ -83,6 +83,24 @@ fires everywhere:
 
 - [`crisis.ts`](src/lib/crisis.ts) — one rule for when the crisis banner shows. A support line triggers it when `urgency.level === "emergency"` or `showEmergencyNotice` is set; an article triggers it via `crisisBanner: true` or an acute tag (`akut`, `självmord`, `suicid`, `kris`, `nödsituation`).
 - [`hours.ts`](src/lib/hours.ts) — formats opening hours and computes live "open now" / "opens at…" status, evaluated in `Europe/Stockholm`. Recognises round-the-clock lines as *Dygnet runt*.
+
+## Page metadata
+
+Titles and descriptions for line pages are built by
+[`lineMeta.ts`](src/lib/lineMeta.ts) from the record. Unknown facts are left out.
+
+| Claim | Stated only when |
+| --- | --- |
+| Phone number | The phone method has no `note` and is labelled `Telefon`, `Telefonjour` or with the record's name. Routed, limited or narrower numbers are never quoted on their own. |
+| "Dygnet runt" (generated) | The hours are 24/7 and `schedule.yearRound` is verified, with no uncertainty, season, holiday or exception rules. |
+| Anonymous / free | `anonymous` / `free` is `true` on every method of that channel. The line-wide `accessibility` flags are not used. |
+| Human-staffed chat | Every chat has `staffing.value: "human"` with `sourceUrl` and `verifiedAt`. Currently only Självmordslinjen. |
+
+A record's own `shortDescription` is quoted as written.
+
+`npm run build` runs
+[`verify-seo-build.mjs`](scripts/verify-seo-build.mjs): canonical, social tags,
+duplicate titles/descriptions, internal links and forbidden blanket claims.
 
 ## Editing content
 

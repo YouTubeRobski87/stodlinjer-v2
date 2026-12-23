@@ -80,6 +80,8 @@ function cardPropsOf(line: Line) {
     primaryHref,
     hoursDetail,
     hoursClosed,
+    openingHours: entries,
+    schedule: headline.schedule,
     website: line.data.source.primaryUrl ?? null,
   };
 }
@@ -178,6 +180,8 @@ function cardPropsOf(line: Line) {
                 primaryValue={cp.primaryValue}
                 primaryChannel={cp.primaryChannel}
                 primaryHref={cp.primaryHref}
+                openingHours={cp.openingHours}
+                schedule={cp.schedule}
                 hoursDetail={cp.hoursDetail}
                 hoursClosed={cp.hoursClosed}
                 website={cp.website}

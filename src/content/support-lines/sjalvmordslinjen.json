@@ -40,7 +40,17 @@
           "close": "24:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/sjalvmordslinjen/",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/sjalvmordslinjen/",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "chat",
@@ -67,6 +77,16 @@
         "value": "human",
         "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/sjalvmordslinjen/",
         "verifiedAt": "2026-12-21"
+      },
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/sjalvmordslinjen/",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://mind.se/stod-kunskap/prata-eller-chatta-med-volontar/sjalvmordslinjen/",
+          "verifiedAt": "2026-12-21"
+        }
       }
     }
   ],

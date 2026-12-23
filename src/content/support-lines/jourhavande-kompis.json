@@ -46,28 +46,45 @@
           "open": "14:00",
           "close": "17:00",
           "timezone": "Europe/Stockholm"
-        },
-        {
-          "days": [
-            "tue",
-            "wed",
-            "thu"
-          ],
-          "open": "18:00",
-          "close": "21:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Sommartid 15 juni-23 augusti"
-        },
-        {
-          "days": [
-            "sun"
-          ],
-          "open": "14:00",
-          "close": "17:00",
-          "timezone": "Europe/Stockholm",
-          "note": "Sommartid 15 juni-23 augusti"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.rkuf.se/fa-stod/jourhavande-kompis/",
+          "verifiedAt": "2026-12-21"
+        },
+        "seasons": [
+          {
+            "from": "06-15",
+            "through": "08-23",
+            "hours": [
+              {
+                "days": [
+                  "tue",
+                  "wed",
+                  "thu"
+                ],
+                "open": "18:00",
+                "close": "21:00",
+                "timezone": "Europe/Stockholm"
+              },
+              {
+                "days": [
+                  "sun"
+                ],
+                "open": "14:00",
+                "close": "17:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.rkuf.se/fa-stod/jourhavande-kompis/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Sommarschema 15 juni–23 augusti"
+          }
+        ]
+      }
     }
   ],
   "accessibility": {

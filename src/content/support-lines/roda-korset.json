@@ -38,17 +38,19 @@
         },
         {
           "days": [
-            "mon",
-            "tue",
-            "wed",
-            "thu",
-            "fri"
+            "mon"
           ],
           "open": "13:00",
           "close": "15:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.rodakorset.se/om-oss/kontakta-oss/",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "infoservice-email",
@@ -87,7 +89,7 @@
     "featured": false,
     "priority": 35,
     "primaryLabel": "Ring 0771-19 95 00",
-    "availabilityLabel": "Infoservice: vardagar 10-12 och 13-15"
+    "availabilityLabel": "Infoservice: mån 10–12 och 13–15, tis–fre 10–12. Helgtider kan avvika."
   },
   "metadata": {
     "lastVerified": "2026-11-28",

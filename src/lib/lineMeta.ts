@@ -5,13 +5,17 @@
 // Pure and framework-free so the rules can be tested without a build.
 
 import { is247, type Hours } from "./hours.ts";
+import type { Schedule } from "./schedule.ts";
 
 export type ChatStaffing = "human" | "automated" | "mixed" | "unknown" | "none";
 
 export interface MetaContact {
   channel: "phone" | "chat" | "sms" | "email" | "web";
+  label?: string;
+  note?: string;
   value?: string;
   url?: string;
+  schedule?: Schedule;
   openingHours?: Hours[];
   anonymous?: boolean;
   free?: boolean;
@@ -46,20 +50,43 @@ export function chatStaffing(line: MetaLine): ChatStaffing {
   return "mixed";
 }
 
-/** Channel value wins over the line value; absent means the line value applies. */
-const effective = (line: MetaLine, c: MetaContact, key: "anonymous" | "free") => c[key] ?? line.accessibility[key];
+/**
+ * A number is quoted only when the record presents it as a plain phone line.
+ * A note or a special label means routing ("ring 112 och be att få …"), a limit
+ * or a narrower audience that a one-line description would silently drop.
+ */
+const plainPhone = (line: MetaLine) =>
+  line.contactMethods.find(
+    (c) => c.channel === "phone" && c.value && !c.note && (/^telefon(jour)?$/i.test(c.label ?? "") || c.label === line.name),
+  );
 
-/** True only if the property holds for every live path the text mentions. */
-const holdsForAll = (line: MetaLine, key: "anonymous" | "free") => {
-  const paths = live(line);
-  return paths.length > 0 && paths.every((c) => effective(line, c, key) === true);
+/** "Dygnet runt" only when the schedule is verified to hold all year, holidays included. */
+const verifiedAllDay = (c: MetaContact) => {
+  const s = c.schedule;
+  return Boolean(
+    s?.yearRound && !s.uncertainty && !s.holidays && !s.seasons?.length && !s.exceptions?.length &&
+      c.openingHours && c.openingHours.length > 0 && is247(c.openingHours),
+  );
 };
+
+/**
+ * Anonymity and cost are stated per contact method, and only where the record
+ * says so for that method. The line-wide flags are never repeated here.
+ */
+const CHANNEL_NAME = { phone: "Telefonen", chat: "Chatten", sms: "Sms" } as const;
+const channelClaims = (line: MetaLine) =>
+  LIVE.flatMap((channel) => {
+    const methods = live(line).filter((c) => c.channel === channel);
+    const all = (key: "anonymous" | "free") => methods.length > 0 && methods.every((c) => c[key] === true);
+    const words = [all("anonymous") && "anonym", all("free") && "kostnadsfri"].filter(Boolean) as string[];
+    return words.length ? [`${CHANNEL_NAME[channel]} är ${words.join(" och ")}.`] : [];
+  });
 
 const join = (a: string[]) => (a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} och ${a[a.length - 1]}`);
 const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
 
 export function lineTitle(line: MetaLine): string {
-  const phone = line.contactMethods.find((c) => c.channel === "phone" && c.value);
+  const phone = plainPhone(line);
   const hasHours = live(line).some((c) => (c.openingHours ?? []).length > 0);
   const has = (ch: string) => line.contactMethods.some((c) => c.channel === ch && reachable(c));
   const parts = [hasHours && "öppettider", has("chat") && "chatt", has("sms") && "sms"].filter(Boolean) as string[];
@@ -74,22 +101,17 @@ export function lineTitle(line: MetaLine): string {
 
 export function lineDescription(line: MetaLine): string {
   const base = sentence(line.shortDescription);
-  const mentions = (re: RegExp) => re.test(base);
-  const phone = line.contactMethods.find((c) => c.channel === "phone" && c.value);
+  const phone = plainPhone(line);
 
   // Each fragment, in the order it is dropped last-first when too long.
   const extra: string[] = [];
   if (phone) {
-    const around = phone.openingHours && phone.openingHours.length > 0 && is247(phone.openingHours);
-    extra.push(around && !mentions(/dygnet[- ]runt/i) ? `Ring ${phone.value} dygnet runt.` : `Ring ${phone.value}.`);
+    const around = verifiedAllDay(phone) && !/dygnet[- ]runt/i.test(base);
+    extra.push(around ? `Ring ${phone.value} dygnet runt.` : `Ring ${phone.value}.`);
   }
   const chats = line.contactMethods.filter((c) => c.channel === "chat" && reachable(c));
   if (chats.length > 0 && chatStaffing(line) === "human") extra.push("Chatten bemannas av människor.");
-  const flags = [
-    holdsForAll(line, "anonymous") && !mentions(/anonym/i) && "anonymt",
-    holdsForAll(line, "free") && !mentions(/kostnadsfri|gratis/i) && "kostnadsfritt",
-  ].filter(Boolean) as string[];
-  if (flags.length) extra.push(`${flags.join(" och ").replace(/^./, (c) => c.toUpperCase())}.`);
+  extra.push(...channelClaims(line));
   const langs = line.accessibility.languages.filter((l) => !["svenska", "tolk", "flera språk"].includes(l));
   if (langs.length) extra.push(`Även på ${join(langs)}.`);
 

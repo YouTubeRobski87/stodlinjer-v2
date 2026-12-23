@@ -37,7 +37,8 @@ export function verifySeo(ROOT = DEFAULT_ROOT, { expectedSlugs = [] } = {}) {
   // facts must come from the verified record, never from a page-wide string.
   const FORBIDDEN = [
     /Anonymt, kostnadsfritt och tillgängligt/i,
-    /\bgaranterar\b/i,
+    // "garanterar inte ledig kö" is a disclaimer, not a promise.
+    /\bgaranterar\b(?!\s+(?:inte|ej)\b)/i,
   ];
 
   const SOCIAL = [

@@ -14,11 +14,13 @@ const check = (name: string, ok: boolean, detail = "") => {
 const eq = <T>(name: string, a: T, b: T) => check(name, Object.is(a, b), `förväntade: ${String(b)}\n      fick:        ${String(a)}`);
 
 const ALL_DAY = (["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const).map((d) => ({ days: [d], open: "00:00", close: "24:00" }));
+const YEAR_ROUND = { yearRound: { sourceUrl: "https://x.se", verifiedAt: "2026-12-21" } };
+const PHONE = { channel: "phone" as const, label: "Telefon", value: "020-11 22 33", openingHours: ALL_DAY, schedule: YEAR_ROUND };
 const base = (over: Partial<MetaLine> = {}): MetaLine => ({
   name: "Testlinjen",
   shortDescription: "Stöd för dig som behöver prata.",
   accessibility: { anonymous: true, free: true, languages: ["svenska"] },
-  contactMethods: [{ channel: "phone", value: "020-11 22 33", openingHours: ALL_DAY }],
+  contactMethods: [PHONE],
   ...over,
 });
 
@@ -36,35 +38,28 @@ check(
 );
 
 // ── Description: unverified claims stay out ─────────────────────────────────
-eq(
-  "desc: phone 24/7, anonymous and free are stated",
-  lineDescription(base()),
-  "Stöd för dig som behöver prata. Ring 020-11 22 33 dygnet runt. Anonymt och kostnadsfritt.",
-);
-check("desc: not anonymous → word absent", !/anonym/i.test(lineDescription(base({ accessibility: { anonymous: false, free: true, languages: ["svenska"] } }))));
-check("desc: not free → word absent", !/kostnadsfri/i.test(lineDescription(base({ accessibility: { anonymous: true, free: false, languages: ["svenska"] } }))));
-check("desc: not 24/7 → no 'dygnet runt'", !/dygnet runt/.test(lineDescription(base({ contactMethods: [{ channel: "phone", value: "020-11 22 33", openingHours: [{ days: ["mon"], open: "08:00", close: "16:00" }] }] }))));
-check("desc: no hours → no 'dygnet runt'", !/dygnet runt/.test(lineDescription(base({ contactMethods: [{ channel: "phone", value: "020-11 22 33" }] }))));
-check("desc: no live channel → no anonymity claim", !/anonym/i.test(lineDescription(base({ contactMethods: [{ channel: "web", url: "https://x.se" }] }))));
+eq("desc: verified 24/7 phone is stated, line-wide flags are not", lineDescription(base()), "Stöd för dig som behöver prata. Ring 020-11 22 33 dygnet runt.");
+check("desc: line-level anonymous/free never becomes a claim", !/anonym|kostnadsfri/i.test(lineDescription(base())));
+check("desc: 24/7 hours without year-round verification → no 'dygnet runt'", !/dygnet runt/.test(lineDescription(base({ contactMethods: [{ ...PHONE, schedule: undefined }] }))));
+check("desc: uncertain schedule → no 'dygnet runt'", !/dygnet runt/.test(lineDescription(base({ contactMethods: [{ ...PHONE, schedule: { ...YEAR_ROUND, uncertainty: "källkonflikt" } }] }))));
+check("desc: not 24/7 → no 'dygnet runt'", !/dygnet runt/.test(lineDescription(base({ contactMethods: [{ ...PHONE, openingHours: [{ days: ["mon"], open: "08:00", close: "16:00" }] }] }))));
+check("desc: no hours → no 'dygnet runt'", !/dygnet runt/.test(lineDescription(base({ contactMethods: [{ ...PHONE, openingHours: [] }] }))));
 eq("desc: already says anonymous → not repeated", (lineDescription(base({ shortDescription: "Anonym stödchatt för unga." })).match(/nonym/gi) ?? []).length, 1);
 eq("desc: Swedish only → no language sentence", /Även på/.test(lineDescription(base())), false);
 check("desc: extra languages are named", /Även på engelska och arabiska\./.test(lineDescription(base({ accessibility: { anonymous: true, free: true, languages: ["svenska", "engelska", "tolk", "arabiska"] } }))));
 
-// Per channel: anonymity must hold for every path the text names.
-const mixed = base({
-  contactMethods: [
-    { channel: "phone", value: "020-11 22 33", openingHours: ALL_DAY },
-    { channel: "chat", url: "https://x.se/chat", anonymous: false },
-  ],
-});
-check("per channel: a non-anonymous chat blocks the claim", !/anonym/i.test(lineDescription(mixed)));
-const overridden = base({
-  accessibility: { anonymous: false, free: false, languages: ["svenska"] },
-  contactMethods: [{ channel: "phone", value: "020-11 22 33", anonymous: true, free: true }],
-});
-check("per channel: channel value overrides the line value", /Anonymt och kostnadsfritt\./.test(lineDescription(overridden)));
-const phoneOnlyFree = base({ contactMethods: [{ channel: "phone", value: "1", free: true }, { channel: "chat", url: "https://x.se" }], accessibility: { anonymous: true, free: false, languages: ["svenska"] } });
-check("per channel: free by phone only is not claimed for the line", !/kostnadsfri/i.test(lineDescription(phoneOnlyFree)));
+// Per contact method: only what the record says for that method.
+const perChannel = base({ contactMethods: [{ ...PHONE, anonymous: true, free: true }, { channel: "chat", url: "https://x.se/chat" }] });
+check("per channel: claim names the channel", /Telefonen är anonym och kostnadsfri\./.test(lineDescription(perChannel)));
+check("per channel: nothing claimed for the other channel", !/Chatten är/.test(lineDescription(perChannel)));
+check("per channel: two phone numbers must both say so", !/anonym/i.test(lineDescription(base({ contactMethods: [{ ...PHONE, anonymous: true }, { ...PHONE, value: "2" }] }))));
+
+// ── Routed or qualified numbers are not quoted ──────────────────────────────
+const routed = base({ name: "Jourhavande test", contactMethods: [{ channel: "phone", label: "Telefon via 112", value: "112", note: "Ring 112 och be att få bli kopplad" }] });
+check("routing: no bare call sentence", !/Ring 112/.test(lineDescription(routed)));
+check("routing: no number in the title", !/112/.test(lineTitle(routed)));
+check("routing: a noted number is not quoted", !/020/.test(lineMeta(base({ contactMethods: [{ ...PHONE, note: "Endast för dig under 18" }] })).description));
+check("routing: a narrower label is not quoted", !/020/.test(lineMeta(base({ contactMethods: [{ ...PHONE, label: "Göteborgs jourtelefon" }] })).title));
 
 // ── Chat staffing ───────────────────────────────────────────────────────────
 const chatLine = (staffing?: MetaLine["contactMethods"][number]["staffing"]) =>
@@ -90,7 +85,7 @@ check("desc: verified human → claim stated", /Chatten bemannas av människor\.
 
 // ── Changes in the record change the metadata ───────────────────────────────
 const before = lineMeta(base());
-const changedNumber = lineMeta(base({ contactMethods: [{ channel: "phone", value: "020-99 99 99", openingHours: ALL_DAY }] }));
+const changedNumber = lineMeta(base({ contactMethods: [{ ...PHONE, value: "020-99 99 99" }] }));
 check("update: a new number reaches title and description", changedNumber.title.includes("020-99 99 99") && changedNumber.description.includes("020-99 99 99") && !changedNumber.title.includes("020-11 22 33"));
 check("update: removing the phone removes the number", !/020/.test(lineMeta(base({ contactMethods: [{ channel: "chat", url: "https://x.se" }] })).description));
 check("update: metadata differs after a change", before.title !== changedNumber.title);
@@ -128,12 +123,10 @@ for (const l of lines) {
   check(`catalogue ${l.slug}: title non-empty and branded`, m.title.endsWith("| Stödlinjer.se") && m.title.length > 20);
   check(`catalogue ${l.slug}: every number in the text exists in the record`, (m.description.match(/Ring ([\d –-]+\d)/g) ?? []).every((n) =>
     l.contactMethods.some((c) => c.value && c.value === n.replace("Ring ", ""))), m.description);
-  const paths = l.contactMethods.filter((c) => ["phone", "chat", "sms"].includes(c.channel) && (c.value || c.url));
-  if (/anonymt|Anonymt/.test(m.description) && !/nonym/.test(l.shortDescription)) {
-    check(`catalogue ${l.slug}: 'anonymt' holds for every live path`, paths.length > 0 && paths.every((c) => (c.anonymous ?? l.accessibility.anonymous) === true));
-  }
+  check(`catalogue ${l.slug}: no channel claim without a channel-level value`, !/(Telefonen|Chatten|Sms) är /.test(m.description) || l.contactMethods.some((c) => c.anonymous === true || c.free === true));
+  check(`catalogue ${l.slug}: no generated call sentence for a noted number`, !(m.description.match(/Ring [\d –-]+\d/g) ?? []).some((n) => !l.shortDescription.includes(n) && !l.contactMethods.some((c) => c.value === n.slice(5) && !c.note)), m.description);
   check(`catalogue ${l.slug}: no human-staffing claim without verification`, !/människor/.test(m.description) || chatStaffing(l) === "human");
-  check(`catalogue ${l.slug}: 'dygnet runt' only with a 24/7 phone or in the record's own text`, !/dygnet runt/.test(m.description) || /dygnet[- ]runt/i.test(l.shortDescription) || is247(l.contactMethods.find((c) => c.channel === "phone" && c.value)?.openingHours ?? []));
+  check(`catalogue ${l.slug}: 'dygnet runt' only with a 24/7 phone or in the record's own text`, !/dygnet runt/.test(m.description) || /dygnet[- ]runt/i.test(l.shortDescription) || l.contactMethods.some((c) => c.channel === "phone" && c.schedule?.yearRound && is247(c.openingHours ?? [])));
 }
 const counts = catalogueCounts(lines);
 eq("catalogue: every active record is counted once", counts.supportLines + counts.otherResources, lines.length);

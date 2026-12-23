@@ -41,7 +41,17 @@
           "close": "24:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.bris.se/om-bris/vart-arbete/bris-stodverksamhet/",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://www.bris.se/om-bris/vart-arbete/bris-stodverksamhet/",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "sms",
@@ -63,7 +73,17 @@
           "close": "24:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.bris.se/om-bris/vart-arbete/bris-stodverksamhet/",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://www.bris.se/om-bris/vart-arbete/bris-stodverksamhet/",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "chat",
@@ -85,7 +105,17 @@
           "close": "24:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://www.bris.se/om-bris/vart-arbete/bris-stodverksamhet/",
+          "verifiedAt": "2026-12-21"
+        },
+        "yearRound": {
+          "sourceUrl": "https://www.bris.se/om-bris/vart-arbete/bris-stodverksamhet/",
+          "verifiedAt": "2026-12-21"
+        }
+      }
     },
     {
       "id": "email",

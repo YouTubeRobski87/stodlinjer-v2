@@ -1,0 +1,82 @@
+---
+import { detailHours, closedDays, type Hours, type Schedule } from "../lib/hours";
+import { isMessageChannel } from "../lib/schedule";
+interface Props { entries: Hours[]; schedule?: Schedule; channel: string; }
+const { entries, schedule, channel } = Astro.props;
+const message = isMessageChannel(channel, schedule);
+const clockSchedule: Schedule = { ...schedule, ...(message ? { kind: "message" } : {}) };
+const evidence = schedule?.evidence;
+const formatDate = (d: string) => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", dateStyle: "medium" }).format(new Date(`${d}T12:00:00Z`));
+---
+<div class="opening-hours">
+  <p class="availability" data-opening-status data-entries={JSON.stringify(entries)} data-schedule={JSON.stringify(clockSchedule)} aria-live="polite">
+    {message ? "Meddelande – svar ges senare" : "Kontrollera aktuella öppettider hos verksamheten"}
+  </p>
+  {schedule?.uncertainty && <p class="caution">{schedule.uncertainty}</p>}
+  <details>
+    <summary>Öppettider och avvikelser</summary>
+    <p class="help">{message ? "Tillgänglig inkorg är inte samma sak som bemannat stöd." : "Tider i svensk tid (Europe/Stockholm). Öppet enligt schema garanterar inte ledig kö."}</p>
+    <p class="help">Avvikande tider visas när de är verifierade. Annars är tillgängligheten osäker vid helger och årsskifte.</p>
+    {entries.length > 0 ? <>
+      <p class="heading">Ordinarie tider</p>
+      <dl>{detailHours(entries).map(row => <div class="row"><dt>{row.dayRange}</dt><dd>{row.time}</dd></div>)}</dl>
+      {closedDays(entries) && <p class="help">Ordinarie stängt: {closedDays(entries)}.</p>}
+    </> : <p class="help">Fasta öppettider saknas. Kontrollera verksamhetens webbplats.</p>}
+    {schedule?.seasons?.map(period => <div class="period">
+      <p class="heading">{period.note} ({period.from}–{period.through})</p>
+      <dl>{detailHours(period.hours).map(row => <div class="row"><dt>{row.dayRange}</dt><dd>{row.time}</dd></div>)}</dl>
+      <p class="help">Ersätter ordinarie tider under perioden.</p>
+      <p class="help"><a href={period.evidence.sourceUrl} target="_blank" rel="noopener noreferrer">Officiell källa</a> · kontrollerad {formatDate(period.evidence.verifiedAt)}</p>
+    </div>)}
+    {schedule?.exceptions?.map(period => <div class="period" data-exception>
+      <p class="heading">{period.from}–{period.through}</p>
+      <p>{period.note}</p>
+      {period.hours === null ? <p class="caution">Tiderna är inte verifierade för perioden.</p> : period.hours.length === 0 ? <p>Stängt.</p> : <dl>{detailHours(period.hours).map(row => <div class="row"><dt>{row.dayRange}</dt><dd>{row.time}</dd></div>)}</dl>}
+      <p class="help"><a href={period.evidence.sourceUrl} target="_blank" rel="noopener noreferrer">Officiell källa</a> · kontrollerad {formatDate(period.evidence.verifiedAt)}</p>
+    </div>)}
+    {schedule?.holidays && <div class="period"><p class="heading">Röda dagar</p>
+      {schedule.holidays.hours.length === 0 ? <p>Stängt på röda dagar om inget daterat undantag anger annat.</p> : <dl>{detailHours(schedule.holidays.hours).map(row => <div class="row"><dt>{row.dayRange}</dt><dd>{row.time}</dd></div>)}</dl>}
+      <p class="help"><a href={schedule.holidays.evidence.sourceUrl} target="_blank" rel="noopener noreferrer">Officiell källa</a> · kontrollerad {formatDate(schedule.holidays.evidence.verifiedAt)}</p>
+    </div>}
+    {schedule?.lastAdmission && <p>Stängt för nya samtal från {schedule.lastAdmission}.</p>}
+    {schedule?.yearRound && <p class="help"><a href={schedule.yearRound.sourceUrl} target="_blank" rel="noopener noreferrer">Helgöppet enligt officiell källa</a> · kontrollerad {formatDate(schedule.yearRound.verifiedAt)}</p>}
+    {evidence && <p class="help"><a href={evidence.sourceUrl} target="_blank" rel="noopener noreferrer">Källa för ordinarie tider</a> · kontrollerad {formatDate(evidence.verifiedAt)}</p>}
+  </details>
+</div>
+<script>
+  import { scheduleStatus, type Hours, type Schedule } from "../lib/schedule";
+  const parsed = new WeakMap<HTMLElement, { entries: Hours[]; schedule: Schedule }>();
+  function update() {
+    if (document.hidden) return;
+    document.querySelectorAll<HTMLElement>("[data-opening-status]").forEach(el => {
+      try {
+        let data = parsed.get(el);
+        if (!data) {
+          data = { entries: JSON.parse(el.dataset.entries ?? "[]"), schedule: JSON.parse(el.dataset.schedule ?? "{}") };
+          parsed.set(el, data);
+        }
+        const status = scheduleStatus(data.entries, data.schedule);
+        if (el.textContent !== status.label) el.textContent = status.label;
+        el.dataset.tone = status.tone;
+      } catch { el.textContent = "Öppettider behöver bekräftas"; }
+    });
+  }
+  update();
+  window.setInterval(update, 30_000);
+  window.addEventListener("pageshow", update);
+  document.addEventListener("visibilitychange", update);
+</script>
+<style>
+  .opening-hours { min-width: 0; width: 100%; font-size: .875rem; line-height: 1.5; }
+  .availability { margin: .4rem 0; color: var(--muted); overflow-wrap: anywhere; }
+  .availability[data-tone="open"] { color: var(--foreground); }
+  summary { cursor: pointer; text-decoration: underline; text-underline-offset: .15em; padding: .5rem 0; }
+  summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .help { color: var(--muted); margin: .5rem 0; font-size: .8125rem; }
+  .heading { font-weight: 600; margin-top: .75rem; }
+  .row { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding: .25rem 0; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .period { margin-top: .75rem; border-top: 1px solid var(--border); padding-top: .5rem; }
+  a { text-decoration: underline; }
+  .caution { color: var(--muted); overflow-wrap: anywhere; }
+</style>

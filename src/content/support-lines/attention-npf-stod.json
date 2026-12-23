@@ -46,7 +46,25 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Varje samtal begränsas till 20 minuter."
+      "note": "Varje samtal begränsas till 20 minuter.",
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://attention.se/npf-linjen/",
+          "verifiedAt": "2026-12-21"
+        },
+        "exceptions": [
+          {
+            "from": "2026-12-22",
+            "through": "2027-01-11",
+            "hours": [],
+            "evidence": {
+              "sourceUrl": "https://attention.se/npf-linjen/",
+              "verifiedAt": "2026-12-21"
+            },
+            "note": "Julstängt enligt NPF-linjens aktuella besked."
+          }
+        ]
+      }
     },
     {
       "id": "relative-email",
