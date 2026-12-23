@@ -84,12 +84,19 @@ function loadStored(): Msg[] {
 }
 
 function saveStored(messages: Msg[]) {
+  if ("quickExit" in document.documentElement.dataset) return;
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
   } catch {
     /* sessionStorage may be unavailable (private mode); ignore */
   }
 }
+
+// Back can restore a page from the browser's cache with the old conversation
+// still on screen. If the saved copy is gone, reload so it is not shown.
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted && !sessionStorage.getItem(STORAGE_KEY) && document.querySelector(".sk-msg")) location.reload();
+});
 
 function initChat(root: HTMLElement) {
   let lines: Record<string, ClientLine> = {};

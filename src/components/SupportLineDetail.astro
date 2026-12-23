@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import OpeningHours from "./OpeningHours.astro";
 import CategoryIcon from "./CategoryIcon.astro";
 import Icon from "./Icon.astro";
+import ReportError from "./ReportError.astro";
 import categoriesData from "../content/categories.json";
 import { detailHours, closedDays, type Hours } from "../lib/hours";
 import { lineNeedsCrisisBanner, DEFAULT_EMERGENCY_TEXT } from "../lib/crisis";
@@ -202,7 +203,7 @@ const showOrg = d.organization && d.organization !== d.name;
     <h3 class="section__h">Bra att veta</h3>
     <ul class="facts">
       {d.accessibility.anonymous && (
-        <li class="fact"><Icon name="check-mark" size={15} />Anonymt</li>
+        <li class="fact"><Icon name="check-mark" size={15} />Anonymt hos verksamheten</li>
       )}
       {d.accessibility.free && (
         <li class="fact"><Icon name="check-mark" size={15} />Kostnadsfritt</li>
@@ -228,6 +229,7 @@ const showOrg = d.organization && d.organization !== d.name;
     </a>
     <p class="verified">Senast verifierad {verified}</p>
   </footer>
+  <ReportError line={{ name: d.name, slug: d.slug }} />
 </article>
 
 <style>

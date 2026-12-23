@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+import QuickExit from "./QuickExit.astro";
 
 // Shared sticky topbar for every page (homepage included). The two wordmark
 // links — Stödlinjer (home) and Artiklar — sit together on the left, doubling
@@ -20,6 +21,7 @@ const isArticles = path.startsWith("/artiklar");
       <a class="nav__brand" href="/artiklar/" aria-current={isArticles ? "page" : undefined}>Artiklar</a>
     </nav>
     <div class="nav">
+      <QuickExit />
       <ThemeToggle />
     </div>
   </div>
@@ -41,7 +43,11 @@ const isArticles = path.startsWith("/artiklar");
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: var(--space-4);
+    /* On the narrowest phones the actions drop to a second row instead of
+       pushing the page sideways. */
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
   }
   /* The two wordmark links travel together on the left, reading as a unit. */
   .topbar__left {
@@ -61,6 +67,7 @@ const isArticles = path.startsWith("/artiklar");
     align-items: center;
     gap: var(--space-4);
     font-size: 0.9375rem;
+    margin-inline-start: auto;
   }
   .nav__brand {
     position: relative;
@@ -93,12 +100,13 @@ const isArticles = path.startsWith("/artiklar");
   /* Only two short wordmarks now, so they stay inline at every width — just
      scale them down so they share the bar with the right-hand cluster. */
   @media (max-width: 560px) {
-    .nav {
-      gap: var(--space-2);
+    .nav,
+    .topbar__left {
+      gap: 6px;
     }
     .nav__brand,
     .nav__sep {
-      font-size: 1.0625rem;
+      font-size: 1rem;
     }
   }
 </style>

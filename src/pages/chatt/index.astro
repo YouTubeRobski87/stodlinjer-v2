@@ -7,7 +7,7 @@ import Stodkompassen from "../../components/stodkompassen/Stodkompassen.astro";
 
 <BaseLayout
   title="Fråga Stödkompassen | Stödlinjer"
-  description="Stödkompassen hjälper dig hitta rätt svensk stödlinje för din situation. Berätta hur du har det — anonymt och kostnadsfritt."
+  description="Stödkompassen hjälper dig hitta rätt svensk stödlinje för din situation. Berätta hur du har det — utan konto och utan kostnad."
 >
   <SiteHeader />
 
@@ -43,6 +43,14 @@ import Stodkompassen from "../../components/stodkompassen/Stodkompassen.astro";
     height: calc(100svh - 70px - var(--acute-strip-h, 0px));
     min-height: 0;
     padding-block: clamp(var(--space-4), 3vw, var(--space-8)) var(--space-6);
+  }
+
+  /* On the narrowest phones the header wraps to two rows (quick exit). */
+  @media (max-width: 374px) {
+    .chat-page {
+      height: calc(100vh - 106px - var(--acute-strip-h, 0px));
+      height: calc(100svh - 106px - var(--acute-strip-h, 0px));
+    }
   }
 
   /* ── Ambient periwinkle field ──────────────────────────────────

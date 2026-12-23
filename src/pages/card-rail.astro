@@ -1,6 +1,7 @@
 ---
 export const prerender = true;
 import BaseLayout from "../layouts/BaseLayout.astro";
+import QuickExit from "../components/QuickExit.astro";
 import CardRail from "../components/mockups/CardRail.astro";
 import { getMockupCards } from "../components/mockups/sample.ts";
 
@@ -40,6 +41,7 @@ const variants = [
 ---
 
 <BaseLayout title="Card rail mockups" noindex>
+  <QuickExit />
   <main class="wrap">
     <header class="intro">
       <h1>Border-left rail · variants</h1>

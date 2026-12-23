@@ -4,6 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import StructuredData from "../components/StructuredData.astro";
+import ReportError from "../components/ReportError.astro";
 import { absoluteUrl } from "../lib/structuredData";
 
 const path = "/om/";
@@ -31,10 +32,72 @@ const structuredData = {
       Stödlinjer.se hjälper dig att hitta stöd via telefon, chatt eller webben när du behöver
       någon att vända dig till.
     </p>
+    <p>
+      Stödlinjer.se drivs av samma avsändare som
+      <a href="https://www.mittpsyke.se/">MittPsyke</a>. Syftet är att göra det lättare att hitta
+      rätt stöd i Sverige – per telefon, chatt eller mejl.
+    </p>
+    <p>
+      Vi listar verksamheter som erbjuder stöd till personer i utsatta situationer, anhöriga eller
+      yrkesverksamma som möter dem. Telefonnummer, länkar och öppettider kontrolleras mot
+      organisationernas officiella sidor, och varje post anger när uppgifterna senast
+      kontrollerades. När en uppgift inte är verifierad, till exempel vid helger, visas det öppet i
+      stället för att vi gissar.
+    </p>
+    <p>
+      Stödlinjer.se är inte en vårdgivare och ersätter inte akut hjälp. Vid akut fara: ring
+      <a href="tel:112">112</a>.
+    </p>
     <p>Stödlinjer drivs av Robert Claesson. Organisationsnummer: 871228-4895.</p>
     <p>
       Frågor om sajten kan skickas till
       <a href="mailto:support@mittpsyke.se">support@mittpsyke.se</a>.
+    </p>
+
+    <h2>Finansiering</h2>
+    <p>
+      Det är för närvarande kostnadsfritt för verksamheter att listas på Stödlinjer.se.
+      Webbplatsens drift finansieras av grundaren. Vårt mål är att göra det enkelt att hitta
+      relevant och tillförlitligt stöd, oavsett ekonomiska förutsättningar.
+    </p>
+
+    <h2>Redaktionellt oberoende</h2>
+    <ul>
+      <li>
+        Det är kostnadsfritt för besökare att hitta stöd här. Samtalskostnader och villkor hos
+        verksamheterna kan skilja sig.
+      </li>
+      <li>Betalning påverkar inte verksamheternas placering i listor eller sökresultat.</li>
+      <li>Eventuella framtida kommersiella samarbeten ska märkas tydligt.</li>
+      <li>Samma kvalitetskrav gäller alla verksamheter.</li>
+    </ul>
+
+    <h2>Anonymitet och integritet</h2>
+    <p>
+      Du behöver inget konto för att använda Stödlinjer.se, men det betyder inte att du är helt
+      anonym. När webbläsaren hämtar sidan hanteras tekniska uppgifter som din IP-adress. Det du
+      skriver till Stödkompassen skickas till en extern AI-tjänst för att du ska få ett svar, och
+      konversationen sparas i webbläsarfliken tills du stänger den eller använder snabbutgången. Statistik används bara om du
+      tillåter den. <a href="/integritetspolicy/">Läs integritetspolicyn</a>.
+    </p>
+    <p>
+      Verksamheterna vi listar har egna regler för anonymitet och personuppgifter. När en linje
+      anges som anonym gäller det kontakten med verksamheten, inte ditt besök här.
+    </p>
+
+    <h2>Hittar du ett fel?</h2>
+    <ReportError />
+
+    <h2 id="snabbutgang">Lämna sidan snabbt</h2>
+    <p>
+      Knappen ”Lämna sidan snabbt” tar dig till en neutral sida (smhi.se). Den raderar inte
+      historiken och skyddar inte mot digital spårning. Besöket kan fortfarande synas i
+      webbläsarens historik, för den som driver nätverket eller i övervakningsprogram på
+      enheten. Privat läge gör att mindre sparas på enheten, men döljer inte din trafik.
+    </p>
+    <p>
+      Med JavaScript påslaget rensar knappen också den sparade chatten i fliken. Den tar inte
+      bort det som redan skickats till AI-tjänsten och påverkar inte andra flikar.
     </p>
   </main>
 
@@ -52,9 +115,27 @@ const structuredData = {
     line-height: 1.06;
     letter-spacing: -0.01em;
   }
+  ul {
+    max-width: var(--measure);
+    margin-top: var(--space-4);
+    padding-left: 1.25rem;
+    list-style: disc;
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  li + li {
+    margin-top: var(--space-2);
+  }
+  h2 {
+    margin-top: var(--space-12);
+    font-size: 1.5rem;
+    font-weight: 500;
+    scroll-margin-top: 140px;
+  }
   p {
     max-width: var(--measure);
-    margin-top: var(--space-5);
+    margin-top: var(--space-4);
     color: var(--muted);
     font-size: 1.0625rem;
     line-height: 1.6;

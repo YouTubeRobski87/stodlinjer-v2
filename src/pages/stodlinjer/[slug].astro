@@ -5,6 +5,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Icon from "../../components/Icon.astro";
 import ThemeToggle from "../../components/ThemeToggle.astro";
+import QuickExit from "../../components/QuickExit.astro";
 import SupportLineDetail from "../../components/SupportLineDetail.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import StructuredData from "../../components/StructuredData.astro";
@@ -67,7 +68,10 @@ const structuredData = {
   <header class="topbar">
     <div class="topbar__inner container--wide">
       <a class="brand" href="/">Stödlinjer</a>
-      <ThemeToggle />
+      <div class="topbar__actions">
+        <QuickExit />
+        <ThemeToggle />
+      </div>
     </div>
   </header>
 
@@ -98,7 +102,15 @@ const structuredData = {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: var(--space-4);
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+  .topbar__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-inline-start: auto;
   }
   .brand {
     font-family: var(--font-serif);

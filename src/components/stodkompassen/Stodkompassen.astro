@@ -1,5 +1,6 @@
 ---
 import Mascot from "./Mascot.astro";
+import QuickExit from "../QuickExit.astro";
 
 interface Props {
   /** "page" = full surface on /chatt/, "panel" = inside the launcher (adds close). */
@@ -9,7 +10,7 @@ interface Props {
 const { variant = "page" } = Astro.props;
 
 const greeting =
-  "Hej, jag är Stödkompassen. Berätta gärna lite om hur du har det eller vad du behöver — så hjälper jag dig att hitta rätt stöd. Du kan vara helt anonym.";
+  "Hej, jag är Stödkompassen. Berätta gärna lite om hur du har det eller vad du behöver — så hjälper jag dig att hitta rätt stöd. Du behöver inget konto. Det du skriver skickas till en extern AI-tjänst, så lämna inte namn eller andra känsliga uppgifter.";
 ---
 
 <section class="sk" data-variant={variant} aria-label="Stödkompassen">
@@ -33,6 +34,8 @@ const greeting =
         }
       </div>
       <p class="sk__tagline">Du behöver inte veta vad du ska säga.</p>
+      {/* The open panel can cover the page header, so it has its own exit. */}
+      {variant === "panel" && <QuickExit />}
     </div>
   </header>
 
@@ -257,6 +260,9 @@ const greeting =
   .sk-msg--user {
     align-self: flex-end;
     max-width: 85%;
+    /* A pasted link is one unbreakable token; let it wrap inside the log. */
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-card) var(--radius-card) 5px var(--radius-card);
     background: var(--accent);
@@ -271,6 +277,8 @@ const greeting =
   /* Soft lavender assistant bubble. */
   .sk-bubble {
     max-width: 92%;
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-card) var(--radius-card) var(--radius-card) 5px;
     background: var(--accent-soft);

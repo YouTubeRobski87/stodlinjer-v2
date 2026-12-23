@@ -196,14 +196,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
         if (finishReason === "content_filter") send("notice", { text: REFUSAL_TEXT });
         send("done", {});
       } catch (err) {
-        // Aldrig meddelandeinnehåll (privacy-first) — men feltyp, status och
-        // OpenAIs egen felbeskrivning av *vår request* (t.ex. "insufficient
-        // quota") är ofarliga att logga och gör 401/404/429 mycket lättare
-        // att skilja åt än en tom loggrad.
+        // Bara feltyp och status. Felbeskrivningen från leverantören kan citera
+        // innehåll ur anropet och loggas därför inte.
         const status = (err as { status?: number })?.status;
         const name = (err as { name?: string })?.name ?? "UnknownError";
-        const detail = (err as { message?: string })?.message ?? "";
-        console.error(`[chat] OpenAI-anrop misslyckades: ${name}${status ? ` (HTTP ${status})` : ""} — modell: ${model} — detalj: ${detail}`);
+        console.error(`[chat] OpenAI-anrop misslyckades: ${name}${status ? ` (HTTP ${status})` : ""} — modell: ${model}`);
         send("error", { text: ERROR_TEXT });
       } finally {
         controller.close();
