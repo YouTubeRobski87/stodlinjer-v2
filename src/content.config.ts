@@ -65,16 +65,44 @@ const schedule = z.object({
   }
 });
 
-const contactMethod = z.object({
-  id: z.string(),
-  channel: z.enum(["phone", "chat", "sms", "email", "web"]),
-  label: z.string(),
-  value: z.string().optional(), // phone/sms/email have value; web/chat use url
-  url: z.string().url().optional(),
-  note: z.string().optional(),
-  openingHours: z.array(openingHours).default([]),
-  schedule: schedule.optional(),
-});
+// Who answers a chat. Only a verified value may be published or used for
+// filtering: "human", "automated" and "mixed" each need an official source and a
+// verification date. "unknown" (also the default when the field is absent) means
+// nobody has checked, and nothing downstream may claim human staffing then.
+// "No chat" is not a value: it is a record without a chat contact method.
+const chatStaffing = z
+  .object({
+    value: z.enum(["human", "automated", "mixed", "unknown"]),
+    sourceUrl: z.string().url().optional(),
+    verifiedAt: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+  })
+  .refine((s) => s.value === "unknown" || (Boolean(s.sourceUrl) && Boolean(s.verifiedAt)), {
+    message: "staffing other than 'unknown' needs sourceUrl and verifiedAt",
+  });
+
+const contactMethod = z
+  .object({
+    id: z.string(),
+    channel: z.enum(["phone", "chat", "sms", "email", "web"]),
+    label: z.string(),
+    value: z.string().optional(), // phone/sms/email have value; web/chat use url
+    url: z.string().url().optional(),
+    note: z.string().optional(),
+    openingHours: z.array(openingHours).default([]),
+    schedule: schedule.optional(),
+    // Per-channel overrides of accessibility.anonymous / accessibility.free.
+    // Absent = the line-level value applies. Set only when the official source
+    // says this channel differs (e.g. anonymous by phone, not by email).
+    anonymous: z.boolean().optional(),
+    free: z.boolean().optional(),
+    staffing: chatStaffing.optional(),
+  })
+  .refine((m) => m.staffing === undefined || m.channel === "chat", {
+    message: "staffing is only valid on chat contact methods",
+  });
 
 // ─────────────────────────────────────────────────────────────
 // Categories — one shared reference file (categories.json)
