@@ -57,11 +57,6 @@ const social = buildSocialMeta({
     <link rel="canonical" href={canonicalUrl} />
     {social.map((m) => (m.attr === "property" ? <meta property={m.key} content={m.content} /> : <meta name={m.key} content={m.content} />))}
 
-    <!-- Type faces load from the jsdelivr CDN (GT Alpina via @font-face,
-         Söhne / Söhne Mono via @import in global.css); preconnect so the
-         woff2 requests start sooner. -->
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-
     <script is:inline>
       // Set the theme before paint to avoid a flash: the saved choice wins,
       // otherwise the OS preference decides.
