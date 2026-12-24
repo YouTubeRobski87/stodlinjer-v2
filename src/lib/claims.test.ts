@@ -35,3 +35,12 @@ test("the About page states funding and listing as the current situation", () =>
   assert.match(about, /för närvarande kostnadsfritt för verksamheter att listas/);
   assert.match(about, /skyddar inte mot digital spårning/);
 });
+
+test("fonts come from the site itself, and the policy does not say otherwise", () => {
+  assert.deepEqual(find(/jsdelivr/i), []);
+  const css = walk(join(SRC, "styles")).map((f) => readFileSync(f, "utf8")).join("\n");
+  const sources = [...css.matchAll(/url\(\s*["']?([^"')]+)/g)].map((m) => m[1]);
+  assert(sources.some((s) => s.startsWith("/fonts/")));
+  assert.deepEqual(sources.filter((s) => /^(https?:)?\/\//.test(s)), []);
+  assert.doesNotMatch(css, /@import\s+(url\()?["']?https?:/);
+});

@@ -13,7 +13,7 @@ free, and around the clock where it exists.
 - **TypeScript** (strict) for the helper modules and content schema.
 - **[Astro content collections](https://docs.astro.build/en/guides/content-collections/)** with Zod schemas for typed, validated content.
 - **[Pages CMS](https://pagescms.org)** for editing content in the browser — see [Editing content](#editing-content).
-- Fonts (GT Alpina, Söhne, Söhne Mono) load from a jsdelivr CDN; the Nightingale icon font is self-hosted in `public/fonts/`.
+- Fonts (GT Alpina, Söhne, Söhne Mono and the Nightingale icon font) are self-hosted in `public/fonts/`.
 
 ## Getting started
 
