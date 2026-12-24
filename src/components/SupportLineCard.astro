@@ -31,6 +31,13 @@ interface Props {
   website?: string | null;
   keywords?: string[];
   href?: string;
+  /** Quick-filter facets, all derived from verified catalogue fields. */
+  channels?: string[];
+  anonymous?: boolean;
+  youth?: boolean;
+  relative?: boolean;
+  /** JSON from liveContacts(): every phone, chat and sms, for "Öppet nu". */
+  liveContacts?: string;
 }
 
 const {
@@ -48,6 +55,11 @@ const {
   website = null,
   keywords = [],
   href = "#",
+  channels = [],
+  anonymous = false,
+  youth = false,
+  relative = false,
+  liveContacts,
 } = Astro.props;
 
 const isPhone = primaryChannel === "phone";
@@ -64,6 +76,11 @@ const search = [name, shortDescription, categoryLabel, ...keywords]
   data-kind="line"
   data-cat={categoryId}
   data-search={search}
+  data-channels={channels.join(" ")}
+  data-anon={anonymous ? "1" : undefined}
+  data-youth={youth ? "1" : undefined}
+  data-relative={relative ? "1" : undefined}
+  data-live-contacts={liveContacts}
   style={`--c: var(--cat-${categoryColor}, var(--accent-soft)); --c-fg: var(--cat-${categoryColor}-fg, var(--accent-soft-fg));`}
 >
   <span class="card__head">

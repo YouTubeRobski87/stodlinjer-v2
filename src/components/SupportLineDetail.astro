@@ -227,7 +227,7 @@ const showOrg = d.organization && d.organization !== d.name;
       Besök webbplats
       <Icon name="share-arrow-exiting-rounded-square" size={14} />
     </a>
-    <p class="verified">Senast verifierad {verified}</p>
+    <p class="verified">Senast verifierad <time datetime={d.metadata.lastVerified}>{verified}</time></p>
   </footer>
   <ReportError line={{ name: d.name, slug: d.slug }} />
 </article>
