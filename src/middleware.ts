@@ -61,6 +61,10 @@ const LEGACY_REDIRECTS: Readonly<Record<string, string>> = {
 
 const GONE_PATHS = new Set(["/imgs/web", "/.netlify/functions/chat"]);
 
+// Interna adresser som Astro alltid lägger till men som sajten inte använder.
+// Ruttmönstret jämförs i stället för sökvägen, så att kodade varianter följer med.
+const UNUSED_ROUTES = new Set(["/_server-islands/[name]", "/_image"]);
+
 function withoutTrailingSlashes(pathname: string): string {
   return pathname.replace(/\/+$/, "") || "/";
 }
@@ -70,6 +74,10 @@ export const onRequest = defineMiddleware((context, next) => {
 
   if (GONE_PATHS.has(legacyPath)) {
     return new Response(null, { status: 410 });
+  }
+
+  if (UNUSED_ROUTES.has(context.routePattern)) {
+    return new Response(null, { status: 404 });
   }
 
   const target = LEGACY_REDIRECTS[legacyPath];

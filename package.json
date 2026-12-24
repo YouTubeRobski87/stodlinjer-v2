@@ -15,7 +15,8 @@
     "test:analytics": "node scripts/test-ga4-browser.mjs",
     "test:search:browser": "node scripts/test-search-404-browser.mjs",
     "test:filters:browser": "node scripts/test-quick-filters-browser.mjs",
-    "test:hours:browser": "node scripts/test-opening-hours-browser.mjs"
+    "test:hours:browser": "node scripts/test-opening-hours-browser.mjs",
+    "test:unused-routes": "node scripts/test-unused-routes.mjs"
   },
   "engines": {
     "node": ">=22.6.0"

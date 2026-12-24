@@ -20,6 +20,7 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      - run: npm run test:unused-routes
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm run test:analytics
       - run: npm run test:hours:browser
