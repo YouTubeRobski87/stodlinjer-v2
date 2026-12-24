@@ -12,6 +12,8 @@ import SiteHeader from "../components/SiteHeader.astro";
 import Icon from "../components/Icon.astro";
 import categoriesData from "../content/categories.json";
 import { detailHours, closedDays, type Hours } from "../lib/hours";
+import { lineFacets } from "../lib/lineFacets";
+import { liveContacts } from "../lib/quickFilters";
 import { facetLabel } from "../lib/labels";
 import { catalogueCounts, countsLabel, homeDescription } from "../lib/lineMeta";
 import StructuredData from "../components/StructuredData.astro";
@@ -77,6 +79,10 @@ function cardPropsOf(line: Line) {
   const hoursClosed = closedDays(entries);
 
   return {
+    channels: [...new Set(cm.filter((c) => c.value || c.url).map((c) => c.channel))],
+    anonymous: line.data.accessibility.anonymous === true,
+    ...lineFacets(line.data.targetGroups, line.data.category.id),
+    liveContacts: liveContacts(cm),
     primaryValue,
     primaryChannel: channel,
     primaryHref,
@@ -157,6 +163,21 @@ function cardPropsOf(line: Line) {
           <Icon name="right-chevron" size={18} />
         </button>
       </div>
+
+      {/* Quick filters narrow the list down to a handful in a click or two.
+          They combine with the category and the search field, and stay hidden
+          until the script runs (nothing here works without it). */}
+      <div class="quick" id="quick-filters" role="group" aria-label="Snabbval" hidden>
+        <span class="quick__label" aria-hidden="true">Snabbval</span>
+        <button class="chip-filter" type="button" data-quick="open" aria-pressed="false">Öppet nu</button>
+        <button class="chip-filter" type="button" data-quick="phone" aria-pressed="false">Telefon</button>
+        <button class="chip-filter" type="button" data-quick="chat" aria-pressed="false">Chatt</button>
+        <button class="chip-filter" type="button" data-quick="anon" aria-pressed="false">Anonymt</button>
+        <button class="chip-filter" type="button" data-quick="youth" aria-pressed="false">Barn och unga</button>
+        <button class="chip-filter" type="button" data-quick="relative" aria-pressed="false">Anhörig</button>
+        <button class="quick__clear" type="button" id="quick-clear" hidden>Rensa filter</button>
+      </div>
+      <p class="quick__count mono" id="quick-count" hidden></p>
     </section>
 
     <section id="stodlinjer" class="lines container--wide">
@@ -187,6 +208,11 @@ function cardPropsOf(line: Line) {
                 hoursDetail={cp.hoursDetail}
                 hoursClosed={cp.hoursClosed}
                 website={cp.website}
+                channels={cp.channels}
+                anonymous={cp.anonymous}
+                youth={cp.youth}
+                relative={cp.relative}
+                liveContacts={cp.liveContacts}
                 keywords={[
                   ...cat.keywords,
                   ...line.data.helpsWith,
@@ -504,6 +530,61 @@ function cardPropsOf(line: Line) {
     border-color: var(--accent);
   }
 
+  /* ── Quick filters ──────────────────────────────────────── */
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--space-3);
+  }
+  .quick[hidden],
+  .quick__count[hidden] {
+    display: none;
+  }
+  .quick__label {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    margin-right: var(--space-1);
+  }
+  .chip-filter {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+    background: transparent;
+    border: var(--hairline) solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    min-height: 44px;
+    padding: 7px 14px;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .chip-filter:hover {
+    background: var(--hover);
+  }
+  .chip-filter[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+  }
+  .quick__clear {
+    font-size: 0.875rem;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    min-height: 44px;
+    padding: 7px 8px;
+  }
+  .quick__clear:hover {
+    color: var(--foreground);
+  }
+  .quick__count {
+    margin-top: var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -721,6 +802,7 @@ function cardPropsOf(line: Line) {
   // place; articles come from /search-index.json, fetched on first keystroke.
   import { fieldTokens, matchStrength, tokenize } from "../lib/searchText.ts";
   import { searchLines } from "../lib/lineSearch.ts";
+  import { isAnyOpen, parseContacts } from "../lib/quickFilters.ts";
 
   const inputs = Array.from(document.querySelectorAll<HTMLInputElement>(".js-line-search"));
   const heroInput = document.getElementById("line-search") as HTMLInputElement | null;
@@ -754,6 +836,22 @@ function cardPropsOf(line: Line) {
 
   let activeCat = "all";
   let query = "";
+  // Quick filters: every active one has to hold (AND), on top of category + text.
+  const quickOn = new Set<string>();
+  const quickRoot = document.getElementById("quick-filters");
+  const quickClear = document.getElementById("quick-clear");
+  const quickCount = document.getElementById("quick-count");
+  const quickButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-quick]"));
+  const contacts = new Map(cards.map((c) => [c, parseContacts(c.dataset.liveContacts)]));
+  const hasChannel = (c: HTMLElement, channel: string) => (c.dataset.channels ?? "").split(" ").includes(channel);
+  const QUICK_TEST: Record<string, (c: HTMLElement, now: Date) => boolean> = {
+    open: (c, now) => isAnyOpen(contacts.get(c) ?? [], now),
+    phone: (c) => hasChannel(c, "phone"),
+    chat: (c) => hasChannel(c, "chat"),
+    anon: (c) => c.dataset.anon === "1",
+    youth: (c) => c.dataset.youth === "1",
+    relative: (c) => c.dataset.relative === "1",
+  };
   // Guards against an earlier fetch resolving after a later keystroke.
   let runToken = 0;
 
@@ -829,22 +927,36 @@ function cardPropsOf(line: Line) {
     if (articleResults) articleResults.hidden = nArticles === 0;
     // The lines-only message stays for the no-query pill case; while searching
     // a miss reads as one combined message instead of two.
-    if (empty) empty.hidden = searching || nLines !== 0;
-    if (searchEmpty) searchEmpty.hidden = !(searching && nLines === 0 && nArticles === 0);
+    // A quick filter that empties the list also leads on to people to contact.
+    const narrowed = searching || quickOn.size > 0;
+    if (empty) empty.hidden = narrowed || nLines !== 0;
+    if (searchEmpty) searchEmpty.hidden = !(narrowed && nLines === 0 && nArticles === 0);
+    quickButtons.forEach((b) => b.setAttribute("aria-pressed", String(quickOn.has(b.dataset.quick ?? ""))));
+    if (quickClear) quickClear.hidden = quickOn.size === 0;
+    if (quickCount) {
+      quickCount.hidden = quickOn.size === 0;
+      quickCount.textContent = `${nLines} av ${cards.length} stödresurser`;
+    }
     if (status) {
       const l = nLines === 1 ? "1 stödresurs" : `${nLines} stödresurser`;
       const a = nArticles === 1 ? "1 artikel" : `${nArticles} artiklar`;
-      status.textContent = searching ? `${l} och ${a} matchar din sökning.` : "";
+      status.textContent = searching
+        ? `${l} och ${a} matchar din sökning.`
+        : quickOn.size > 0
+          ? `${l} matchar.`
+          : "";
     }
   }
 
   function apply() {
     let visibleLines = 0;
+    const now = new Date();
     const textHits = searchLines(cardTexts, query);
     for (const [i, card] of cards.entries()) {
       const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
       const matchText = textHits[i];
-      const show = matchCat && matchText;
+      const matchQuick = [...quickOn].every((k) => QUICK_TEST[k]?.(card, now));
+      const show = matchCat && matchText && matchQuick;
       card.classList.toggle("is-hidden", !show);
       if (show) visibleLines++;
     }
@@ -852,7 +964,7 @@ function cardPropsOf(line: Line) {
     const searching = query !== "";
     // Article topics are a different taxonomy from the line categories, so the
     // pills stay a line filter and articles stand down while one is active.
-    const wantArticles = searching && activeCat === "all";
+    const wantArticles = searching && activeCat === "all" && quickOn.size === 0;
     const tokens = wantArticles ? tokenize(query) : [];
 
     if (tokens.length === 0) {
@@ -875,6 +987,27 @@ function cardPropsOf(line: Line) {
       paint(visibleLines, hits.length, true);
     });
   }
+
+  if (quickRoot) quickRoot.hidden = false;
+  for (const b of quickButtons) {
+    b.addEventListener("click", () => {
+      const k = b.dataset.quick ?? "";
+      if (!quickOn.delete(k)) quickOn.add(k);
+      apply();
+    });
+  }
+  quickClear?.addEventListener("click", () => {
+    quickOn.clear();
+    apply();
+    quickButtons[0]?.focus();
+  });
+  // "Öppet nu" goes stale as the clock moves, in step with OpeningHours.astro.
+  const refreshOpen = () => {
+    if (!document.hidden && quickOn.has("open")) apply();
+  };
+  window.setInterval(refreshOpen, 30_000);
+  window.addEventListener("pageshow", refreshOpen);
+  document.addEventListener("visibilitychange", refreshOpen);
 
   // One query, mirrored across every search field so the hero field and the
   // floating bar always agree.
