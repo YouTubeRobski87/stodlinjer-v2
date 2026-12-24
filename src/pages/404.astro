@@ -1,0 +1,63 @@
+---
+// Rendered on the server, not prerendered: Astro would otherwise fetch its own
+// 404 page over HTTP using the visitor's Host header.
+export const prerender = false;
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import HelpContacts from "../components/HelpContacts.astro";
+---
+
+<BaseLayout
+  title="Sidan hittades inte | Stödlinjer"
+  description="Sidan finns inte. Här hittar du vidare till stöd."
+  noindex
+>
+  <SiteHeader />
+  <main id="main" class="page container">
+    <h1>Vi hittar inte sidan</h1>
+    <p>Den kan ha flyttats eller tagits bort. Du har inte gjort något fel.</p>
+    <ul class="links">
+      <li><a href="/">Sök bland alla stödlinjer</a></li>
+      <li><a href="/artiklar/">Läs artiklar om att må dåligt och få stöd</a></li>
+    </ul>
+    <h2>Behöver du prata med någon nu?</h2>
+    <HelpContacts />
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+  .page {
+    max-width: var(--content-max);
+    padding-block: var(--space-12) var(--space-16);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  h2 {
+    margin-top: var(--space-12);
+    font-size: 1.5rem;
+    font-weight: 500;
+  }
+  .page > p {
+    margin-top: var(--space-4);
+    color: var(--muted);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .links {
+    margin-top: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+</style>

@@ -4,6 +4,7 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SupportLineCard from "../components/SupportLineCard.astro";
 import SupportLineDetail from "../components/SupportLineDetail.astro";
+import HelpContacts from "../components/HelpContacts.astro";
 import SearchBar from "../components/SearchBar.astro";
 import QuickExit from "../components/QuickExit.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -211,9 +212,13 @@ function cardPropsOf(line: Line) {
 
       {/* Shown only when both groups are empty, so a miss reads as one calm
           message rather than two separate failures. */}
-      <p id="search-empty" class="grid__empty" hidden>
-        Inga träffar på din sökning.
-      </p>
+      <div id="search-empty" hidden>
+        <p class="grid__empty">
+          Inga träffar på din sökning. Prova ett annat eller kortare ord. Du kan också kontakta
+          någon av dem här direkt:
+        </p>
+        <HelpContacts />
+      </div>
 
       <p class="sr-only" id="results-status" role="status" aria-live="polite"></p>
     </section>
@@ -519,6 +524,9 @@ function cardPropsOf(line: Line) {
   .grid :global(.card.is-hidden) {
     display: none;
   }
+  #search-empty .grid__empty {
+    padding-bottom: 0;
+  }
   .grid__empty {
     color: var(--muted);
     text-align: center;
@@ -712,10 +720,12 @@ function cardPropsOf(line: Line) {
   // the floating ⌘K bar). Support lines are server-rendered cards filtered in
   // place; articles come from /search-index.json, fetched on first keystroke.
   import { fieldTokens, matchStrength, tokenize } from "../lib/searchText.ts";
+  import { searchLines } from "../lib/lineSearch.ts";
 
   const inputs = Array.from(document.querySelectorAll<HTMLInputElement>(".js-line-search"));
   const heroInput = document.getElementById("line-search") as HTMLInputElement | null;
   const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-card]"));
+  const cardTexts = cards.map((c) => c.dataset.search ?? "");
   const pills = Array.from(document.querySelectorAll<HTMLElement>(".pill"));
   const empty = document.getElementById("grid-empty");
   const linesHeading = document.getElementById("lines-heading");
@@ -830,9 +840,10 @@ function cardPropsOf(line: Line) {
 
   function apply() {
     let visibleLines = 0;
-    for (const card of cards) {
+    const textHits = searchLines(cardTexts, query);
+    for (const [i, card] of cards.entries()) {
       const matchCat = activeCat === "all" || card.dataset.cat === activeCat;
-      const matchText = query === "" || (card.dataset.search ?? "").includes(query);
+      const matchText = textHits[i];
       const show = matchCat && matchText;
       card.classList.toggle("is-hidden", !show);
       if (show) visibleLines++;
