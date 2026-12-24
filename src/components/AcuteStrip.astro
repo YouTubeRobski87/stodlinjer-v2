@@ -72,7 +72,8 @@ import Icon from "./Icon.astro";
   .acute-strip__num {
     font-weight: 600;
     font-size: 0.9375rem;
-    color: var(--urgency-emergency);
+    /* Darkened towards the text colour: plain rose is 4.09:1 on this strip. */
+    color: color-mix(in oklch, var(--urgency-emergency) 78%, var(--foreground));
     text-decoration: underline;
     text-decoration-color: color-mix(in oklch, var(--urgency-emergency) 40%, transparent);
     text-underline-offset: 2px;
