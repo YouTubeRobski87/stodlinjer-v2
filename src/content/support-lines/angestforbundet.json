@@ -42,7 +42,20 @@
           "timezone": "Europe/Stockholm",
           "note": "Helgfria vardagar"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://angestgoteborg.se/telefonjour/",
+          "verifiedAt": "2026-12-24"
+        },
+        "holidays": {
+          "hours": [],
+          "evidence": {
+            "sourceUrl": "https://angestgoteborg.se/telefonjour/",
+            "verifiedAt": "2026-12-24"
+          }
+        }
+      }
     },
     {
       "id": "national-phone",

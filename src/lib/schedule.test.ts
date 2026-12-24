@@ -84,6 +84,21 @@ test("Närståendelinjen differs from main phone/chat through year change", () =
   assert.equal(at("atstorningslinjen","narstaendelinjen","2026-12-26","09:30").tone,"closed");
   assert.equal(at("atstorningslinjen","narstaendelinjen","2027-01-06","16:30").tone,"closed");
 });
+test("lines that state 'helgfria' days are closed on red days, but holiday eves stay unverified", () => {
+  // Official pages say "helgfria"; neither mentions Christmas Eve or New Year's Eve.
+  assert.equal(at("angestforbundet","gothenburg-support-phone","2026-12-25","14:00").tone,"closed");
+  assert.equal(at("angestforbundet","gothenburg-support-phone","2027-01-06","14:00").tone,"closed");
+  assert.equal(at("angestforbundet","gothenburg-support-phone","2027-01-07","14:00").tone,"open");
+  assert.equal(at("angestforbundet","gothenburg-support-phone","2026-12-24","14:00").tone,"unknown");
+  const droghjalpen = method("droghjalpen", "phone");
+  // Ascension Day 2027 is a Thursday.
+  assert.equal(scheduleStatus(droghjalpen.openingHours, droghjalpen.schedule, new Date("2027-05-06T10:00:00Z")).tone, "closed");
+  assert.equal(at("droghjalpen","phone","2026-12-31","10:00").tone,"unknown");
+  assert.equal(at("droghjalpen","phone","2027-01-07","10:00").tone,"open");
+  // The national number has no published holiday hours: never shown as open or closed then.
+  assert.equal(at("angestforbundet","national-phone","2026-12-25","14:00").tone,"unknown");
+  assert.equal(method("angestforbundet","national-phone").schedule, undefined);
+});
 test("exception overrides holiday closure, and expiration restores normal schedule", () => {
   assert.equal(at("atstorningslinjen","chat","2026-12-25","20:00").tone,"open");
   assert.equal(at("attention-npf-stod","npf-line","2027-01-11","12:00").tone,"closed");
