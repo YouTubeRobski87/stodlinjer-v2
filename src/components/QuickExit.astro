@@ -26,6 +26,11 @@
     } catch {
       /* storage blocked: nothing was saved */
     }
+    // location.replace ignores the link's rel="noreferrer", so set it for the page.
+    const policy = document.createElement("meta");
+    policy.name = "referrer";
+    policy.content = "no-referrer";
+    document.head.append(policy);
     window.location.replace(el.href);
   });
 </script>
