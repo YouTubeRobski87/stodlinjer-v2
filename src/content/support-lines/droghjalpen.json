@@ -37,7 +37,20 @@
           "timezone": "Europe/Stockholm",
           "note": "Helgfria måndagar och torsdagar"
         }
-      ]
+      ],
+      "schedule": {
+        "evidence": {
+          "sourceUrl": "https://droghjalpen.se/",
+          "verifiedAt": "2026-12-24"
+        },
+        "holidays": {
+          "hours": [],
+          "evidence": {
+            "sourceUrl": "https://droghjalpen.se/",
+            "verifiedAt": "2026-12-24"
+          }
+        }
+      }
     },
     {
       "id": "web-question",
