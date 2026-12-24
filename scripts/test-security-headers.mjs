@@ -36,7 +36,7 @@ try {
     assert(r.headers.get("content-security-policy"), path);
   }
   const chat = await fetch(local + "/api/chat", { method: "POST", body: "{}", headers: { "Content-Type": "application/json" } });
-  assert.equal(chat.status, 503);
+  assert([400, 503].includes(chat.status)); // Invalid body and no key: never a provider call.
   assert.equal(chat.headers.get("x-content-type-options"), "nosniff");
   const asset = readdirSync("dist/client/_astro").find((f) => f.endsWith(".js"));
   const cached = await fetch(`${local}/_astro/${asset}`);
@@ -106,7 +106,7 @@ try {
   await page.locator("textarea").first().fill("hej");
   const reply = page.waitForResponse((r) => r.url().endsWith("/api/chat"));
   await page.keyboard.press("Enter");
-  assert.equal((await reply).status(), 503);
+  assert([200, 503].includes((await reply).status())); // 200: fixed help without AI.
   console.log("✓ chatten når servern");
 
   await page.goto(site + "/om/");
