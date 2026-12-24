@@ -5,12 +5,15 @@
 //
 // It lives in the sticky bars (below the acute strip), so it never covers the
 // strip, the Stödkompassen launcher or the consent banner. Overlays that hide
-// the bar (the line dialog and the Stödkompassen panel) render their own.
+// the bar (the line dialog and the Stödkompassen panel) render their own, with
+// a hintId of their own.
+const { hintId = "quickexit-hint" } = Astro.props as { hintId?: string };
 ---
 
-<a class="quickexit" href="https://www.smhi.se/" rel="noreferrer noopener" data-quick-exit>
+<a class="quickexit" href="https://www.smhi.se/" rel="noreferrer noopener" data-quick-exit aria-describedby={hintId}>
   Lämna sidan snabbt
 </a>
+<span id={hintId} hidden>Öppnar smhi.se i stället för den här sidan. Raderar inte webbläsarens historik.</span>
 
 <script>
   // Delegated, so links rendered later (dialogs) work too. Modified clicks
@@ -26,6 +29,11 @@
     } catch {
       /* storage blocked: nothing was saved */
     }
+    // location.replace ignores the link's rel="noreferrer", so set it for the page.
+    const policy = document.createElement("meta");
+    policy.name = "referrer";
+    policy.content = "no-referrer";
+    document.head.append(policy);
     window.location.replace(el.href);
   });
 </script>

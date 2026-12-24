@@ -11,6 +11,7 @@
     "test": "node --experimental-strip-types src/lib/crisisDetect.test.ts && node --experimental-strip-types src/lib/verifiedCatalog.test.ts && node --experimental-strip-types --test src/lib/schedule.test.ts src/lib/reportMail.test.ts src/lib/claims.test.ts src/lib/lineSearch.test.ts src/lib/quickFilters.test.ts src/lib/lineFacets.test.ts && node --experimental-strip-types src/lib/socialMeta.test.ts && node --experimental-strip-types src/lib/lineMeta.test.ts && node scripts/verify-seo-build.test.mjs",
     "perf:audit": "node scripts/performance-audit.mjs",
     "verify:analytics": "node scripts/verify-ga4-build.mjs",
+    "test:quick-exit": "node scripts/test-quick-exit-browser.mjs",
     "test:analytics": "node scripts/test-ga4-browser.mjs",
     "test:search:browser": "node scripts/test-search-404-browser.mjs",
     "test:filters:browser": "node scripts/test-quick-filters-browser.mjs",
