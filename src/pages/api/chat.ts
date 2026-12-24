@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import OpenAI from "openai";
+import { isIPv6 } from "node:net";
 import { buildSystemPrompt, type UiMode } from "../../lib/stodkompassen";
 import { detectCrisis, crisisDirective } from "../../lib/crisisDetect";
 
@@ -33,6 +34,44 @@ function rateLimit(ip: string): boolean {
   return true;
 }
 
+// Besökarens adress som nyckel för gränsen. På Render sätter kanten (Cloudflare)
+// CF-Connecting-IP och skriver över det klienten skickat. X-Forwarded-For får
+// inte användas: dess första del väljer klienten själv.
+function clientKey(request: Request, clientAddress: () => string): string {
+  if (!env("RENDER")) return clientAddress();
+  const ip = request.headers.get("cf-connecting-ip")?.trim();
+  if (!ip) return "unknown";
+  if (!isIPv6(ip)) return ip;
+  // En IPv6-anslutning har ofta ett helt /64-nät och delar därför gräns.
+  const [head, tail] = ip.split("::");
+  const groups = head ? head.split(":") : [];
+  if (tail !== undefined) {
+    const rest = tail ? tail.split(":") : [];
+    while (groups.length + rest.length < 8) groups.push("0");
+    groups.push(...rest);
+  }
+  return groups.slice(0, 4).map((group) => parseInt(group, 16).toString(16)).join(":");
+}
+
+// Läser högst MAX_BODY_BYTES. Ett större innehåll ger null och läses inte klart.
+async function readBody(request: Request): Promise<string | null> {
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    bytes += value.byteLength;
+    if (bytes > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 // Reject browser calls coming from another site. Non-browser callers (no
 // Origin header) fall through to the rate limiter.
 function sameOrigin(request: Request): boolean {
@@ -49,6 +88,11 @@ const REFUSAL_TEXT =
   "Jag kan tyvärr inte hjälpa till med just det. Men om du mår dåligt eller behöver prata finns det stöd att få — vid akut fara för liv, ring 112, och du kan alltid ringa Självmordslinjen på 90 101, dygnet runt.";
 const ERROR_TEXT =
   "Något gick fel på vägen och jag kunde inte svara just nu. Vid akut fara för liv, ring 112. Du kan alltid ringa Självmordslinjen på 90 101 (dygnet runt) eller bläddra bland stödlinjerna här på sidan.";
+
+// När AI inte får eller kan svara på ett krismeddelande. Korten visas från
+// katalogen, precis som i ett vanligt svar.
+const CRISIS_FALLBACK_TEXT =
+  "Jag kan inte svara som vanligt just nu. Vid akut fara för liv, ring 112. Du kan alltid ringa Självmordslinjen på 90 101, dygnet runt.\n\n[[line:sjalvmordslinjen]]\n[[line:112-sos-alarm]]";
 
 // Env i Astro kommer från två håll, och bara ett av dem fungerar per miljö:
 // `astro dev` laddar .env till import.meta.env (INTE till process.env), medan
@@ -106,33 +150,27 @@ const json = (status: number, body: Record<string, unknown>) =>
     headers: { "Content-Type": "application/json" },
   });
 
-export const POST: APIRoute = async ({ request, clientAddress }) => {
-  if (!apiKey) {
-    console.error(
-      "[chat] OPENAI_API_KEY saknas — satt varken i .env (dev) eller i miljön (Render).",
-    );
-    return json(503, { error: "chat_unavailable" });
-  }
+const SSE_HEADERS = {
+  "Content-Type": "text/event-stream; charset=utf-8",
+  "Cache-Control": "no-cache, no-transform",
+  Connection: "keep-alive",
+  "X-Accel-Buffering": "no",
+};
+const sse = (event: string, data: unknown) => `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+
+export const POST: APIRoute = async (context) => {
+  const { request } = context;
   if (!sameOrigin(request)) {
     return json(403, { error: "forbidden_origin" });
   }
 
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    clientAddress ||
-    "unknown";
-  if (!rateLimit(ip)) {
-    return json(429, { error: "rate_limited" });
+  let raw: string | null;
+  try {
+    raw = await readBody(request);
+  } catch {
+    return json(400, { error: "invalid_request" });
   }
-  if (!dailyBudgetOk()) {
-    console.error(
-      `[chat] Daglig budget nådd (${DAILY_MESSAGE_BUDGET} meddelanden) — avvisar tills UTC-dygnet vänder.`,
-    );
-    return json(503, { error: "daily_budget_reached" });
-  }
-
-  const raw = await request.text();
-  if (raw.length > MAX_BODY_BYTES) {
+  if (raw === null) {
     return json(413, { error: "payload_too_large" });
   }
 
@@ -149,9 +187,31 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const uiMode: UiMode = parsed?.uiMode === "widget" ? "widget" : "page";
 
   // Pre-LLM safety gate. Doesn't replace the reply — prepends a high-priority
-  // directive so the model leads, warmly, with the right safety step.
+  // directive so the model leads, warmly, with the right safety step. Körs före
+  // spärrarna nedan: stoppas ett krismeddelande av dem får personen ändå hjälp.
   const crisis = detectCrisis(messages);
   const directive = crisisDirective(crisis);
+  const blocked = (status: number, error: string) =>
+    crisis.tier === "none"
+      ? json(status, { error })
+      : new Response(sse("delta", { text: CRISIS_FALLBACK_TEXT }) + sse("done", {}), { headers: SSE_HEADERS });
+
+  if (!apiKey) {
+    console.error(
+      "[chat] OPENAI_API_KEY saknas — satt varken i .env (dev) eller i miljön (Render).",
+    );
+    return blocked(503, "chat_unavailable");
+  }
+  if (!rateLimit(clientKey(request, () => context.clientAddress))) {
+    return blocked(429, "rate_limited");
+  }
+  // Sist, så att bara meddelanden som verkligen går till AI räknas.
+  if (!dailyBudgetOk()) {
+    console.error(
+      `[chat] Daglig budget nådd (${DAILY_MESSAGE_BUDGET} meddelanden) — avvisar tills UTC-dygnet vänder.`,
+    );
+    return blocked(503, "daily_budget_reached");
+  }
 
   const system = await buildSystemPrompt(uiMode);
   // Samma variabelnamn som MittPsykes huvudchatt (src/lib/server/ai/text-generation.ts),
@@ -169,9 +229,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
       const send = (event: string, data: unknown) =>
-        controller.enqueue(
-          encoder.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`),
-        );
+        controller.enqueue(encoder.encode(sse(event, data)));
       try {
         const stream = await client.chat.completions.create({
           model,
@@ -208,12 +266,5 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     },
   });
 
-  return new Response(body, {
-    headers: {
-      "Content-Type": "text/event-stream; charset=utf-8",
-      "Cache-Control": "no-cache, no-transform",
-      Connection: "keep-alive",
-      "X-Accel-Buffering": "no",
-    },
-  });
+  return new Response(body, { headers: SSE_HEADERS });
 };
