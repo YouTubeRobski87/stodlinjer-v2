@@ -1,0 +1,76 @@
+---
+// A short list of people to contact, for the moments when the site has nothing
+// better to offer: the 404 page and a search without hits. Everything shown is
+// read from the verified catalogue; a record that is not admitted is left out.
+import { getCollection } from "astro:content";
+import { buildVerifiedCatalog, type RawSupportLine } from "../lib/verifiedCatalog";
+
+const SLUGS = ["112-sos-alarm", "sjalvmordslinjen", "bris", "jourhavande-medmanniska"];
+
+const entries = await getCollection("supportLines", (e) => e.data.status === "active");
+const { lines } = buildVerifiedCatalog(entries.map((e) => e.data as unknown as RawSupportLine));
+const contacts = SLUGS.map((slug) => lines.find((l) => l.slug === slug)).filter((l) => l !== undefined);
+const date = (iso: string) =>
+  new Date(iso).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<ul class="help">
+  {
+    contacts.map((l) => (
+      <li>
+        <p class="help__name">{l.name}</p>
+        <p>{l.description}</p>
+        {l.phoneNumbers.slice(0, 1).map((p) => (
+          <a class="help__phone" href={`tel:${p.number.replace(/\D/g, "")}`}>
+            Ring {p.number}
+          </a>
+        ))}
+        <p class="help__meta">{l.availabilityNote.replace(/\.? (Ordinarie tider)/, ". $1")}</p>
+        <p class="help__meta">
+          Kontrollerad {date(l.verifiedAt)}. <a href={l.sourceUrl}>Källa: {l.name}</a>
+        </p>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .help {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-4);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  li {
+    padding: var(--space-4);
+    border: var(--hairline) solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    color: var(--foreground);
+  }
+  .help__name {
+    font-weight: 600;
+  }
+  .help__phone {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .help__meta {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .help__meta a {
+    color: inherit;
+    text-decoration: underline;
+  }
+</style>
