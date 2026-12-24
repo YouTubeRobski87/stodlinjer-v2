@@ -40,18 +40,21 @@ function easter(year: number) {
   const month = Math.floor((h + l - 7 * m + 114) / 31);
   return `${year}-${String(month).padStart(2, "0")}-${String((h + l - 7 * m + 114) % 31 + 1).padStart(2, "0")}`;
 }
-export function isSwedishHoliday(date: string): boolean {
+/** Named public holidays, whatever weekday they fall on. Plain Sundays are not included. */
+function isNamedHoliday(date: string): boolean {
   const year = Number(date.slice(0, 4)), md = date.slice(5);
   if (["01-01", "01-06", "05-01", "06-06", "12-25", "12-26"].includes(md)) return true;
   const sunday = easter(year);
   if ([-2, 0, 1, 39, 49].some(n => shiftDate(sunday, n) === date)) return true;
   if (weekday(date) === "sat" && ((md >= "06-20" && md <= "06-26") || (md >= "10-31" && md <= "11-06"))) return true;
-  return weekday(date) === "sun";
+  return false;
 }
+export const isSwedishHoliday = (date: string): boolean => isNamedHoliday(date) || weekday(date) === "sun";
 // Extra caution around holidays is uncertainty, never an invented closure.
 export function needsHolidayVerification(date: string): boolean {
   const md = date.slice(5);
-  return (isSwedishHoliday(date) && weekday(date) !== "sun") || md >= "12-23" || md <= "01-06" ||
+  const eve = [-1, 48].some(n => shiftDate(easter(Number(date.slice(0, 4))), n) === date); // påsk- och pingstafton
+  return isNamedHoliday(date) || eve || md >= "12-23" || md <= "01-06" ||
     (weekday(date) === "fri" && md >= "06-19" && md <= "06-25") || md === "04-30";
 }
 function inSeason(md: string, from: string, through: string) {
@@ -99,6 +102,26 @@ export function scheduleStatus(entries: Hours[], schedule?: Schedule, now = new 
   const next = ivals.filter(i => i.open > current).sort((a, b) => a.open - b.open)[0];
   if (next) return { tone: "soon", label: `Öppnar ${String(Math.floor(next.open / 60)).padStart(2, "0")}:${String(next.open % 60).padStart(2, "0")} enligt schema` };
   return { tone: "closed", label: "Stängt enligt schema" };
+}
+/**
+ * "Öppnar fre 10:00" when the next opening is on a later day. Null when it is
+ * open, opens later today (the status already says so) or cannot be known: a day
+ * without verified hours on the way ends the search instead of being skipped.
+ */
+export function nextOpening(entries: Hours[], schedule?: Schedule, now = new Date()): string | null {
+  if (scheduleStatus(entries, schedule, now).tone !== "closed") return null;
+  const labels: Record<string, string> = { mon: "mån", tue: "tis", wed: "ons", thu: "tors", fri: "fre", sat: "lör", sun: "sön" };
+  const { date } = swedishClock(now);
+  for (let ahead = 1; ahead <= 14; ahead++) {
+    const day = shiftDate(date, ahead), { hours } = hoursForDate(entries, schedule, day);
+    if (hours === null) return null;
+    const first = intervals(hours, day).sort((a, b) => a.open - b.open)[0];
+    if (!first) continue;
+    const time = `${String(Math.floor(first.open / 60)).padStart(2, "0")}:${String(first.open % 60).padStart(2, "0")}`;
+    // A bare weekday would be read as the coming one.
+    return `Öppnar ${labels[weekday(day)]}${ahead > 6 ? ` ${Number(day.slice(8))}/${Number(day.slice(5, 7))}` : ""} ${time} enligt schema`;
+  }
+  return null;
 }
 export function isMessageChannel(channel: string, schedule?: Schedule) {
   return channel === "email" || channel === "web" || schedule?.kind === "message";

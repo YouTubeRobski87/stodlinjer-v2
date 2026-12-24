@@ -49,7 +49,11 @@ try {
       await at(`${day}T12:00:00Z`);
       assert.ok(!(await page.locator(ALK).isVisible()), `temporarily closed ${day}`);
     }
+    // A closed line says when it opens next, but only when every day until then is verified.
+    const next = page.locator('[data-card]:has(a[href="/stodlinjer/alkoholhjalpen/"]) [data-next-opening]');
+    assert.equal(await next.textContent(), "Öppnar mån 11:00 enligt schema");
     await page.locator("#quick-clear").click();
+    assert.ok(await next.isVisible());
     assert.equal(await visible().count(), total);
     assert.ok(await page.locator("#quick-count").isHidden());
 

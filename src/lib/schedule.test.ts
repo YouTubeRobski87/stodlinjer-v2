@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync, readdirSync } from "node:fs";
-import { scheduleStatus, swedishClock, isSwedishHoliday, hoursForDate, type Hours, type Schedule } from "./schedule.ts";
+import { nextOpening, scheduleStatus, swedishClock, isSwedishHoliday, hoursForDate, type Hours, type Schedule } from "./schedule.ts";
 import { detailHours } from "./hours.ts";
 const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const evidence = { sourceUrl: "https://example.test/official", verifiedAt: "2026-12-21" };
@@ -124,4 +124,26 @@ test("ambiguity and unsupported timezone fail to unknown", () => {
   const p={from:"2026-07-06",through:"2026-07-06",hours:all("09:00","17:00"),evidence,note:"Synthetic"};
   assert.equal(hoursForDate([], { exceptions:[p,p] }, "2026-07-06").hours,null);
   assert.equal(scheduleStatus([{days,open:"00:00",close:"24:00",timezone:"America/New_York"}],undefined,new Date("2026-07-06T12:00:00Z")).tone,"unknown");
+});
+test("Easter, Pentecost and a red day on a Sunday need verified hours too", () => {
+  const daily = [{ days, open: "00:00", close: "24:00" }];
+  for (const date of ["2027-03-27", "2027-03-28", "2027-05-15", "2027-05-16", "2027-06-06"]) {
+    assert.equal(scheduleStatus(daily, undefined, new Date(`${date}T10:00:00Z`)).tone, "unknown", date);
+  }
+  assert.equal(scheduleStatus(daily, undefined, new Date("2027-04-11T10:00:00Z")).tone, "open", "vanlig söndag");
+});
+test("next opening: names the day, crosses the week and stops at anything unverified", () => {
+  const tueFri = [{ days: ["tue", "fri"], open: "10:00", close: "12:00" }];
+  const next = (iso: string, schedule?: Schedule, h = tueFri) => nextOpening(h, schedule, new Date(iso));
+  assert.equal(next("2026-11-10T12:00:00Z"), "Öppnar fre 10:00 enligt schema");
+  assert.equal(next("2026-11-13T12:00:00Z"), "Öppnar tis 10:00 enligt schema");
+  assert.equal(next("2026-11-10T09:30:00Z"), null, "öppet nu");
+  assert.equal(next("2026-11-10T07:00:00Z"), null, "öppnar i dag: visas redan i statusen");
+  assert.equal(next("2026-12-22T12:00:00Z"), null, "helg utan verifierade tider emellan");
+  assert.equal(next("2026-11-10T12:00:00Z", { uncertainty: "Oklart." }), null);
+  assert.equal(next("2026-11-10T12:00:00Z", { kind: "message" }), null);
+  assert.equal(next("2026-11-10T12:00:00Z", undefined, []), null);
+  const evidence = { sourceUrl: "https://example.test/", verifiedAt: "2026-12-21" };
+  const closed = { exceptions: [{ from: "2026-11-13", through: "2026-11-13", hours: [], evidence, note: "Stängt." }] };
+  assert.equal(next("2026-11-10T12:00:00Z", closed), "Öppnar tis 17/11 10:00 enligt schema", "hoppar över en tillfälligt stängd dag");
 });

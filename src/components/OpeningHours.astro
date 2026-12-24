@@ -12,6 +12,7 @@ const formatDate = (d: string) => new Intl.DateTimeFormat("sv-SE", { timeZone: "
   <p class="availability" data-opening-status data-entries={JSON.stringify(entries)} data-schedule={JSON.stringify(clockSchedule)} aria-live="polite">
     {message ? "Meddelande – svar ges senare" : "Kontrollera aktuella öppettider hos verksamheten"}
   </p>
+  <p class="next" data-next-opening hidden></p>
   {schedule?.uncertainty && <p class="caution">{schedule.uncertainty}</p>}
   <details>
     <summary>Öppettider och avvikelser</summary>
@@ -44,7 +45,7 @@ const formatDate = (d: string) => new Intl.DateTimeFormat("sv-SE", { timeZone: "
   </details>
 </div>
 <script>
-  import { scheduleStatus, type Hours, type Schedule } from "../lib/schedule";
+  import { nextOpening, scheduleStatus, type Hours, type Schedule } from "../lib/schedule";
   const parsed = new WeakMap<HTMLElement, { entries: Hours[]; schedule: Schedule }>();
   function update() {
     if (document.hidden) return;
@@ -58,6 +59,12 @@ const formatDate = (d: string) => new Intl.DateTimeFormat("sv-SE", { timeZone: "
         const status = scheduleStatus(data.entries, data.schedule);
         if (el.textContent !== status.label) el.textContent = status.label;
         el.dataset.tone = status.tone;
+        const next = el.parentElement?.querySelector<HTMLElement>("[data-next-opening]");
+        if (next) {
+          const label = nextOpening(data.entries, data.schedule) ?? "";
+          if (next.textContent !== label) next.textContent = label;
+          next.hidden = label === "";
+        }
       } catch { el.textContent = "Öppettider behöver bekräftas"; }
     });
   }
@@ -70,6 +77,8 @@ const formatDate = (d: string) => new Intl.DateTimeFormat("sv-SE", { timeZone: "
   .opening-hours { min-width: 0; width: 100%; font-size: .875rem; line-height: 1.5; }
   .availability { margin: .4rem 0; color: var(--muted); overflow-wrap: anywhere; }
   .availability[data-tone="open"] { color: var(--foreground); }
+  .next { margin: 0 0 .4rem; color: var(--muted); }
+  .next[hidden] { display: none; }
   summary { cursor: pointer; text-decoration: underline; text-underline-offset: .15em; padding: .5rem 0; }
   summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
   .help { color: var(--muted); margin: .5rem 0; font-size: .8125rem; }
