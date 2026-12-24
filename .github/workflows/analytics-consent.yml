@@ -21,6 +21,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm run test:unused-routes
+      - run: npm run test:chat-guards
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm run test:analytics
       - run: npm run test:hours:browser
