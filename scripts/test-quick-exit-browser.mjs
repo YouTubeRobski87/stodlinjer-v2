@@ -98,6 +98,76 @@ try {
     }
     await context.close();
   }
+  // Keyboard, screen reader and phone. Same page setup, without leaving first.
+  const visit = async (options, path) => {
+    const context = await browser.newContext(options);
+    const page = await context.newPage();
+    page.setDefaultTimeout(8000);
+    const referers = [];
+    await page.route("**/*", route => {
+      const request = route.request();
+      if (request.url().startsWith(origin)) return route.continue();
+      if (request.url() !== EXIT) return route.abort();
+      referers.push(request.headers().referer ?? null);
+      return route.fulfill({ contentType: "text/html", body: "<title>SMHI</title>" });
+    });
+    await page.goto(origin + path);
+    return { context, page, referers };
+  };
+  const focused = page => page.evaluate(() => document.activeElement?.hasAttribute("data-quick-exit") ?? false);
+
+  for (const path of ["/", "/stodlinjer/sjalvmordslinjen/", "/om/"]) {
+    const { context, page, referers } = await visit({}, path);
+    let stops = 0;
+    while (!(await focused(page)) && stops < 30) { await page.keyboard.press("Tab"); stops++; }
+    assert.ok(await focused(page), `${path}: the exit must be reachable with Tab`);
+    assert.ok(stops <= 12, `${path}: ${stops} Tab presses before the exit`);
+    const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+    assert.notEqual(outline, "none", `${path}: keyboard focus must be visible`);
+    await page.keyboard.press("Enter");
+    await page.waitForURL(EXIT);
+    assert.deepEqual(referers, [null], `${path}: keyboard exit must not send a referrer`);
+    console.log(`Keyboard ${path}: ${stops} Tab presses`);
+    await context.close();
+  }
+
+  // Name and description as the browser exposes them to a screen reader.
+  for (const path of ["/", "/stodlinjer/sjalvmordslinjen/", "/chatt/"]) {
+    const { context, page } = await visit({}, path);
+    const cdp = await context.newCDPSession(page);
+    const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+    const exits = nodes.filter(node => !node.ignored && node.role?.value === "link" && node.name?.value === "Lämna sidan snabbt");
+    assert.ok(exits.length >= 1, `${path}: the exit is missing for screen readers`);
+    for (const node of exits) {
+      assert.match(node.description?.value ?? "", /smhi\.se/);
+      assert.match(node.description?.value ?? "", /Raderar inte webbläsarens historik/);
+    }
+    const ids = await page.evaluate(() => [...document.querySelectorAll("[id]")].map(el => el.id));
+    assert.equal(new Set(ids).size, ids.length, `${path}: duplicate ids`);
+    await context.close();
+  }
+
+  for (const width of [320, 375, 430]) {
+    for (const path of ["/", "/stodlinjer/sjalvmordslinjen/", "/chatt/"]) {
+      const { context, page, referers } = await visit({ viewport: { width, height: 700 }, hasTouch: true, isMobile: true }, path);
+      await page.evaluate(() => window.scrollTo(0, 1200));
+      await page.waitForTimeout(150);
+      const exit = page.locator("a[data-quick-exit]:visible").first();
+      const { box, onTop } = await exit.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+        return { box: { x: r.x, y: r.y, right: r.right, bottom: r.bottom, height: r.height }, onTop: el.contains(hit) };
+      });
+      const where = `${path} at ${width}px`;
+      assert.ok(box.height >= 44, `${where}: touch target is ${box.height}px high`);
+      assert.ok(box.x >= 0 && box.y >= 0 && box.right <= width && box.bottom <= 700, `${where}: outside the screen after scrolling`);
+      assert.ok(onTop, `${where}: something covers the exit`);
+      await exit.tap();
+      await page.waitForURL(EXIT);
+      assert.deepEqual(referers, [null], `${where}: referrer`);
+      await context.close();
+    }
+  }
   console.log("Quick exit: passed");
 } finally {
   await browser?.close();
