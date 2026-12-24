@@ -6,7 +6,7 @@ export default defineConfig({
   // Public pages opt into static prerendering individually. Server output is
   // needed for permanent redirects and the Stödkompassen endpoints, which the
   // Node adapter serves. Deployed as a Node web service on Render
-  // (build: `npm run build`, start: `node ./dist/server/entry.mjs`).
+  // (build: `npm run build`, start: `npm start`, see server/start.mjs).
   output: "server",
   adapter: node({ mode: "standalone" }),
 });
