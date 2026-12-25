@@ -114,7 +114,31 @@ try {
     assert.equal(aiCalls, 0);
   });
 
-  console.log("ok: ogiltiga anrop förbrukar ingen budget och krisinformationen går alltid fram");
+  // Pausläge: AI-chatten går att stänga av utan att sidor, katalog, sök eller
+  // akutraden påverkas, och utan att någon står utan hjälp.
+  await withServer({ STODKOMPASSEN_AI_PAUSED: "true" }, async () => {
+    const paused = await post(say("hej"), from("192.0.2.6"));
+    assert.equal(paused.status, 200, "pausad chatt svarar med text, inte med ett fel");
+    assert.ok(paused.text.includes("pausad"), "svaret berättar att chatten är pausad");
+    assert.ok(paused.text.includes("112"), "pausat svar innehåller 112");
+    assert.ok(paused.text.includes("90 101"), "pausat svar innehåller 90 101");
+    assertCrisisHelp(await post(say(CRISIS), from("192.0.2.6")), "pausad chatt");
+    assert.equal(aiCalls, 0, "pausad chatt gör inga AI-anrop");
+
+    for (const path of ["/", "/stodlinjer/sjalvmordslinjen/", "/chatt/", "/stodkompassen-lines.json"]) {
+      const response = await fetch(`${origin}${path}`);
+      assert.equal(response.status, 200, `pausad chatt påverkar inte ${path}`);
+      if (path === "/") assert.ok((await response.text()).includes("112"), "akutraden står kvar");
+    }
+  });
+
+  await withServer({ STODKOMPASSEN_AI_PAUSED: "false" }, async () => {
+    const result = await post(say("hej"), from("192.0.2.7"));
+    assert.equal(result.status, 200, "chatten svarar som vanligt när pausen är av");
+    assert.match(result.text, /svar/);
+  });
+
+  console.log("ok: spärrar, pausläge och krisinformation fungerar");
 } finally {
   ai.closeAllConnections();
   ai.close();

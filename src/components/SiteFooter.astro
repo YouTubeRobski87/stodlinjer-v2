@@ -98,6 +98,10 @@ const legalLinks = [
     font-size: 0.9375rem;
   }
   .footer__email {
+    /* WCAG 2.2 AA 2.5.8: the footer links are controls, not running text. */
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     color: var(--muted);
     transition: color 0.15s ease;
   }
@@ -129,6 +133,9 @@ const legalLinks = [
     transition: color 0.15s ease;
   }
   .footer__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     color: var(--muted);
     transition: color 0.15s ease;
   }

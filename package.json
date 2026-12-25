@@ -19,7 +19,8 @@
     "test:filters:browser": "node scripts/test-quick-filters-browser.mjs",
     "test:hours:browser": "node scripts/test-opening-hours-browser.mjs",
     "test:unused-routes": "node scripts/test-unused-routes.mjs",
-    "test:chat-guards": "node scripts/test-chat-guards.mjs"
+    "test:chat-guards": "node scripts/test-chat-guards.mjs",
+    "test:tap-targets": "node scripts/test-tap-targets.mjs"
   },
   "engines": {
     "node": ">=22.6.0"

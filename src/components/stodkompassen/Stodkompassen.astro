@@ -390,6 +390,10 @@ const greeting =
     border-top: var(--hairline) solid var(--border);
   }
   .sk-card__value {
+    /* WCAG 2.2 AA 2.5.8. */
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-size: 1.0625rem;
     color: var(--foreground);
     text-decoration: none;
