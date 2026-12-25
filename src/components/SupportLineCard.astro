@@ -303,6 +303,8 @@ const search = [name, shortDescription, categoryLabel, ...keywords]
      or opens the chat, not the detail page. */
   .card__value {
     position: relative;
+    /* WCAG 2.2 AA 2.5.8: 24 px of height for the call and chat links. */
+    min-height: 24px;
     z-index: 1;
     display: inline-flex;
     align-items: center;

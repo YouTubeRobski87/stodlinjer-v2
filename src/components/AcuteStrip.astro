@@ -70,6 +70,10 @@ import Icon from "./Icon.astro";
     color: var(--muted);
   }
   .acute-strip__num {
+    /* WCAG 2.2 AA 2.5.8: the number is what a thumb reaches for first. */
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
     font-weight: 600;
     font-size: 0.9375rem;
     /* Darkened towards the text colour: plain rose is 4.09:1 on this strip. */
