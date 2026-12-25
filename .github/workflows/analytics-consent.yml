@@ -26,3 +26,4 @@ jobs:
       - run: npm run test:analytics
       - run: npm run test:hours:browser
       - run: npm run test:quick-exit
+      - run: npm run test:tap-targets
