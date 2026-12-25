@@ -26,8 +26,8 @@
     "node": ">=22.6.0"
   },
   "dependencies": {
-    "@astrojs/node": "^9.5.5",
-    "astro": "^5.2.0",
+    "@astrojs/node": "^11.2.2",
+    "astro": "^7.5.3",
     "openai": "^7.4.0"
   },
   "devDependencies": {
