@@ -94,6 +94,11 @@ const ERROR_TEXT =
 const CRISIS_FALLBACK_TEXT =
   "Jag kan inte svara som vanligt just nu. Vid akut fara för liv, ring 112. Du kan alltid ringa Självmordslinjen på 90 101, dygnet runt.\n\n[[line:sjalvmordslinjen]]\n[[line:112-sos-alarm]]";
 
+// När chatten är pausad i Render. Katalogen, söket, sidorna och akutraden
+// fungerar som vanligt — bara AI-svaret uteblir.
+const PAUSED_TEXT =
+  "AI-chatten är pausad just nu, så jag kan inte svara. Du hittar alla stödlinjer med sök och filter här på sidan. Vid akut fara för liv, ring 112, och Självmordslinjen svarar på 90 101 dygnet runt.\n\n[[line:sjalvmordslinjen]]";
+
 // Env i Astro kommer från två håll, och bara ett av dem fungerar per miljö:
 // `astro dev` laddar .env till import.meta.env (INTE till process.env), medan
 // Render sätter riktiga miljövariabler som bara syns i process.env. Läs därför
@@ -125,6 +130,10 @@ function dailyBudgetOk(): boolean {
 // Anthropic-kontots kreditsaldo tog slut. Se OPENAI_API_KEY/OPENAI_CHAT_MODEL
 // i .env.example.
 const apiKey = env("OPENAI_API_KEY");
+// Pausknapp för AI-chatten: sätt STODKOMPASSEN_AI_PAUSED=true i Render. Inget
+// AI-anrop görs då, och ingen annan funktion rörs. Ta bort variabeln för att
+// släppa på chatten igen.
+const aiPaused = (env("STODKOMPASSEN_AI_PAUSED") ?? "").trim().toLowerCase() === "true";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -196,6 +205,10 @@ export const POST: APIRoute = async (context) => {
       ? json(status, { error })
       : new Response(sse("delta", { text: CRISIS_FALLBACK_TEXT }) + sse("done", {}), { headers: SSE_HEADERS });
 
+  if (aiPaused) {
+    const text = crisis.tier === "none" ? PAUSED_TEXT : CRISIS_FALLBACK_TEXT;
+    return new Response(sse("delta", { text }) + sse("done", {}), { headers: SSE_HEADERS });
+  }
   if (!apiKey) {
     console.error(
       "[chat] OPENAI_API_KEY saknas — satt varken i .env (dev) eller i miljön (Render).",
