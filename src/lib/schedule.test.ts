@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync, readdirSync } from "node:fs";
-import { nextOpening, scheduleStatus, swedishClock, isSwedishHoliday, hoursForDate, type Hours, type Schedule } from "./schedule.ts";
+import { nextOpening, scheduleStatus, swedishClock, isSwedishHoliday, hoursForDate, shiftDate, DAYS, type Hours, type Schedule } from "./schedule.ts";
 import { detailHours } from "./hours.ts";
 const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const evidence = { sourceUrl: "https://example.test/official", verifiedAt: "2026-12-21" };
@@ -9,11 +9,26 @@ const all = (open: string, close: string): Hours[] => [{ days, open, close, time
 const base = new URL("../content/support-lines/", import.meta.url);
 const records = readdirSync(base).filter(p => p.endsWith(".json")).map(p => JSON.parse(readFileSync(new URL(p, base), "utf8"))).filter(d => d.status === "active");
 function method(slug: string, id: string) { return records.find(d => d.slug === slug).contactMethods.find((m: { id: string }) => m.id === id); }
-// Dagen före ett datum, i civil kalender.
-function shiftDate(date: string, days: number) {
-  const d = new Date(`${date}T12:00:00Z`);
-  d.setUTCDate(d.getUTCDate() + days);
-  return d.toISOString().slice(0, 10);
+/**
+ * Sant när gårdagens egen verifierade tid löper över midnatt och fortfarande
+ * pågår vid den prövade minuten. Enbart ett daterat undantag i går räcker inte:
+ * tiden måste gå över dygnsgränsen, som Jourhavande prästs 21-06.
+ */
+function spillsOver(
+  method: { openingHours?: Hours[]; schedule?: Schedule },
+  schedule: Schedule | undefined,
+  date: string,
+  probe: number,
+) {
+  const yesterday = shiftDate(date, -1);
+  const dated = schedule?.exceptions?.some(p => yesterday >= p.from && yesterday <= p.through);
+  if (!dated) return false;
+  const { hours } = hoursForDate(method.openingHours ?? [], schedule, yesterday);
+  if (!hours) return false;
+  const day = DAYS[(new Date(`${yesterday}T12:00:00Z`).getUTCDay() + 6) % 7];
+  const asMinutes = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  return hours.some(h =>
+    h.days.includes(day) && asMinutes(h.close) <= asMinutes(h.open) && probe < asMinutes(h.close));
 }
 
 function at(slug: string, id: string, date: string, time: string) {
@@ -215,8 +230,11 @@ test("nyårsfönstret: ingen grön indikator utan en egen verifierad uppgift", (
       const covered = Boolean(schedule?.yearRound)
         || Boolean(schedule?.exceptions?.some((p: { from: string; through: string }) => date >= p.from && date <= p.through))
         || (isSwedishHoliday(date) && Boolean(schedule?.holidays))
-        // Ett dygn som öppnar kvällen innan kan spilla över på en verifierad dag.
-        || Boolean(schedule?.exceptions?.some((p: { from: string; through: string }) => shiftDate(date, -1) >= p.from && shiftDate(date, -1) <= p.through));
+        // Ett dygn som öppnar kvällen innan spiller över på morgonen efter -
+        // men bara om gårdagens verifierade tid faktiskt löper över midnatt
+        // och fortfarande pågår. Ett undantag som slutar före midnatt
+        // godkänner ingenting i dag.
+        || spillsOver(m, schedule, date, minute);
       assert.ok(covered, `${d.slug}/${m.id} ${date} ${clock(minute)}: grön utan verifierat besked`);
     }
   }
@@ -281,4 +299,23 @@ test("oklara tider påstås inte i en statisk etikett", () => {
       assert.ok(!claim.test(label), `${d.slug}: etiketten anger tider för ${m.channel} trots att de är oklara: ${label}`);
     }
   }
+});
+
+test("gårdagens undantag godkänner bara tid som faktiskt löper över midnatt", () => {
+  // Kontroll av själva granskningsregeln: ett undantag i går får inte räknas
+  // som täckning i dag om gårdagens tid tog slut före midnatt.
+  const evidence = { sourceUrl: "https://example.test/besked", verifiedAt: "2026-12-29" };
+  const night: Schedule = {
+    exceptions: [{ from: "2026-12-31", through: "2026-12-31", evidence, note: "nattjour",
+      hours: [{ days: [...DAYS], open: "21:00", close: "06:00", timezone: "Europe/Stockholm" }] }],
+  };
+  const evening: Schedule = {
+    exceptions: [{ from: "2026-12-31", through: "2026-12-31", evidence, note: "kvällsjour",
+      hours: [{ days: [...DAYS], open: "18:00", close: "22:00", timezone: "Europe/Stockholm" }] }],
+  };
+  assert.equal(spillsOver({ schedule: night }, night, "2027-01-01", 3 * 60), true);
+  assert.equal(spillsOver({ schedule: night }, night, "2027-01-01", 7 * 60), false);
+  assert.equal(spillsOver({ schedule: evening }, evening, "2027-01-01", 3 * 60), false);
+  // Ingen täckning alls när gårdagen saknar daterat undantag.
+  assert.equal(spillsOver({ schedule: night }, night, "2026-12-31", 3 * 60), false);
 });

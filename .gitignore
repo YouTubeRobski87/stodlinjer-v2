@@ -10,6 +10,7 @@ dist/
 docs/*
 !docs/CONTENT_AUDIT.md
 !docs/SUPPORT_LINES_INVENTORY.csv
+!docs/TEKNISK_SKULD.md
 .claude/
 package-lock.json.env
 .env
