@@ -9,6 +9,13 @@ const all = (open: string, close: string): Hours[] => [{ days, open, close, time
 const base = new URL("../content/support-lines/", import.meta.url);
 const records = readdirSync(base).filter(p => p.endsWith(".json")).map(p => JSON.parse(readFileSync(new URL(p, base), "utf8"))).filter(d => d.status === "active");
 function method(slug: string, id: string) { return records.find(d => d.slug === slug).contactMethods.find((m: { id: string }) => m.id === id); }
+// Dagen före ett datum, i civil kalender.
+function shiftDate(date: string, days: number) {
+  const d = new Date(`${date}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
 function at(slug: string, id: string, date: string, time: string) {
   const m = method(slug, id);
   // All requested Christmas/January dates have Sweden at UTC+1.
