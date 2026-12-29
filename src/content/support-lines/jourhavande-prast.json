@@ -57,7 +57,13 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Ring 112 och be att få bli kopplad till jourhavande präst"
+      "note": "Ring 112 och be att få bli kopplad till jourhavande präst",
+      "schedule": {
+        "yearRound": {
+          "sourceUrl": "https://www.svenskakyrkan.se/jourhavandeprast",
+          "verifiedAt": "2026-12-29"
+        }
+      }
     },
     {
       "id": "chat",
@@ -79,7 +85,13 @@
           "close": "24:00",
           "timezone": "Europe/Stockholm"
         }
-      ]
+      ],
+      "schedule": {
+        "yearRound": {
+          "sourceUrl": "https://www.svenskakyrkan.se/jourhavandeprast",
+          "verifiedAt": "2026-12-29"
+        }
+      }
     },
     {
       "id": "digital-letter",
@@ -130,7 +142,7 @@
     "availabilityLabel": "Telefon: alla nätter 21-06. Chatt: alla kvällar 20-24"
   },
   "metadata": {
-    "lastVerified": "2026-11-28",
+    "lastVerified": "2026-12-29",
     "nextReview": "2027-05-28"
   }
 }

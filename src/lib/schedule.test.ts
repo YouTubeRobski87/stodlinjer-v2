@@ -174,3 +174,46 @@ test("Brottsofferjourens nyår: verifierad telefontid, inget påhittat kring den
   assert.equal(at("brottsofferjouren","phone","2027-01-02","10:00").tone,"unknown");
   assert.equal(at("brottsofferjouren","chat","2026-12-31","14:00").tone,"unknown");
 });
+test("nyårsfönstret: ingen grön indikator utan en egen verifierad uppgift", () => {
+  // Granskningen inför nyår 2026/2027: mellan 23 december och 6 januari får
+  // ingen kontaktväg visas som öppen eller "öppnar snart" om inte posten
+  // själv bär ett verifierat besked för dagen - ett datumundantag, en
+  // helgdagsregel eller ett uttryckligt besked om att tiderna gäller året om.
+  const dates: string[] = [];
+  for (let d = 23; d <= 31; d++) dates.push(`2026-12-${d}`);
+  for (let d = 1; d <= 6; d++) dates.push(`2027-01-0${d}`);
+  for (const d of records) for (const m of d.contactMethods) {
+    for (const date of dates) {
+      const tone = at(d.slug, m.id, date, "12:00").tone;
+      if (tone !== "open" && tone !== "soon") continue;
+      const schedule = m.schedule;
+      const covered = Boolean(schedule?.yearRound)
+        || Boolean(schedule?.exceptions?.some((p: { from: string; through: string }) => date >= p.from && date <= p.through))
+        || (isSwedishHoliday(date) && Boolean(schedule?.holidays));
+      assert.ok(covered, `${d.slug}/${m.id} ${date}: grön utan verifierat besked`);
+    }
+  }
+});
+test("dygnet runt-linjer bär nyårshelgen, var och en enligt sitt eget besked", () => {
+  // Varje rad är verifierad mot organisationens egen sida 2026-12-29.
+  const dates = ["2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03","2027-01-05","2027-01-06"];
+  const cases: [string, string, string, string][] = [
+    ["bris","phone","03:00","open"],
+    ["sjalvmordslinjen","chat","03:00","open"],
+    ["hjalplinjen","phone","03:00","open"],
+    ["anonyma-alkoholister","telejour","12:00","open"],
+    ["spes","phone","20:00","open"],
+    ["jourhavande-prast","phone","23:00","open"],
+    ["jourhavande-prast","chat","21:00","open"],
+    // Jourhavande präst är en nattjour: mitt på dagen visas den inte som öppen.
+    ["jourhavande-prast","phone","12:00","soon"],
+  ];
+  for (const [slug,id,time,expected] of cases) for (const date of dates) {
+    assert.equal(at(slug,id,date,time).tone,expected,`${slug}/${id} ${date} ${time}`);
+  }
+});
+test("Brottsofferjourens etikett säger samma sak som posten och källan", () => {
+  const label = records.find(d => d.slug === "brottsofferjouren").display.availabilityLabel;
+  assert.match(label, /Telefon: mån-fre 9-19/);
+  assert.equal(label.includes("ons-fre 9-17"), false, "etiketten motsade postens egna tider");
+});
