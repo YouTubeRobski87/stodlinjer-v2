@@ -87,6 +87,58 @@
             },
             "note": "Juni och juli: telefon vardagar, helger stängt enligt kontaktsidan."
           }
+        ],
+        "exceptions": [
+          {
+            "from": "2026-12-31",
+            "through": "2026-12-31",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "09:00",
+                "close": "15:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.brottsofferjouren.se/2026/12/21/stodlinjens-oppettider-under-jul-och-nyar/",
+              "verifiedAt": "2026-12-29"
+            },
+            "note": "Nyårsafton: stödlinjen 116 006 har öppet 09–15 enligt Brottsofferjourens besked om jul och nyår."
+          },
+          {
+            "from": "2027-01-01",
+            "through": "2027-01-01",
+            "hours": [
+              {
+                "days": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ],
+                "open": "09:00",
+                "close": "19:00",
+                "timezone": "Europe/Stockholm"
+              }
+            ],
+            "evidence": {
+              "sourceUrl": "https://www.brottsofferjouren.se/2026/12/21/stodlinjens-oppettider-under-jul-och-nyar/",
+              "verifiedAt": "2026-12-29"
+            },
+            "note": "Nyårsdagen: ordinarie tid 09–19. Endast julafton och nyårsafton avviker enligt samma besked."
+          }
         ]
       }
     },
@@ -183,7 +235,7 @@
     "availabilityLabel": "Telefon: mån-tis 9-19, ons-fre 9-17, helg 9-12 och 13-16. Chatt: mån-fre 9-16, helg 9-12 och 13-16"
   },
   "metadata": {
-    "lastVerified": "2026-11-28",
+    "lastVerified": "2026-12-29",
     "nextReview": "2027-05-28"
   }
 }

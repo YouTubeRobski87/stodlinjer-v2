@@ -52,6 +52,13 @@ try {
       await page.evaluate(() => window.dispatchEvent(new Event("pageshow")));
       assert.equal(await page.locator("[data-opening-status]").first().textContent(),"Stängt enligt schema",date);
     }
+    // Brottsofferjourens nyårstider: samma dokument, svensk väggklocka trots en webbläsare i Los Angeles.
+    await page.goto(`${origin}/stodlinjer/brottsofferjouren/`);
+    for (const [iso, expected] of [["2026-12-31T13:00:00Z","Öppet enligt schema"],["2026-12-31T14:30:00Z","Stängt enligt schema"],["2027-01-01T09:00:00Z","Öppet enligt schema"],["2027-01-01T18:30:00Z","Stängt enligt schema"]]) {
+      await page.clock.setSystemTime(new Date(iso));
+      await page.evaluate(() => window.dispatchEvent(new Event("pageshow")));
+      assert.equal(await page.locator("[data-opening-status]").first().textContent(), expected, iso);
+    }
     await page.goto(origin);
     const card = page.locator('[data-card][data-search*="jourhavande kompis"]').first();
     await card.locator("summary").click();

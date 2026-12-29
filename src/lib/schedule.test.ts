@@ -132,7 +132,7 @@ test("all 52 records: no mixed summer intervals, invalid timezone or hidden note
       }
     }
     for (const date of ["2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01"]) assert.ok(["open","soon","closed","unknown"].includes(at(d.slug,m.id,date,"12:00").tone));
-    for (const e of m.schedule?.exceptions ?? []) { assert.match(e.evidence.sourceUrl,/^https:\/\//);assert.equal(e.evidence.verifiedAt,"2026-12-21");assert.ok(e.from<=e.through); }
+    for (const e of m.schedule?.exceptions ?? []) { assert.match(e.evidence.sourceUrl,/^https:\/\//);assert.match(e.evidence.verifiedAt,/^\d{4}-\d{2}-\d{2}$/);assert.ok(e.evidence.verifiedAt>="2026-12-21","verifieringsdatum flyttas framåt, aldrig bakåt");assert.ok(e.from<=e.through); }
   }
 });
 test("ambiguity and unsupported timezone fail to unknown", () => {
@@ -161,4 +161,16 @@ test("next opening: names the day, crosses the week and stops at anything unveri
   const evidence = { sourceUrl: "https://example.test/", verifiedAt: "2026-12-21" };
   const closed = { exceptions: [{ from: "2026-11-13", through: "2026-11-13", hours: [], evidence, note: "Stängt." }] };
   assert.equal(next("2026-11-10T12:00:00Z", closed), "Öppnar tis 17/11 10:00 enligt schema", "hoppar över en tillfälligt stängd dag");
+});
+test("Brottsofferjourens nyår: verifierad telefontid, inget påhittat kring den", () => {
+  // Källa: brottsofferjouren.se, nyhet 21 december 2026, läst 29 december 2026.
+  // Nyårsafton 09–15, nyårsdagen ordinarie tid (fredag 09–19).
+  assert.equal(at("brottsofferjouren","phone","2026-12-31","08:30").tone,"soon");
+  assert.equal(at("brottsofferjouren","phone","2026-12-31","14:00").tone,"open");
+  assert.equal(at("brottsofferjouren","phone","2026-12-31","15:30").tone,"closed");
+  assert.equal(at("brottsofferjouren","phone","2027-01-01","10:00").tone,"open");
+  assert.equal(at("brottsofferjouren","phone","2027-01-01","19:30").tone,"closed");
+  // Dagar och kanaler utan egen verifierad uppgift får inte påstås vara öppna.
+  assert.equal(at("brottsofferjouren","phone","2027-01-02","10:00").tone,"unknown");
+  assert.equal(at("brottsofferjouren","chat","2026-12-31","14:00").tone,"unknown");
 });
