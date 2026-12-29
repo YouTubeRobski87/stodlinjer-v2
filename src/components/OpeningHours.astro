@@ -18,8 +18,12 @@ const formatDate = (d: string) => new Intl.DateTimeFormat("sv-SE", { timeZone: "
     <summary>Öppettider och avvikelser</summary>
     <p class="help">{message ? "Tillgänglig inkorg är inte samma sak som bemannat stöd." : "Tider i svensk tid (Europe/Stockholm). Öppet enligt schema garanterar inte ledig kö."}</p>
     <p class="help">Avvikande tider visas när de är verifierade. Annars är tillgängligheten osäker vid helger och årsskifte.</p>
+    {/* Är tiderna oklara hos källan upprepas varningen här inne, intill
+        listan. Ingen ska läsa ett klockslag utan att se att det inte är
+        bekräftat. */}
+    {schedule?.uncertainty && <p class="caution" data-uncertain-hours>{schedule.uncertainty}</p>}
     {entries.length > 0 ? <>
-      <p class="heading">Ordinarie tider</p>
+      <p class="heading">{schedule?.uncertainty ? "Tider som källan anger, ej bekräftade" : "Ordinarie tider"}</p>
       <dl>{detailHours(entries).map(row => <div class="row"><dt>{row.dayRange}</dt><dd>{row.time}</dd></div>)}</dl>
       {closedDays(entries) && <p class="help">Ordinarie stängt: {closedDays(entries)}.</p>}
     </> : <p class="help">Fasta öppettider saknas. Kontrollera verksamhetens webbplats.</p>}

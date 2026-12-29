@@ -179,20 +179,41 @@ test("nyårsfönstret: ingen grön indikator utan en egen verifierad uppgift", (
   // ingen kontaktväg visas som öppen eller "öppnar snart" om inte posten
   // själv bär ett verifierat besked för dagen - ett datumundantag, en
   // helgdagsregel eller ett uttryckligt besked om att tiderna gäller året om.
+  // Hela dygnet prövas, inte bara mitt på dagen, och varje öppnings- och
+  // stängningsklockslag i posten prövas på minuten samt minuten före och efter.
   const dates: string[] = [];
   for (let d = 23; d <= 31; d++) dates.push(`2026-12-${d}`);
   for (let d = 1; d <= 6; d++) dates.push(`2027-01-0${d}`);
+  const clock = (minute: number) =>
+    `${String(Math.floor(minute / 60) % 24).padStart(2, "0")}:${String(minute % 60).padStart(2, "0")}`;
+  let probes = 0;
   for (const d of records) for (const m of d.contactMethods) {
-    for (const date of dates) {
-      const tone = at(d.slug, m.id, date, "12:00").tone;
+    const schedule = m.schedule;
+    const sets: Hours[][] = [
+      m.openingHours ?? [],
+      ...(schedule?.seasons ?? []).map((p: { hours: Hours[] }) => p.hours),
+      ...(schedule?.exceptions ?? []).map((p: { hours: Hours[] | null }) => p.hours ?? []),
+      schedule?.holidays?.hours ?? [],
+    ];
+    const minutes = new Set<number>();
+    for (let t = 0; t < 1440; t += 30) minutes.add(t);
+    for (const set of sets) for (const h of set) for (const edge of [h.open, h.close]) {
+      const m0 = Number(edge.slice(0, 2)) * 60 + Number(edge.slice(3));
+      for (const delta of [-1, 0, 1]) minutes.add((m0 + delta + 1440) % 1440);
+    }
+    for (const date of dates) for (const minute of [...minutes].sort((a, b) => a - b)) {
+      probes++;
+      const tone = at(d.slug, m.id, date, clock(minute)).tone;
       if (tone !== "open" && tone !== "soon") continue;
-      const schedule = m.schedule;
       const covered = Boolean(schedule?.yearRound)
         || Boolean(schedule?.exceptions?.some((p: { from: string; through: string }) => date >= p.from && date <= p.through))
-        || (isSwedishHoliday(date) && Boolean(schedule?.holidays));
-      assert.ok(covered, `${d.slug}/${m.id} ${date}: grön utan verifierat besked`);
+        || (isSwedishHoliday(date) && Boolean(schedule?.holidays))
+        // Ett dygn som öppnar kvällen innan kan spilla över på en verifierad dag.
+        || Boolean(schedule?.exceptions?.some((p: { from: string; through: string }) => shiftDate(date, -1) >= p.from && shiftDate(date, -1) <= p.through));
+      assert.ok(covered, `${d.slug}/${m.id} ${date} ${clock(minute)}: grön utan verifierat besked`);
     }
   }
+  assert.ok(probes > 100000, `för få kontroller: ${probes}`);
 });
 test("dygnet runt-linjer bär nyårshelgen, var och en enligt sitt eget besked", () => {
   // Varje rad är verifierad mot organisationens egen sida 2026-12-29.
@@ -216,4 +237,41 @@ test("Brottsofferjourens etikett säger samma sak som posten och källan", () =>
   const label = records.find(d => d.slug === "brottsofferjouren").display.availabilityLabel;
   assert.match(label, /Telefon: mån-fre 9-19/);
   assert.equal(label.includes("ons-fre 9-17"), false, "etiketten motsade postens egna tider");
+});
+
+test("akutnumren bär helgen enligt sina egna besked", () => {
+  // Kompletteringen 2026-12-29: fyra nummer som enligt sina egna sidor svarar
+  // dygnet runt årets alla dagar. Prövas på nyårsafton, nyårsdagen och
+  // trettondagen, på tider då ingen vardagsjour svarar.
+  const table: [string, string, string, string][] = [
+    ["kvinnofridslinjen", "phone", "2027-01-01", "04:00"],
+    ["kvinnofridslinjen", "phone", "2026-12-31", "23:30"],
+    ["giftinformationscentralen", "acute-phone", "2027-01-01", "03:00"],
+    ["giftinformationscentralen", "less-urgent-phone", "2027-01-06", "02:00"],
+    ["112-sos-alarm", "phone", "2027-01-01", "00:30"],
+    ["1177-vardguiden", "phone", "2027-01-01", "05:00"],
+  ];
+  for (const [slug, id, date, time] of table) {
+    assert.equal(at(slug, id, date, time).tone, "open", `${slug}/${id} ${date} ${time}`);
+  }
+  // Förebyggande frågor är kontorstid och har inget helgbesked. Den vägen ska
+  // förbli obekräftad - inte ärva dygnet runt-beskedet från akutnumret.
+  assert.equal(at("giftinformationscentralen", "general-questions-phone", "2027-01-01", "12:00").tone, "unknown");
+});
+
+test("oklara tider påstås inte i en statisk etikett", () => {
+  // SPES chattider skiljer sig mellan källans egna sidor. Då får etiketten på
+  // postens kort inte ange ett klockslag för den kanalen som om det vore känt.
+  for (const d of records) {
+    const uncertain = d.contactMethods.filter((m: { schedule?: Schedule }) => m.schedule?.uncertainty);
+    if (uncertain.length === 0) continue;
+    const label = d.display?.availabilityLabel;
+    if (!label) continue;
+    for (const m of uncertain) {
+      const channel = m.channel === "chat" ? "Chatt" : m.channel === "phone" ? "Telefon" : null;
+      if (!channel) continue;
+      const claim = new RegExp(`${channel}:[^.]*\\d`, "i");
+      assert.ok(!claim.test(label), `${d.slug}: etiketten anger tider för ${m.channel} trots att de är oklara: ${label}`);
+    }
+  }
 });
