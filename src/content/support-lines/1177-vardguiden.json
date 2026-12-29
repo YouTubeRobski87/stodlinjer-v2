@@ -42,7 +42,13 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Kostar som ett vanligt telefonsamtal. Vid livshotande tillstånd, ring 112."
+      "note": "Kostar som ett vanligt telefonsamtal. Vid livshotande tillstånd, ring 112.",
+      "schedule": {
+        "yearRound": {
+          "sourceUrl": "https://mellanarkiv-offentlig.vgregion.se/alfresco/s/archive/stream/public/v1/source/available/sofia/osn11757-1980785390-157/native/Uppdrag%202025-2027%20till%20styrelsen%20f%C3%B6r%20Regionh%C3%A4lsan.PDF",
+          "verifiedAt": "2026-12-29"
+        }
+      }
     },
     {
       "id": "phone-abroad",
@@ -86,7 +92,7 @@
     "availabilityLabel": "Sjukvårdsrådgivning dygnet runt. Inte en specialiserad stödlinje"
   },
   "metadata": {
-    "lastVerified": "2026-11-28",
+    "lastVerified": "2026-12-29",
     "nextReview": "2027-05-28",
     "resourceKind": "governmental_public_service",
     "supportLine": false

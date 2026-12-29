@@ -59,6 +59,19 @@ try {
       await page.evaluate(() => window.dispatchEvent(new Event("pageshow")));
       assert.equal(await page.locator("[data-opening-status]").first().textContent(), expected, iso);
     }
+    // SPES chattider skiljer sig mellan källans egna sidor. Sidan får inte
+    // påstå dem, varken i etiketten eller i tidslistan utan varning.
+    await page.goto(`${origin}/stodlinjer/spes/`);
+    const spesText = await page.locator("main").innerText();
+    assert.ok(!/Chatt:\s*ons och sön/i.test(spesText), "SPES-etiketten påstår chattider");
+    assert.ok(/inte bekräftade|Kontrollera aktuella tider/i.test(spesText), "SPES saknar varning om oklara chattider");
+    // Varningen ska också stå inne i den ihopfällda listan, intill klockslagen.
+    const chatHours = page.locator(".opening-hours").filter({ has: page.locator("[data-uncertain-hours]") }).first();
+    await chatHours.locator("summary").click();
+    const caution = chatHours.locator("[data-uncertain-hours]");
+    await caution.waitFor({ state: "visible" });
+    assert.match(await caution.innerText(), /SPES anger/, "varningen i listan saknar källans ord");
+    assert.match(await chatHours.locator(".heading").first().innerText(), /ej bekräftade/, "tidslistan rubriceras som bekräftad");
     await page.goto(origin);
     const card = page.locator('[data-card][data-search*="jourhavande kompis"]').first();
     await card.locator("summary").click();

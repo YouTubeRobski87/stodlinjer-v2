@@ -44,7 +44,13 @@
           "timezone": "Europe/Stockholm"
         }
       ],
-      "note": "Ring endast vid akuta nödsituationer som kräver omedelbar hjälp"
+      "note": "Ring endast vid akuta nödsituationer som kräver omedelbar hjälp",
+      "schedule": {
+        "yearRound": {
+          "sourceUrl": "https://www.sosalarm.se/karriar/",
+          "verifiedAt": "2026-12-29"
+        }
+      }
     },
     {
       "id": "website",
@@ -81,7 +87,7 @@
     "availabilityLabel": "Nödnummer dygnet runt. Endast vid akut fara"
   },
   "metadata": {
-    "lastVerified": "2026-11-28",
+    "lastVerified": "2026-12-29",
     "nextReview": "2027-05-28",
     "resourceKind": "emergency_public_service",
     "supportLine": false
