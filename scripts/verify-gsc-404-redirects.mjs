@@ -1,42 +1,18 @@
 const baseUrl = process.env.BASE_URL ?? "http://localhost:4321";
 const canonicalOrigin = "https://www.stodlinjer.se";
 
-const redirects = {
-  "/sidor/cookiepolicy": "/cookiepolicy/",
-  "/artiklar/fakta-myter/myten-man-kan-inte-vara-valdsutsatta-sanningen-om-vald-i-nara-relationer": "/artiklar/mans-halsa/man-som-utsatts-for-vald-i-nara-relationer/",
-  "/artiklar/rattigheter-skydd/mina-rattigheter-pa-jobbet-nar-jag-mar-psykiskt-daligt": "/artiklar/rattigheter-och-stod/sjukskriven-men-ifragasatt/",
-  "/artiklar/faq/sparas-samtalet-nagonstans-efterat": "/integritetspolicy/",
-  "/artiklar/rattigheter-skydd/vad-hander-egentligen-nar-jag-gor-en-orosanmalan": "/artiklar/rattigheter-och-stod/orosanmalan-dina-rattigheter/",
-  "/artiklar/handlingsguider/hur-hjalper-jag-nagon-nar-orden-kanns-svara": "/artiklar/att-vara-anhorig/att-stotta-utan-att-fixa/",
-  "/artiklar/handlingsguider/hur-du-forbereder-dig-infor-svara-samtal-checklista-och-mall": "/artiklar/att-vara-anhorig/att-stotta-utan-att-fixa/",
-  "/artiklar/handlingsguider/trygghetsplan-vid-oro-eller-kris-mall-och-steg-for-steg": "/artiklar/akut-och-kris/trygghetsplan-vid-kris/",
-  "/samlingar/faq": "/artiklar/",
-  "/artiklar/fordjupning/krisreaktioner-vad-hander-i-din-kropp-och-hur-du-atertar-kontrollen": "/artiklar/akut-och-kris/dagarna-efter-en-kris/",
-  "/artiklar/handlingsguider/stop-tekniken-sa-anvander-du-den-i-akuta-kanslostormar": "/artiklar/verktyg-och-sjalvhjalp/jordning-nar-du-tappar-fotfastet/",
-  "/artiklar/rattigheter-skydd/vad-socialtjansten-maste-gora-nar-nagon-riskerar-att-bli-eller-redan-ar-hemlos": "/artiklar/rattigheter-och-stod/hemlos-utan-att-synas/",
-  "/artiklar/rattigheter-skydd/vad-har-jag-ratt-till-fran-socialtjansten-nar-jag-inte-har-nagonstans-att-bo": "/artiklar/rattigheter-och-stod/hemlos-utan-att-synas/",
-  "/artiklar/rattigheter-skydd/nar-jag-inte-orkar-sjalv-kan-nagon-hjalpa-mig-i-kontakt-med-socialtjansten": "/artiklar/rattigheter-och-stod/personligt-ombud/",
-  "/artiklar/rattigheter-skydd/kontaktforbud-skyddat-boende-och-skyddade-personuppgifter-sa-funkar-det": "/artiklar/rattigheter-och-stod/kontaktforbud-och-skyddat-boende/",
-  "/artiklar/fordjupning/varfor-det-kanns-som-att-du-ar-en-borda-och-hur-du-vet-att-du-inte-ar-det": "/artiklar/forsta-ditt-maende/kanslan-av-att-vara-en-borda/",
-  "/artiklar/samtalsstod/vad-gor-man-nar-nagon-inte-respekterar-ens-granser": "/artiklar/verktyg-och-sjalvhjalp/att-satta-granser-utan-skuld/",
-  "/artiklar/samtalsstod/vad-sager-jag-till-mig-sjalv-nar-skammen-over-att-ma-daligt-kommer": "/artiklar/forsta-ditt-maende/tankar-du-skams-over/",
-  "/artiklar/fakta-myter/myt-att-soka-hjalp-ar-ett-tecken-pa-svaghet": "/artiklar/rattigheter-och-stod/att-be-om-hjalp-nar-stoltheten-star-i-vagen/",
-  "/nar-en-van-mar-daligt": "/artiklar/att-vara-anhorig/nar-nagon-du-alskar-mar-daligt/",
-  "/stodkompassen-": "/chatt/",
-  "/artiklar/fordjupning/nar-ska-jag-ringa-90101": "/stodlinjer/sjalvmordslinjen/",
-  "/www.1177.se": "/stodlinjer/1177-vardguiden/",
-};
+import redirects from "../src/data/legacyRedirects.json" with { type: "json" };
 
 for (const [oldPath, newPath] of Object.entries(redirects)) {
   for (const suffix of ["", "/"]) {
     const response = await fetch(`${baseUrl}${oldPath}${suffix}?legacy=1`, { redirect: "manual" });
     const expectedLocation = `${canonicalOrigin}${newPath}`;
     if (response.status !== 301 || response.headers.get("location") !== expectedLocation) {
-      throw new Error(`${oldPath}${suffix}: expected 301 to ${expectedLocation}`);
+      throw new Error(`${oldPath}${suffix}: expected 301 to ${expectedLocation}, received ${response.status} to ${response.headers.get("location")}`);
     }
   }
 
-  const destination = await fetch(`${baseUrl}${newPath}`);
+  const destination = await fetch(`${baseUrl}${newPath}`, { redirect: "manual" });
   if (destination.status !== 200) throw new Error(`${newPath}: expected 200`);
 }
 
@@ -65,4 +41,11 @@ if (rfslChat.status !== 301 || rfslChat.headers.get("location") !== "/stodlinjer
   throw new Error("/stodlinjer/rfsl-ungdoms-stodchatt/: redirect changed");
 }
 
-console.log(`Verified ${Object.keys(redirects).length} GSC redirects, technical 410s, and unaffected routes.`);
+for (const path of ["/artiklar/samtalsstod/unknown-seo-fixture/", "/artiklar/faq/kostar-det-nagot-att-ringa/"]) {
+  const response = await fetch(`${baseUrl}${path}`, { redirect: "manual" });
+  if (response.status !== 404 || response.headers.has("location")) throw new Error(`${path}: an unknown article must remain 404`);
+  const html = await response.text();
+  if (!/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(html)) throw new Error(`${path}: missing noindex`);
+}
+
+console.log(`Verified ${Object.keys(redirects).length} legacy redirects with and without trailing slash, technical 410s, and unaffected routes.`);

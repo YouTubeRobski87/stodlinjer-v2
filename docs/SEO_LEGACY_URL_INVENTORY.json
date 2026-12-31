@@ -1,0 +1,909 @@
+{
+  "sourceRepository": "YouTubeRobski87/stodlinjer",
+  "sourceCommit": "5149cac60cc84474d8217353f66c581d59904148",
+  "sourceTree": "c7f5cbfa81240019e1250a65c500a16543c28381",
+  "applicationBaseline": "b7d29c109291ceac7527690a7d7b49a1fc365c31",
+  "scope": "96 src/artiklar Markdown files; 58 root copies add no unique URLs; v2 article history adds no removed paths",
+  "articles": [
+    {
+      "path": "/artiklar/fakta-myter/stress-vs-angest-skillnader-och-likheter-i-kropp-och-sinne/",
+      "source": "src/artiklar/fakta-myter/2025-11-02-stress-vs-angest-skillnader-och-likheter-i-kropp-och-sinne.md",
+      "title": "Stress vs. Ångest – Skillnader och Likheter i Kropp och Sinne",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myt-barn-forstar-inte-sant-har/",
+      "source": "src/artiklar/fakta-myter/2025-11-05-myt-barn-forstar-inte-sant-har.md",
+      "title": "Myten ”Barn förstår inte sånt här.” – Sanningen om Barns Känslighet",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myt-vald-sker-bara-i-vissa-relationer/",
+      "source": "src/artiklar/fakta-myter/2025-11-06-myt-vald-sker-bara-i-vissa-relationer.md",
+      "title": "Myten ”Våld sker bara i vissa typer av relationer.” – Sanningen om Våldets Verkliga Omfång",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myt-att-soka-hjalp-ar-ett-tecken-pa-svaghet/",
+      "source": "src/artiklar/fakta-myter/2025-11-07-myt-att-soka-hjalp-ar-ett-tecken-pa-svaghet.md",
+      "title": "Myten ”Att söka hjälp är ett tecken på svaghet.” – Sanningen om Aktiv Styrka",
+      "target": "/artiklar/rattigheter-och-stod/att-be-om-hjalp-nar-stoltheten-star-i-vagen/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/rattigheter-och-stod/att-be-om-hjalp-nar-stoltheten-star-i-vagen/"
+    },
+    {
+      "path": "/artiklar/fakta-myter/myt-det-ar-meningslost-att-hjalpa-nagon-som-inte-vill-ha-hjalp/",
+      "source": "src/artiklar/fakta-myter/2025-11-08-myt-det-ar-meningslost-att-hjalpa-nagon-som-inte-vill-ha-hjalp.md",
+      "title": "Myten ”Det är meningslöst att hjälpa någon som inte ‘vill bli hjälpt’.”",
+      "target": "/artiklar/att-vara-anhorig/att-inte-kunna-radda-nagon/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myt-man-maste-vara-tillrackligt-dalig-for-att-ringa-en-stodlinje/",
+      "source": "src/artiklar/fakta-myter/2025-11-09-myt-man-maste-vara-tillrackligt-dalig-for-att-ringa-en-stodlinje.md",
+      "title": "Myten ”Man måste vara ‘tillräckligt dålig’ för att ringa en stödlinje.”",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myt-att-prata-om-sjalvmord-gor-det-varre/",
+      "source": "src/artiklar/fakta-myter/2025-11-17-myt-att-prata-om-sjalvmord-gor-det-varre.md",
+      "title": "Myten ”Att prata om självmord gör det värre” – Sanningen som Räddar Liv",
+      "target": "/artiklar/akut-och-kris/nar-nagon-sager-att-de-inte-orkar-mer/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myten-psykiskt-vald-ar-inte-lika-allvarligt-sanningen-om-osynliga-sar/",
+      "source": "src/artiklar/fakta-myter/2025-11-25-myten-psykiskt-vald-ar-inte-lika-allvarligt-sanningen-om-osynliga-sar.md",
+      "title": "Myten att psykiskt våld inte är lika allvarligt - Sanningen om osynliga sår",
+      "target": "/artiklar/rattigheter-och-stod/psykiskt-vald/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myten-naturliga-droger-ar-ofarliga-sanningen-om-cannabis-kratom-och-andra-substanser/",
+      "source": "src/artiklar/fakta-myter/2025-11-28-myten-naturliga-droger-ar-ofarliga-sanningen-om-cannabis-kratom-och-andra-substanser.md",
+      "title": "Myten att naturliga droger är ofarliga - Sanningen om cannabis, kratom och andra substanser",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myten-man-kan-inte-vara-valdsutsatta-sanningen-om-vald-i-nara-relationer/",
+      "source": "src/artiklar/fakta-myter/2025-12-04-myten-man-kan-inte-vara-valdsutsatta-sanningen-om-vald-i-nara-relationer.md",
+      "title": "Myten att män inte kan vara våldsutsatta - Sanningen om våld i nära relationer",
+      "target": "/artiklar/mans-halsa/man-som-utsatts-for-vald-i-nara-relationer/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/mans-halsa/man-som-utsatts-for-vald-i-nara-relationer/"
+    },
+    {
+      "path": "/artiklar/fakta-myter/myten-missbruk-ar-ett-val-sanningen-om-beroende-och-hjarnan/",
+      "source": "src/artiklar/fakta-myter/2025-12-05-myten-missbruk-ar-ett-val-sanningen-om-beroende-och-hjarnan.md",
+      "title": "Myten att missbruk är ett val - Sanningen om beroende och hjärnan",
+      "target": "/artiklar/beroende-och-missbruk/myten-om-missbrukaren/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fakta-myter/myten-att-man-inte-ska-fraga-om-sjalvmord-sanningen-om-att-vaga-fraga/",
+      "source": "src/artiklar/fakta-myter/2025-12-06-myten-att-man-inte-ska-fraga-om-sjalvmord-sanningen-om-att-vaga-fraga.md",
+      "title": "Myten att man inte ska fråga om självmord - Sanningen om att våga fråga",
+      "target": "/artiklar/akut-och-kris/nar-nagon-sager-att-de-inte-orkar-mer/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/ar-stodlinjerna-professionella-eller-volontarer/",
+      "source": "src/artiklar/faq/2025-11-02-ar-stodlinjerna-professionella-eller-volontarer.md",
+      "title": "Är stödlinjerna professionella eller volontärer?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/vad-hander-om-jag-inte-vagar-prata/",
+      "source": "src/artiklar/faq/2025-11-10-vad-hander-om-jag-inte-vagar-prata.md",
+      "title": "Vad händer om jag inte vågar prata? (tystnadsrätten i samtal)",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/kostar-det-nagot-att-ringa/",
+      "source": "src/artiklar/faq/2025-11-11-kostar-det-nagot-att-ringa.md",
+      "title": "Kostar det något att ringa?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/kan-jag-ringa-om-jag-bara-ar-lite-orolig/",
+      "source": "src/artiklar/faq/2025-11-12-kan-jag-ringa-om-jag-bara-ar-lite-orolig.md",
+      "title": "Kan jag ringa om jag bara är ”lite” orolig?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/kan-jag-ringa-anonymt-aven-om-jag-pratar-om-brott/",
+      "source": "src/artiklar/faq/2025-11-13-kan-jag-ringa-anonymt-aven-om-jag-pratar-om-brott.md",
+      "title": "Kan jag ringa anonymt om brott, hot eller våld?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/varfor-natten-ar-jobbigast-neurobiologin-bakom-morkrets-forstarkning-av-kanslor/",
+      "source": "src/artiklar/faq/2025-11-13-varfor-natten-ar-jobbigast-neurobiologin-bakom-morkrets-forstarkning-av-kanslor.md",
+      "title": "Varför natten är jobbigast - Neurobiologin bakom mörkrets förstärkning av känslor",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/nar-tankarna-snurrar-pa-natten/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/vad-hander-om-jag-borjar-grata-under-samtalet/",
+      "source": "src/artiklar/faq/2025-11-14-vad-hander-om-jag-borjar-grata-under-samtalet.md",
+      "title": "Vad händer om jag börjar gråta under samtalet?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/kan-jag-ringa-for-nagon-annans-skull/",
+      "source": "src/artiklar/faq/2025-11-15-kan-jag-ringa-for-nagon-annans-skull.md",
+      "title": "Kan jag ringa för någon annans skull?",
+      "target": "/artiklar/att-vara-anhorig/din-egen-ratt-till-stod/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/kan-jag-ringa-fast-jag-inte-vet-vad-jag-ska-saga/",
+      "source": "src/artiklar/faq/2025-11-16-kan-jag-ringa-fast-jag-inte-vet-vad-jag-ska-saga.md",
+      "title": "Kan jag ringa fast jag inte vet vad jag ska säga?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/ser-stodlinjen-mitt-nummer/",
+      "source": "src/artiklar/faq/2025-11-18-ser-stodlinjen-mitt-nummer.md",
+      "title": "Ser stödlinjen mitt nummer?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/vad-hander-efter-att-jag-lagt-pa/",
+      "source": "src/artiklar/faq/2025-11-19-vad-hander-efter-att-jag-lagt-pa.md",
+      "title": "Vad händer efter att jag lagt på?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/vilken-stodlinje-ska-jag-ringa-om-jag-inte-vet-vad-jag-kanner/",
+      "source": "src/artiklar/faq/2025-11-23-vilken-stodlinje-ska-jag-ringa-om-jag-inte-vet-vad-jag-kanner.md",
+      "title": "Vilken stödlinje ska jag ringa om jag inte vet vad jag känner?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/kan-stodlinjen-kontakta-polisen-utan-att-jag-vet-om-det/",
+      "source": "src/artiklar/faq/2025-12-01-kan-stodlinjen-kontakta-polisen-utan-att-jag-vet-om-det.md",
+      "title": "Kan stödlinjen kontakta polisen utan att jag vet om det?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/finns-det-en-grans-for-hur-manga-ganger-jag-far-ringa/",
+      "source": "src/artiklar/faq/2025-12-02-finns-det-en-grans-for-hur-manga-ganger-jag-far-ringa.md",
+      "title": "Finns det en gräns för hur många gånger jag får ringa?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/hur-lange-far-jag-prata-finns-det-en-tidsgrans/",
+      "source": "src/artiklar/faq/2025-12-02-hur-lange-far-jag-prata-finns-det-en-tidsgrans.md",
+      "title": "Hur länge får jag prata – finns det en tidsgräns?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/sparas-samtalet-nagonstans-efterat/",
+      "source": "src/artiklar/faq/2025-12-03-sparas-samtalet-nagonstans-efterat.md",
+      "title": "Sparas samtalet någonstans efteråt?",
+      "target": "/integritetspolicy/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/integritetspolicy/"
+    },
+    {
+      "path": "/artiklar/faq/maste-jag-beratta-mitt-namn-nar-jag-ringer/",
+      "source": "src/artiklar/faq/2025-12-04-maste-jag-beratta-mitt-namn-nar-jag-ringer.md",
+      "title": "Måste jag berätta mitt namn när jag ringer?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/kan-de-som-svarar-se-mitt-nummer/",
+      "source": "src/artiklar/faq/2025-12-05-kan-de-som-svarar-se-mitt-nummer.md",
+      "title": "Kan de som svarar se mitt nummer?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/kan-mina-foraldrar-fa-reda-pa-att-jag-ringt-om-jag-ar-under-18/",
+      "source": "src/artiklar/faq/2025-12-06-kan-mina-foraldrar-fa-reda-pa-att-jag-ringt-om-jag-ar-under-18.md",
+      "title": "Kan mina föräldrar få reda på att jag ringt om jag är under 18?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/faq/ar-samtalen-anonyma-nar-du-soker-stod/",
+      "source": "src/artiklar/faq/2026-06-04-ar-samtalen-anonyma-nar-du-soker-stod.md",
+      "title": "Är Samtalen anonyma när jag söker stöd?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/krisreaktioner-vad-hander-i-din-kropp-och-hur-du-atertar-kontrollen/",
+      "source": "src/artiklar/fordjupning/2025-11-01-krisreaktioner-vad-hander-i-din-kropp-och-hur-du-atertar-kontrollen.md",
+      "title": "Krisreaktioner: vad händer i kroppen och hur får du tillbaka kontrollen?",
+      "target": "/artiklar/akut-och-kris/dagarna-efter-en-kris/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/akut-och-kris/dagarna-efter-en-kris/"
+    },
+    {
+      "path": "/artiklar/fordjupning/varfor-tystnaden-skadar-de-psykologiska-barriarerna-mot-att-be-om-hjalp/",
+      "source": "src/artiklar/fordjupning/2025-11-03-varfor-tystnaden-skadar-de-psykologiska-barriarerna-mot-att-be-om-hjalp.md",
+      "title": "Varför Tystnaden Skadar - De Psykologiska Barriärerna mot Att Be om Hjälp",
+      "target": "/artiklar/rattigheter-och-stod/att-be-om-hjalp-nar-stoltheten-star-i-vagen/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/valdets-cykel-hur-kontroll-och-hopp-skapar-normalisering/",
+      "source": "src/artiklar/fordjupning/2025-11-04-valdets-cykel-hur-kontroll-och-hopp-skapar-normalisering.md",
+      "title": "Våldets Cykel - Hur Kontroll och Hopp Skapar Normalisering",
+      "target": "/artiklar/kvinnors-halsa/varfor-lamnar-man-inte-bara/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/varfor-lamnar-man-inte-bara-psykologin-bakom-att-stanna/",
+      "source": "src/artiklar/fordjupning/2025-11-05-varfor-lamnar-man-inte-bara-psykologin-bakom-att-stanna.md",
+      "title": "Varför lämnar man inte bara? Psykologin bakom att stanna",
+      "target": "/artiklar/kvinnors-halsa/varfor-lamnar-man-inte-bara/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/vad-ar-beroende-hjarnans-beloningssystem-och-vagen-till-kontrollforlust/",
+      "source": "src/artiklar/fordjupning/2025-11-06-vad-ar-beroende-hjarnans-beloningssystem-och-vagen-till-kontrollforlust.md",
+      "title": "Vad är Beroende? Hjärnans Belöningssystem och Vägen till Kontrollförlust",
+      "target": "/artiklar/beroende-och-missbruk/ar-jag-beroende/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/fran-risk-till-beroende-att-forsta-stegen-i-problematiskt-substansbruk/",
+      "source": "src/artiklar/fordjupning/2025-11-07-fran-risk-till-beroende-att-forsta-stegen-i-problematiskt-substansbruk.md",
+      "title": "Från risk till beroende - Att förstå stegen i problematiskt substansbruk",
+      "target": "/artiklar/beroende-och-missbruk/ar-jag-beroende/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/empatins-anatomi-sa-fungerar-formagan-att-kanna-med-andra/",
+      "source": "src/artiklar/fordjupning/2025-11-08-empatins-anatomi-sa-fungerar-formagan-att-kanna-med-andra.md",
+      "title": "Empatins anatomi - Så fungerar förmågan att känna med andra och varför den tystnar vid utmattning",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/trygghet-anknytning-och-hjarnans-resiliens-varfor-relationer-ar-en-biologisk-nodvandighet/",
+      "source": "src/artiklar/fordjupning/2025-11-11-trygghet-anknytning-och-hjarnans-resiliens-varfor-relationer-ar-en-biologisk-nodvandighet.md",
+      "title": "Trygghet, Anknytning och Hjärnans Resiliens - Varför relationer är en biologisk nödvändighet",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/det-traumatiserade-nervsystemet-en-guide-till-fight-flight-freeze-och-fawn/",
+      "source": "src/artiklar/fordjupning/2025-11-12-det-traumatiserade-nervsystemet-en-guide-till-fight-flight-freeze-och-fawn.md",
+      "title": "Det traumatiserade nervsystemet - En guide till Fight, Flight, Freeze och Fawn",
+      "target": "/artiklar/forsta-ditt-maende/fight-flight-freeze-fawn/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/ensamhetens-fysiologi-hur-hjarnan-reagerar-pa-brist-pa-social-anknytning/",
+      "source": "src/artiklar/fordjupning/2025-11-14-ensamhetens-fysiologi-hur-hjarnan-reagerar-pa-brist-pa-social-anknytning.md",
+      "title": "Ensamhetens Fysiologi - Hur hjärnan reagerar på brist på social anknytning",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/nar-livet-blir-for-mycket-krisfysiologi-kroppens-reaktion-pa-kronisk-stress/",
+      "source": "src/artiklar/fordjupning/2025-11-15-nar-livet-blir-for-mycket-krisfysiologi-kroppens-reaktion-pa-kronisk-stress.md",
+      "title": "När livet blir för mycket - Krisfysiologi – kroppens reaktion på kronisk stress",
+      "target": "/artiklar/forsta-ditt-maende/ar-jag-stressad-eller-utbrand/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/varfor-skam-ar-en-central-del-av-beroende-och-hur-man-bryter-den/",
+      "source": "src/artiklar/fordjupning/2025-11-17-varfor-skam-ar-en-central-del-av-beroende-och-hur-man-bryter-den.md",
+      "title": "Varför skam är en central del av beroende – och hur man bryter den",
+      "target": "/artiklar/beroende-och-missbruk/myten-om-missbrukaren/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/ensamhetens-psykologi-varfor-det-gor-sa-ont-och-dess-funktion-som-varningssignal/",
+      "source": "src/artiklar/fordjupning/2025-11-18-ensamhetens-psykologi-varfor-det-gor-sa-ont-och-dess-funktion-som-varningssignal.md",
+      "title": "Ensamhetens psykologi - Varför det gör så ont och dess funktion som varningssignal",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/nar-ansvar-blir-for-mycket-att-satta-granser-utan-att-overge/",
+      "source": "src/artiklar/fordjupning/2025-11-19-nar-ansvar-blir-for-mycket-att-satta-granser-utan-att-overge.md",
+      "title": "När ansvar blir för mycket - Att sätta gränser utan att överge",
+      "target": "/artiklar/att-vara-anhorig/nar-du-maste-dra-en-grans/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/fordjupning/varfor-det-kanns-som-att-du-ar-en-borda-och-hur-du-vet-att-du-inte-ar-det/",
+      "source": "src/artiklar/fordjupning/2025-11-20-varfor-det-kanns-som-att-du-ar-en-borda-och-hur-du-vet-att-du-inte-ar-det.md",
+      "title": "Varför det känns som att du är en börda – och hur du vet att du inte är det",
+      "target": "/artiklar/forsta-ditt-maende/kanslan-av-att-vara-en-borda/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/forsta-ditt-maende/kanslan-av-att-vara-en-borda/"
+    },
+    {
+      "path": "/artiklar/fordjupning/bortom-ytan-tecken-pa-att-nagon-kampar-synliga-subtila-och-neurobiologiska-signaler/",
+      "source": "src/artiklar/fordjupning/2025-11-21-bortom-ytan-tecken-pa-att-nagon-kampar-synliga-subtila-och-neurobiologiska-signaler.md",
+      "title": "Bortom ytan - Tecken på att någon kämpar (Synliga, Subtila och Neurobiologiska Signaler)",
+      "target": "/artiklar/att-vara-anhorig/nar-nagon-du-alskar-mar-daligt/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/nar-ensamheten-far-dagarna-att-flyta-ihop/",
+      "source": "src/artiklar/handlingsguider/2025-11-01-nar-ensamheten-far-dagarna-att-flyta-ihop.md",
+      "title": "Hur gör jag när jag är ensam och dagarna flyter ihop?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/nar-jag-misstanker-att-nagon-utsatts-for-vald/",
+      "source": "src/artiklar/handlingsguider/2025-11-03-nar-jag-misstanker-att-nagon-utsatts-for-vald.md",
+      "title": "Hur gör jag när jag misstänker att någon är utsatt för våld?",
+      "target": "/artiklar/att-vara-anhorig/nar-jag-misstanker-vald/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/hur-hjalper-jag-nagon-nar-orden-kanns-svara/",
+      "source": "src/artiklar/handlingsguider/2025-11-04-hur-hjalper-jag-nagon-nar-orden-kanns-svara.md",
+      "title": "Hur gör jag när jag vill hjälpa någon som mår dåligt men inte vet vad jag ska säga?",
+      "target": "/artiklar/att-vara-anhorig/att-stotta-utan-att-fixa/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/att-vara-anhorig/att-stotta-utan-att-fixa/"
+    },
+    {
+      "path": "/artiklar/handlingsguider/handbok-for-svara-samtal-konsten-att-forbereda-sig-for-kansliga-amnen/",
+      "source": "src/artiklar/handlingsguider/2025-11-09-handbok-for-svara-samtal-konsten-att-forbereda-sig-for-kansliga-amnen.md",
+      "title": "Handbok för svåra samtal - Konsten att förbereda sig för känsliga ämnen",
+      "target": "/artiklar/att-vara-anhorig/att-stotta-utan-att-fixa/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/nar-angesten-slar-till-praktiska-grounding-tekniker-som-forankrar-dig-i-nuet/",
+      "source": "src/artiklar/handlingsguider/2025-11-10-nar-angesten-slar-till-praktiska-grounding-tekniker-som-forankrar-dig-i-nuet.md",
+      "title": "När ångesten slår till - Praktiska \"grounding\"-tekniker som förankrar dig i nuet",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/jordning-nar-du-tappar-fotfastet/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/kraften-i-andetaget-5-evidensbaserade-andningsovningar-mot-stress-och-panik/",
+      "source": "src/artiklar/handlingsguider/2025-11-16-kraften-i-andetaget-5-evidensbaserade-andningsovningar-mot-stress-och-panik.md",
+      "title": "Kraften i Andetaget - 5 Evidensbaserade Andningsövningar mot Stress och Panik",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/andningen-som-faktiskt-lugnar/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/nar-nagon-skickar-ett-oroande-meddelande-hur-du-svarar/",
+      "source": "src/artiklar/handlingsguider/2025-11-28-nar-nagon-skickar-ett-oroande-meddelande-hur-du-svarar.md",
+      "title": "När någon skickar ett oroande meddelande — hur du svarar",
+      "target": "/artiklar/akut-och-kris/nar-nagon-sager-att-de-inte-orkar-mer/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/nar-du-behover-avsluta-en-osund-relation-en-praktisk-vag-genom-processen/",
+      "source": "src/artiklar/handlingsguider/2025-11-29-nar-du-behover-avsluta-en-osund-relation-en-praktisk-vag-genom-processen.md",
+      "title": "När du behöver avsluta en osund relation — en praktisk väg genom processen",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/nar-nagon-far-ett-panikpaslag-framfor-dig-konkreta-steg-som-lugnar/",
+      "source": "src/artiklar/handlingsguider/2025-11-29-nar-nagon-far-ett-panikpaslag-framfor-dig-konkreta-steg-som-lugnar.md",
+      "title": "När någon får ett panikpåslag framför dig — konkreta steg som lugnar",
+      "target": "/artiklar/akut-och-kris/nar-nagon-far-ett-panikpaslag/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/akut-och-kris/nar-nagon-far-ett-panikpaslag/"
+    },
+    {
+      "path": "/artiklar/handlingsguider/nar-tankarna-rusar-6-kognitiva-tekniker-som-stoppar-spiralen/",
+      "source": "src/artiklar/handlingsguider/2025-11-30-nar-tankarna-rusar-6-kognitiva-tekniker-som-stoppar-spiralen.md",
+      "title": "När tankarna rusar - 6 kognitiva tekniker som stoppar spiralen",
+      "target": "/artiklar/forsta-ditt-maende/altandet-som-aldrig-tar-slut/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/trygghetsplan-vid-oro-eller-kris-mall-och-steg-for-steg/",
+      "source": "src/artiklar/handlingsguider/2025-11-30-trygghetsplan-vid-oro-eller-kris-mall-och-steg-for-steg.md",
+      "title": "Trygghetsplan vid oro eller kris — mall och steg för steg",
+      "target": "/artiklar/akut-och-kris/trygghetsplan-vid-kris/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/akut-och-kris/trygghetsplan-vid-kris/"
+    },
+    {
+      "path": "/artiklar/handlingsguider/den-lilla-somnverktygsladan-praktiska-knep-som-hjalper-vid-stressnatter/",
+      "source": "src/artiklar/handlingsguider/2025-12-01-den-lilla-somnverktygsladan-praktiska-knep-som-hjalper-vid-stressnatter.md",
+      "title": "Den lilla sömnverktygslådan — praktiska knep som hjälper vid stressnätter",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/nar-tankarna-snurrar-pa-natten/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/handlingsguider/hur-du-forbereder-dig-infor-svara-samtal-checklista-och-mall/",
+      "source": "src/artiklar/handlingsguider/2025-12-01-hur-du-forbereder-dig-infor-svara-samtal-checklista-och-mall.md",
+      "title": "Hur du förbereder dig inför svåra samtal — checklista och mall",
+      "target": "/artiklar/att-vara-anhorig/att-stotta-utan-att-fixa/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/att-vara-anhorig/att-stotta-utan-att-fixa/"
+    },
+    {
+      "path": "/artiklar/handlingsguider/stop-tekniken-sa-anvander-du-den-i-akuta-kanslostormar/",
+      "source": "src/artiklar/handlingsguider/2025-12-02-stop-tekniken-sa-anvander-du-den-i-akuta-kanslostormar.md",
+      "title": "STOP-tekniken — så använder du den i akuta känslostormar",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/jordning-nar-du-tappar-fotfastet/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/verktyg-och-sjalvhjalp/jordning-nar-du-tappar-fotfastet/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/nar-socialtjansten-sager-nej-till-forsorjningsstod-vad-kan-jag-gora-da/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-14-nar-socialtjansten-sager-nej-till-forsorjningsstod-vad-kan-jag-gora-da.md",
+      "title": "När socialtjänsten säger nej till försörjningsstöd – vad kan jag göra då?",
+      "target": "/artiklar/rattigheter-och-stod/overklaga-ett-avslag/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/nar-jag-inte-orkar-sjalv-kan-nagon-hjalpa-mig-i-kontakt-med-socialtjansten/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-16-nar-jag-inte-orkar-sjalv-kan-nagon-hjalpa-mig-i-kontakt-med-socialtjansten.md",
+      "title": "När jag inte orkar själv – kan någon hjälpa mig i kontakten med socialtjänsten?",
+      "target": "/artiklar/rattigheter-och-stod/personligt-ombud/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/rattigheter-och-stod/personligt-ombud/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/vad-kan-jag-krava-av-socialtjansten-om-jag-vill-ha-hjalp-att-forandra-mitt-liv-inte-bara-klara-mig-veckan/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-18-vad-kan-jag-krava-av-socialtjansten-om-jag-vill-ha-hjalp-att-forandra-mitt-liv-inte-bara-klara-mig-veckan.md",
+      "title": "Vad kan jag kräva av socialtjänsten om jag vill ha hjälp att förändra mitt liv?",
+      "target": "/artiklar/rattigheter-och-stod/dina-rattigheter-hos-socialtjansten/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/vad-socialtjansten-maste-gora-nar-nagon-riskerar-att-bli-eller-redan-ar-hemlos/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-20-vad-socialtjansten-maste-gora-nar-nagon-riskerar-att-bli-eller-redan-ar-hemlos.md",
+      "title": "Vad socialtjänsten måste göra när någon riskerar att bli eller redan är hemlös",
+      "target": "/artiklar/rattigheter-och-stod/hemlos-utan-att-synas/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/rattigheter-och-stod/hemlos-utan-att-synas/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/skalig-levnadsniva-vad-betyder-det-egentligen-i-praktiken/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-22-skalig-levnadsniva-vad-betyder-det-egentligen-i-praktiken.md",
+      "title": "Skälig levnadsnivå – vad betyder det egentligen i praktiken?",
+      "target": "/artiklar/rattigheter-och-stod/vad-betyder-skalig-levnadsniva/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/rattigheter-och-stod/vad-betyder-skalig-levnadsniva/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/vad-har-jag-ratt-till-fran-socialtjansten-nar-jag-inte-har-nagonstans-att-bo/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-24-vad-har-jag-ratt-till-fran-socialtjansten-nar-jag-inte-har-nagonstans-att-bo.md",
+      "title": "Vad har jag rätt till från socialtjänsten när jag inte har någonstans att bo?",
+      "target": "/artiklar/rattigheter-och-stod/hemlos-utan-att-synas/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/rattigheter-och-stod/hemlos-utan-att-synas/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/kontaktforbud-skyddat-boende-och-skyddade-personuppgifter-sa-funkar-det/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-26-kontaktforbud-skyddat-boende-och-skyddade-personuppgifter-sa-funkar-det.md",
+      "title": "Kontaktförbud, skyddat boende och skyddade personuppgifter – så funkar det",
+      "target": "/artiklar/rattigheter-och-stod/kontaktforbud-och-skyddat-boende/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/rattigheter-och-stod/kontaktforbud-och-skyddat-boende/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/mina-rattigheter-pa-jobbet-nar-jag-mar-psykiskt-daligt/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-28-mina-rattigheter-pa-jobbet-nar-jag-mar-psykiskt-daligt.md",
+      "title": "Mina rättigheter på jobbet när jag mår psykiskt dåligt",
+      "target": "/artiklar/rattigheter-och-stod/sjukskriven-men-ifragasatt/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/rattigheter-och-stod/sjukskriven-men-ifragasatt/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/dina-rattigheter-i-psykiatrin-utredning-vard-och-bemotande/",
+      "source": "src/artiklar/rattigheter-skydd/2025-11-30-dina-rattigheter-i-psykiatrin-utredning-vard-och-bemotande.md",
+      "title": "Dina rättigheter i psykiatrin – utredning, vård och bemötande",
+      "target": "/artiklar/rattigheter-och-stod/dina-rattigheter-i-psykiatrin/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/vad-har-barn-ratt-till-nar-det-finns-vald-missbruk-eller-psykisk-ohalsa-hemma/",
+      "source": "src/artiklar/rattigheter-skydd/2025-12-01-vad-har-barn-ratt-till-nar-det-finns-vald-missbruk-eller-psykisk-ohalsa-hemma.md",
+      "title": "Vad har barn rätt till när det finns våld, missbruk eller psykisk ohälsa hemma?",
+      "target": "/artiklar/rattigheter-och-stod/barns-rattigheter-hemma/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/mina-rattigheter-om-jag-vill-ha-hjalp-med-alkohol-eller-andra-droger/",
+      "source": "src/artiklar/rattigheter-skydd/2025-12-02-mina-rattigheter-om-jag-vill-ha-hjalp-med-alkohol-eller-andra-droger.md",
+      "title": "Mina rättigheter om jag vill ha hjälp med alkohol eller andra droger",
+      "target": "/artiklar/beroende-och-missbruk/socialtjanstens-ansvar-vid-missbruk/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/sekretess,-tystnadsplikt-och-anonymitet-vad-galler-nar-jag-soker-hjalp/",
+      "source": "src/artiklar/rattigheter-skydd/2025-12-03-sekretess,-tystnadsplikt-och-anonymitet-vad-galler-nar-jag-soker-hjalp.md",
+      "title": "Sekretess, tystnadsplikt och anonymitet – vad gäller när jag söker hjälp?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/vad-hander-egentligen-nar-jag-gor-en-orosanmalan/",
+      "source": "src/artiklar/rattigheter-skydd/2025-12-04-vad-hander-egentligen-nar-jag-gor-en-orosanmalan.md",
+      "title": "Vad händer egentligen när jag gör en orosanmälan?",
+      "target": "/artiklar/rattigheter-och-stod/orosanmalan-dina-rattigheter/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/rattigheter-och-stod/orosanmalan-dina-rattigheter/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/vilket-ansvar-har-socialtjansten-nar-jag-har-ett-beroende-eller-missbruk/",
+      "source": "src/artiklar/rattigheter-skydd/2025-12-04-vilket-ansvar-har-socialtjansten-nar-jag-har-ett-beroende-eller-missbruk.md",
+      "title": "Vilket ansvar har socialtjänsten när jag har ett beroende eller missbruk?",
+      "target": "/artiklar/beroende-och-missbruk/socialtjanstens-ansvar-vid-missbruk/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/beroende-och-missbruk/socialtjanstens-ansvar-vid-missbruk/"
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/nar-jag-inte-blir-tagen-pa-allvar-i-varden-vad-kan-jag-gora/",
+      "source": "src/artiklar/rattigheter-skydd/2025-12-05-nar-jag-inte-blir-tagen-pa-allvar-i-varden-vad-kan-jag-gora.md",
+      "title": "När jag inte blir tagen på allvar i vården – vad kan jag göra?",
+      "target": "/artiklar/rattigheter-och-stod/klaga-jo-ivo/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/rattigheter-skydd/vad-far-personalen-saga-vidare-och-till-vem/",
+      "source": "src/artiklar/rattigheter-skydd/2025-12-05-vad-far-personalen-saga-vidare-och-till-vem.md",
+      "title": "Vad får personalen säga vidare – och till vem?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-en-man-tycker-att-det-ar-svagt-att-be-om-hjalp/",
+      "source": "src/artiklar/samtalsstod/2025-11-04-vad-sager-jag-nar-en-man-tycker-att-det-ar-svagt-att-be-om-hjalp.md",
+      "title": "Vad säger jag när en man tycker att det är svagt att be om hjälp?",
+      "target": "/artiklar/mans-halsa/far-man-ma-daligt/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-nagon-blir-arg-eller-drar-sig-undan/",
+      "source": "src/artiklar/samtalsstod/2025-11-12-vad-sager-jag-nar-nagon-blir-arg-eller-drar-sig-undan.md",
+      "title": "Vad säger jag när någon blir arg eller drar sig undan?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-en-man-berattar-att-han-sjalv-ar-utsatt-for-vald-i-en-nara-relation/",
+      "source": "src/artiklar/samtalsstod/2025-11-13-vad-sager-jag-nar-en-man-berattar-att-han-sjalv-ar-utsatt-for-vald-i-en-nara-relation.md",
+      "title": "Vad säger jag när en man berättar att han själv är utsatt för våld i en nära relation?",
+      "target": "/artiklar/mans-halsa/man-som-utsatts-for-vald-i-nara-relationer/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-jag-vill-uppmuntra-nagon-att-soka-professionell-hjalp-utan-att-det-kanns-som-en-kritik/",
+      "source": "src/artiklar/samtalsstod/2025-11-15-vad-sager-jag-nar-jag-vill-uppmuntra-nagon-att-soka-professionell-hjalp-utan-att-det-kanns-som-en-kritik.md",
+      "title": "Vad säger jag när jag vill uppmuntra någon att söka professionell hjälp utan att det känns som en kritik?",
+      "target": "/artiklar/att-vara-anhorig/nar-nagon-du-alskar-mar-daligt/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-nagon-anvander-droger-och-verkar-tappa-kontrollen/",
+      "source": "src/artiklar/samtalsstod/2025-11-17-vad-sager-jag-nar-nagon-anvander-droger-och-verkar-tappa-kontrollen.md",
+      "title": "Vad säger jag när någon använder droger och verkar tappa kontrollen?",
+      "target": "/artiklar/att-vara-anhorig/anhorig-till-nagon-med-missbruk/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-till-nagon-som-ar-utsatt-for-vald-i-nara-relation/",
+      "source": "src/artiklar/samtalsstod/2025-11-19-vad-sager-jag-till-nagon-som-ar-utsatt-for-vald-i-nara-relation.md",
+      "title": "Vad säger jag till någon som är utsatt för våld i nära relation?",
+      "target": "/artiklar/att-vara-anhorig/nar-jag-misstanker-vald/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-jag-misstanker-att-nagon-har-sjalvmordstankar/",
+      "source": "src/artiklar/samtalsstod/2025-11-22-vad-sager-jag-nar-jag-misstanker-att-nagon-har-sjalvmordstankar.md",
+      "title": "Vad säger jag när jag misstänker att någon har självmordstankar?",
+      "target": "/artiklar/att-vara-anhorig/narstaende-till-nagon-med-sjalvmordstankar/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-nagon-berattar-att-de-mar-valdigt-daligt/",
+      "source": "src/artiklar/samtalsstod/2025-11-22-vad-sager-jag-nar-nagon-berattar-att-de-mar-valdigt-daligt.md",
+      "title": "Vad säger jag när någon berättar att de mår väldigt dåligt?",
+      "target": "/artiklar/att-vara-anhorig/nar-nagon-du-alskar-mar-daligt/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-jag-vill-satta-granser-pa-ett-tryggt-satt/",
+      "source": "src/artiklar/samtalsstod/2025-11-23-vad-sager-jag-nar-jag-vill-satta-granser-pa-ett-tryggt-satt.md",
+      "title": "Hur sätter man gränser på ett tryggt sätt?",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/att-satta-granser-utan-skuld/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/verktyg-och-sjalvhjalp/att-satta-granser-utan-skuld/"
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-jag-maste-avsluta-ett-svart-samtal/",
+      "source": "src/artiklar/samtalsstod/2025-11-24-vad-sager-jag-nar-jag-maste-avsluta-ett-svart-samtal.md",
+      "title": "Vad säger jag när jag måste avsluta ett svårt samtal?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-nagon-dricker-for-mycket-och-blir-defensiv/",
+      "source": "src/artiklar/samtalsstod/2025-11-26-vad-sager-jag-nar-nagon-dricker-for-mycket-och-blir-defensiv.md",
+      "title": "Vad säger jag när någon dricker för mycket och blir defensiv?",
+      "target": "/artiklar/att-vara-anhorig/anhorig-till-nagon-med-missbruk/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-ett-barn-eller-en-ung-person-berattar-nagot-svart/",
+      "source": "src/artiklar/samtalsstod/2025-11-27-vad-sager-jag-nar-ett-barn-eller-en-ung-person-berattar-nagot-svart.md",
+      "title": "Vad säger jag när ett barn eller en ung person berättar något svårt?",
+      "target": "/artiklar/att-vara-anhorig/nar-ett-barn-berattar-nagot-svart/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/att-vara-anhorig/nar-ett-barn-berattar-nagot-svart/"
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-nar-nagon-ar-i-djup-sorg-efter-ett-dodsfall/",
+      "source": "src/artiklar/samtalsstod/2025-11-28-vad-sager-jag-nar-nagon-ar-i-djup-sorg-efter-ett-dodsfall.md",
+      "title": "Vad säger man till någon i sorg efter ett dödsfall?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-till-mig-sjalv-nar-skammen-over-att-ma-daligt-kommer/",
+      "source": "src/artiklar/samtalsstod/2025-11-28-vad-sager-jag-till-mig-sjalv-nar-skammen-over-att-ma-daligt-kommer.md",
+      "title": "Vad säger jag till mig själv när skammen över att må dåligt kommer?",
+      "target": "/artiklar/forsta-ditt-maende/tankar-du-skams-over/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/forsta-ditt-maende/tankar-du-skams-over/"
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-sager-jag-till-en-man-som-ar-radd-for-att-han-ska-skada-nagon-han-alskar/",
+      "source": "src/artiklar/samtalsstod/2025-11-29-vad-sager-jag-till-en-man-som-ar-radd-for-att-han-ska-skada-nagon-han-alskar.md",
+      "title": "Vad säger jag till en man som är rädd för att han ska skada någon han älskar?",
+      "target": null,
+      "decision": "no-close-replacement",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/hur-sager-man-nej-pa-ett-snallt-satt/",
+      "source": "src/artiklar/samtalsstod/2026-04-17-hur-sager-man-nej-pa-ett-snallt-satt.md",
+      "title": "Hur säger man nej på ett snällt sätt?",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/att-satta-granser-utan-skuld/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/hur-satter-man-granser-utan-att-fa-daligt-samvete/",
+      "source": "src/artiklar/samtalsstod/2026-04-17-hur-satter-man-granser-utan-att-fa-daligt-samvete.md",
+      "title": "Hur sätter man gränser utan att få dåligt samvete?",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/att-satta-granser-utan-skuld/",
+      "decision": "equivalent-article",
+      "baselineStatus": 404,
+      "baselineLocation": null
+    },
+    {
+      "path": "/artiklar/samtalsstod/vad-gor-man-nar-nagon-inte-respekterar-ens-granser/",
+      "source": "src/artiklar/samtalsstod/2026-04-17-vad-gor-man-nar-nagon-inte-respekterar-ens-granser.md",
+      "title": "Vad gör man när någon inte respekterar ens gränser?",
+      "target": "/artiklar/verktyg-och-sjalvhjalp/att-satta-granser-utan-skuld/",
+      "decision": "existing-redirect",
+      "baselineStatus": 301,
+      "baselineLocation": "https://www.stodlinjer.se/artiklar/verktyg-och-sjalvhjalp/att-satta-granser-utan-skuld/"
+    }
+  ],
+  "auditedAt": "2026-12-31T08:04:00.708Z",
+  "productionBaseline": {
+    "legacyStatuses": {
+      "301": 22,
+      "404": 74
+    },
+    "sitemapCount": 233,
+    "internalLinks": 231,
+    "errors": []
+  },
+  "queryAliases": [
+    {
+      "path": "/artiklar/?post=anonymt-stod-vs-vardkontakt",
+      "source": "Public search index observed 2026-12-31",
+      "decision": "needs-original-id-map",
+      "target": null,
+      "baselineStatus": 200,
+      "baselineCanonical": "https://www.stodlinjer.se/artiklar/"
+    },
+    {
+      "path": "/artiklar/?post=forsta-steget-till-psykiskt-stod",
+      "source": "Public search index observed 2026-12-31",
+      "decision": "needs-original-id-map",
+      "target": null,
+      "baselineStatus": 200,
+      "baselineCanonical": "https://www.stodlinjer.se/artiklar/"
+    },
+    {
+      "path": "/artiklar/?post=satta-granser",
+      "source": "Public search index observed 2026-12-31",
+      "decision": "needs-original-id-map",
+      "target": null,
+      "baselineStatus": 200,
+      "baselineCanonical": "https://www.stodlinjer.se/artiklar/"
+    }
+  ]
+}

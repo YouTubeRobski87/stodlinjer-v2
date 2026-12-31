@@ -11,6 +11,8 @@ docs/*
 !docs/CONTENT_AUDIT.md
 !docs/SUPPORT_LINES_INVENTORY.csv
 !docs/TEKNISK_SKULD.md
+!docs/SEO_LEGACY_URL_AUDIT.md
+!docs/SEO_LEGACY_URL_INVENTORY.json
 .claude/
 package-lock.json.env
 .env

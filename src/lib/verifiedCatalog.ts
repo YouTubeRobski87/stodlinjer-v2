@@ -222,6 +222,15 @@ export function verificationStatus(
 
 // ── Mapping ─────────────────────────────────────────────────────────────────
 
+function holidayCaution(m: RawContactMethod): string | null {
+  // Evidence belongs to one contact method, never to the whole organisation.
+  // Conflicting information still wins over an otherwise year-round schedule.
+  if (isMessageChannel(m.channel, m.schedule)) return null;
+  if (m.schedule?.uncertainty) return "Tiderna behöver bekräftas hos verksamheten.";
+  if (m.schedule?.yearRound) return null;
+  return "Ordinarie tider kan avvika vid helger; kontrollera aktuell tillgänglighet hos verksamheten.";
+}
+
 function contactOf(m: RawContactMethod): VerifiedContact {
   const entries = (m.openingHours ?? []) as Hours[];
   return Object.freeze({
@@ -229,7 +238,7 @@ function contactOf(m: RawContactMethod): VerifiedContact {
     label: m.label,
     value: m.value ?? null,
     url: m.url ?? null,
-    note: [m.note, ...scheduleNotes(m.schedule), "Ordinarie tider kan avvika vid helger; se verksamhetens aktuella information."].filter(Boolean).join(" "),
+    note: [m.note, ...scheduleNotes(m.schedule), holidayCaution(m)].filter(Boolean).join(" "),
     openingHours: Object.freeze(detailHours(entries)),
     roundTheClock: !isMessageChannel(m.channel, m.schedule) && !!m.schedule?.yearRound &&
       !m.schedule?.uncertainty && !m.schedule?.holidays && !m.schedule?.exceptions?.length && !m.schedule?.seasons?.length && entries.length > 0 && is247(entries),
@@ -278,7 +287,9 @@ export function toVerifiedSupportLine(
     phoneNumbers: Object.freeze(phoneNumbers),
     chatUrl,
     websiteUrl: raw.source.primaryUrl,
-    availabilityNote: [raw.display.availabilityLabel, ...raw.contactMethods.flatMap(m => scheduleNotes(m.schedule).map(n => `${m.label}: ${n}`)), "Ordinarie tider kan avvika vid helger; kontrollera aktuell tillgänglighet hos verksamheten."].join(" "),
+    availabilityNote: [raw.display.availabilityLabel, ...raw.contactMethods.flatMap(m =>
+      [...scheduleNotes(m.schedule), holidayCaution(m)].filter(Boolean).map(n => `${m.label}: ${n}`),
+    )].join(" "),
     roundTheClock: contacts.some((c) => c.roundTheClock),
 
     anonymous: raw.accessibility.anonymous,
