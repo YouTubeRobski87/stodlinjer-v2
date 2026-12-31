@@ -304,6 +304,23 @@ inboxRaw.contactMethods[0].schedule = { kind: "message", yearRound: { sourceUrl:
 eq("hours: voicemail is not 24/7 staffed support", toVerifiedSupportLine(inboxRaw, NOW)!.roundTheClock, false);
 check("hours: returned contact remains frozen", Object.isFrozen(dated.contacts[0]));
 
+check("hours: unverified weekly times retain the holiday caution", noHolidayEvidence.availabilityNote.includes("kan avvika vid helger"));
+const yearRoundRaw = raw();
+yearRoundRaw.contactMethods = yearRoundRaw.contactMethods.slice(0, 1);
+yearRoundRaw.contactMethods[0].schedule = {
+  yearRound: { sourceUrl: "https://mind.se/official", verifiedAt: "2026-12-21" },
+};
+const yearRound = toVerifiedSupportLine(yearRoundRaw, NOW)!;
+check("hours: year-round phone has no misleading holiday caution", !yearRound.contacts[0].note!.includes("kan avvika vid helger"));
+check("hours: all year-round methods have no blanket holiday caution", !yearRound.availabilityNote.includes("kan avvika vid helger"));
+yearRoundRaw.contactMethods.push({ id: "other-phone", channel: "phone", label: "Other phone", value: "synthetic", openingHours: [] });
+const mixed = toVerifiedSupportLine(yearRoundRaw, NOW)!;
+check("hours: one year-round method cannot verify another method", mixed.availabilityNote.includes("Other phone: Ordinarie tider kan avvika vid helger"));
+check("hours: year-round method remains free of another method's caution", !mixed.contacts[0].note!.includes("kan avvika vid helger"));
+yearRoundRaw.contactMethods[0].schedule!.uncertainty = "Synthetic source conflict";
+const conflicting = toVerifiedSupportLine(yearRoundRaw, NOW)!;
+check("hours: source conflict is not hidden by year-round evidence", conflicting.contacts[0].note!.includes("Synthetic source conflict") && conflicting.contacts[0].note!.includes("behöver bekräftas"));
+
 // ── Report ──────────────────────────────────────────────────────────────────
 
 console.log(`\nVerified catalog + search: ${pass} passed, ${failures.length} failed (${pass + failures.length} total)\n`);

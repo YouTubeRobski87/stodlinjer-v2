@@ -37,6 +37,13 @@ try {
       for (const slug of ["112-sos-alarm", "sjalvmordslinjen", "bris", "jourhavande-medmanniska"]) {
         assert.equal(await page.locator(`main a[href="tel:${digits(phone(slug))}"]`).count(), 1, slug);
         assert((await page.locator("main").innerText()).includes(record(slug).name), slug);
+        const card = page.locator("main .help li").filter({ has: page.locator(`a[href="tel:${digits(phone(slug))}"]`) });
+        const phoneMethod = record(slug).contactMethods.find(c => c.channel === "phone" && c.value);
+        if (phoneMethod.schedule?.yearRound && !phoneMethod.schedule?.uncertainty) {
+          assert.doesNotMatch(await card.innerText(), /Ordinarie tider kan avvika vid helger/, `${slug}: verified year-round hours must not get a blanket holiday warning`);
+        } else {
+          assert.match(await card.innerText(), /kan avvika vid helger|behöver bekräftas/, `${slug}: unverified hours must keep their caution`);
+        }
       }
       assert.doesNotMatch(await page.locator("main").innerText(), /finns-inte/, "adressen ska inte upprepas");
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => 0);
